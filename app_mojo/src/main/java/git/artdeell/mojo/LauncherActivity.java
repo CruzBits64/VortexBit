@@ -156,11 +156,6 @@ public class LauncherActivity extends BaseActivity {
     }
 
     @Override
-    public boolean setFullscreen() {
-        return false;
-    }
-
-    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mojo_ui);
