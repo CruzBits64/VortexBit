@@ -75,7 +75,10 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
     private final ExtraListener<String> mElyByLoginListener = new LoginExtraListener(AuthType.ELY_BY);
     private final ExtraListener<String[]> mMojangLoginListener = (key, value) -> {
         try {
-            Account account = Accounts.create(acc-> acc.username = value[0]);
+            Account account = Accounts.create(acc -> {
+                acc.username = value[0];
+                acc.launcherSkinPng = value.length > 1 ? value[1] : null;
+            });
             onLoginDone(account);
         }catch (IOException e) {
             onLoginError(e);

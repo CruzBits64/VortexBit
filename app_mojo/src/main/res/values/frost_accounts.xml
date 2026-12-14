@@ -13,6 +13,12 @@
     <string name="frost_local_title">Create a local account</string>
     <string name="frost_local_username_rules">3–16 characters: letters A–Z, numbers or underscores.</string>
     <string name="frost_local_create">Create account</string>
+    <string name="frost_local_example">e.g. Alex</string>
+    <string name="frost_skin_studio_optional">SKIN STUDIO / OPTIONAL</string>
+    <string name="frost_skin_add">Add skin PNG</string>
+    <string name="frost_skin_skip">No skin</string>
+    <string name="frost_skin_using_default">Default skin</string>
+    <string name="frost_skin_using_custom">Custom skin · Launcher preview only</string>
 
     <style name="FrostAccountHeading">
         <item name="android:layout_width">match_parent</item>

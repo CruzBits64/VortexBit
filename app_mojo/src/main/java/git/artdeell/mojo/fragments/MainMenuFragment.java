@@ -31,6 +31,7 @@ import git.artdeell.mojo.LauncherActivity;
 import git.artdeell.mojo.MojoApplication;
 import git.artdeell.mojo.R;
 import git.artdeell.mojo.Tools;
+import git.artdeell.mojo.authenticator.accounts.Account;
 import git.artdeell.mojo.authenticator.accounts.Accounts;
 import git.artdeell.mojo.contracts.OpenDocumentWithExtension;
 import git.artdeell.mojo.extra.ExtraConstants;
@@ -194,8 +195,23 @@ public class MainMenuFragment extends Fragment {
     }
 
     private void resetDashboardImage(boolean skin) {
-        DashboardImages.reset(requireContext(), skin);
-        if (skin) LauncherPreferences.DEFAULT_PREF.edit().remove(PREF_SLIM_SKIN).apply();
+        if (skin) {
+            Account account = Accounts.getCurrent();
+            if (account != null && account.isLocal()) {
+                try {
+                    account.launcherSkinPng = "";
+                    account.save();
+                } catch (IOException e) {
+                    Tools.showError(requireContext(), e);
+                    return;
+                }
+            } else {
+                DashboardImages.reset(requireContext(), true);
+            }
+            LauncherPreferences.DEFAULT_PREF.edit().remove(PREF_SLIM_SKIN).apply();
+        } else {
+            DashboardImages.reset(requireContext(), false);
+        }
         if (skin) loadSkin();
         else loadWallpaper();
     }
@@ -205,7 +221,19 @@ public class MainMenuFragment extends Fragment {
         Context app = requireContext().getApplicationContext();
         MojoApplication.sExecutorService.execute(() -> {
             try {
-                DashboardImages.importImage(app, uri, skin);
+                Account account = skin ? Accounts.getCurrent() : null;
+                if (account != null && account.isLocal()) {
+                    Bitmap texture = DashboardImages.readSkin(app, uri);
+                    if (texture == null) throw new IOException("Invalid skin");
+                    try {
+                        account.launcherSkinPng = DashboardImages.encodeSkin(texture);
+                        account.save();
+                    } finally {
+                        texture.recycle();
+                    }
+                } else {
+                    DashboardImages.importImage(app, uri, skin);
+                }
                 Tools.runOnUiThread(() -> {
                     if (skin) loadSkin();
                     else loadWallpaper();
@@ -244,11 +272,13 @@ public class MainMenuFragment extends Fragment {
         int request = ++mSkinRequest;
         boolean slim = LauncherPreferences.DEFAULT_PREF.getBoolean(PREF_SLIM_SKIN, false);
         MojoApplication.sExecutorService.execute(() -> {
-            Bitmap local = DashboardImages.load(app, true);
+            Account account = Accounts.getCurrent();
+            boolean hasLocalSkinSetting = account != null && account.isLocal() && account.launcherSkinPng != null;
+            Bitmap local = hasLocalSkinSetting ? null : DashboardImages.load(app, true);
             if (local == null) Tools.runOnUiThread(() -> {
                 if (request == mSkinRequest && view == getView()) skin.setSkin(null, false);
             });
-            Bitmap texture = local != null ? local : DashboardImages.loadAccountSkin(Accounts.getCurrent());
+            Bitmap texture = local != null ? local : DashboardImages.loadAccountSkin(account);
             Tools.runOnUiThread(() -> {
                 if (request == mSkinRequest && view == getView()) skin.setSkin(texture, slim);
             });

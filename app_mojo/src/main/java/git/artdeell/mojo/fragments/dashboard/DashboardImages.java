@@ -5,7 +5,9 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.util.AtomicFile;
+import android.util.Base64;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -39,6 +41,7 @@ public final class DashboardImages {
     }
 
     public static Bitmap loadAccountSkin(Account account) {
+        if (account != null && account.isLocal()) return decodeStoredSkin(account.launcherSkinPng);
         if (account == null || account.authType.skinUrl == null || !account.username.matches("[a-zA-Z0-9_]{1,32}")) {
             return null;
         }
@@ -54,12 +57,31 @@ public final class DashboardImages {
         }
     }
 
+    public static Bitmap readSkin(Context context, Uri uri) throws IOException {
+        try (InputStream input = context.getContentResolver().openInputStream(uri)) {
+            return decodeSkin(input);
+        }
+    }
+
+    public static String encodeSkin(Bitmap bitmap) throws IOException {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, bytes)) throw new IOException("Skin encoding failed");
+        return Base64.encodeToString(bytes.toByteArray(), Base64.NO_WRAP);
+    }
+
+    public static Bitmap decodeStoredSkin(String value) {
+        if (value == null || value.isEmpty() || value.length() > 4 * ((MAX_SKIN_BYTES + 2) / 3)) return null;
+        try {
+            return decodeSkin(new ByteArrayInputStream(Base64.decode(value, Base64.DEFAULT)));
+        } catch (IOException | IllegalArgumentException ignored) {
+            return null;
+        }
+    }
+
     public static void importImage(Context context, Uri uri, boolean skin) throws IOException {
         Bitmap bitmap;
         if (skin) {
-            try (InputStream input = context.getContentResolver().openInputStream(uri)) {
-                bitmap = decodeSkin(input);
-            }
+            bitmap = readSkin(context, uri);
         } else {
             BitmapFactory.Options options = new BitmapFactory.Options();
             options.inJustDecodeBounds = true;
