@@ -1,0 +1,26 @@
+<resources>
+    <string name="frost_quick_caption">FROSTLINE / IN-GAME</string>
+    <string name="frost_quick_display">Display</string>
+    <string name="frost_quick_input">Touch &amp; mouse</string>
+    <string name="frost_quick_gyro">Gyroscope</string>
+
+    <style name="FrostQuickSection">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">7dp</item>
+        <item name="android:background">@drawable/dashboard_frost_surface</item>
+    </style>
+    <style name="FrostQuickSwitch">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">38dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">#f1f7ff</item>
+    </style>
+    <style name="FrostQuickValue" parent="DashboardFrostTileTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_marginStart">5dp</item>
+        <item name="android:textColor">@color/dashboard_frost_accent</item>
+    </style>
+</resources>

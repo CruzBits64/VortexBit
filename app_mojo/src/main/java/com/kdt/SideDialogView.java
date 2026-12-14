@@ -30,6 +30,7 @@ public abstract class SideDialogView {
 
     private final ViewGroup mParent;
     private final @LayoutRes int mLayoutId;
+    private final @LayoutRes int mChromeLayoutId;
     private ViewGroup mDialogLayout;
     private DefocusableScrollView mScrollView;
     protected View mDialogContent;
@@ -37,6 +38,8 @@ public abstract class SideDialogView {
     protected final int mMargin;
     private ObjectAnimator mSideDialogAnimator;
     protected boolean mDisplaying = false;
+    private boolean mFromRight;
+    private boolean mClosing;
 
     /* UI elements */
     private Button mStartButton, mEndButton;
@@ -49,9 +52,16 @@ public abstract class SideDialogView {
 
 
     public SideDialogView(Context context, ViewGroup parent, @LayoutRes int layoutId) {
-        mMargin = context.getResources().getDimensionPixelOffset(R.dimen._20sdp);
+        this(context, parent, layoutId, R.layout.dialog_side_dialog);
+    }
+
+    protected SideDialogView(Context context, ViewGroup parent, @LayoutRes int layoutId, @LayoutRes int chromeLayoutId) {
+        mMargin = chromeLayoutId == R.layout.dialog_side_dialog
+                ? context.getResources().getDimensionPixelOffset(R.dimen._20sdp)
+                : Math.round(6 * context.getResources().getDisplayMetrics().density);
         mParent = parent;
         mLayoutId = layoutId;
+        mChromeLayoutId = chromeLayoutId;
     }
 
     public void setTitle(@StringRes int textId) {
@@ -89,7 +99,7 @@ public abstract class SideDialogView {
         }
 
         // Inflate layouts
-        mDialogLayout = (ViewGroup) LayoutInflater.from(mParent.getContext()).inflate(R.layout.dialog_side_dialog, mParent, false);
+        mDialogLayout = (ViewGroup) LayoutInflater.from(mParent.getContext()).inflate(mChromeLayoutId, mParent, false);
         mScrollView = mDialogLayout.findViewById(R.id.side_dialog_scrollview);
         mStartButton = mDialogLayout.findViewById(R.id.side_dialog_start_button);
         mEndButton = mDialogLayout.findViewById(R.id.side_dialog_end_button);
@@ -98,6 +108,13 @@ public abstract class SideDialogView {
 
         LayoutInflater.from(mParent.getContext()).inflate(mLayoutId, mScrollView, true);
         mDialogContent = mScrollView.getChildAt(0);
+
+        if (mChromeLayoutId != R.layout.dialog_side_dialog) {
+            int availableWidth = mParent.getWidth();
+            if (availableWidth == 0) availableWidth = mParent.getResources().getDisplayMetrics().widthPixels;
+            ViewGroup.LayoutParams params = mDialogLayout.getLayoutParams();
+            params.width = Math.min(params.width, Math.round(availableWidth * 0.64f));
+        }
 
         // Attach layouts
         mParent.addView(mDialogLayout);
@@ -109,10 +126,10 @@ public abstract class SideDialogView {
         mDialogLayout.setTranslationZ(10);
 
         mDialogLayout.setVisibility(View.VISIBLE);
-        mDialogLayout.setBackground(ResourcesCompat.getDrawable(mDialogLayout.getResources(), R.drawable.background_control_editor, null));
+        if (mChromeLayoutId == R.layout.dialog_side_dialog) {
+            mDialogLayout.setBackground(ResourcesCompat.getDrawable(mDialogLayout.getResources(), R.drawable.background_control_editor, null));
+        }
 
-        //TODO offset better according to view width
-        mDialogLayout.setX(-mDialogLayout.getResources().getDimensionPixelOffset(R.dimen._280sdp));
 
         // Set up UI elements
         if (mTitleStringId != 0) setTitle(mTitleStringId);
@@ -133,6 +150,7 @@ public abstract class SideDialogView {
         mParent.removeView(mDialogLayout);
 
         mDialogLayout = null;
+        mClosing = false;
         mScrollView = null;
         mSideDialogAnimator = null;
         mDialogContent = null;
@@ -148,8 +166,11 @@ public abstract class SideDialogView {
      */
     @CallSuper
     public final void appear(boolean fromRight) {
+        if (mClosing) return;
         if (mDialogLayout == null) {
             inflateLayout();
+            mFromRight = fromRight;
+            mDialogLayout.setX(fromRight ? mParent.getWidth() : -mDialogLayout.getLayoutParams().width);
             onInflate();
         }
 
@@ -159,25 +180,19 @@ public abstract class SideDialogView {
         mScrollView.post(()->{
             if(mDialogLayout == null) return;
             if(mSideDialogAnimator == null) throw new RuntimeException("Unexpected side animator state when dialog is inflated");
-            if (fromRight) {
-                if (!mDisplaying || !isAtRight()) {
-                    mSideDialogAnimator.setFloatValues(parent.getWidth(), parent.getWidth() - mScrollView.getWidth() - mMargin);
-                    mSideDialogAnimator.start();
-                    mDisplaying = true;
-                }
-            } else {
-                if (!mDisplaying || isAtRight()) {
-                    mSideDialogAnimator.setFloatValues(-mDialogLayout.getWidth(), mMargin);
-                    mSideDialogAnimator.start();
-                    mDisplaying = true;
-                }
+            if (!mDisplaying || mFromRight != fromRight) {
+                float target = fromRight ? parent.getWidth() - mDialogLayout.getWidth() - mMargin : mMargin;
+                mFromRight = fromRight;
+                mSideDialogAnimator.setFloatValues(mDialogLayout.getX(), target);
+                mSideDialogAnimator.start();
+                mDisplaying = true;
             }
         });
     }
 
     protected final boolean isAtRight() {
         if(mDialogLayout == null) throw new RuntimeException("attempted to check dialog position when deflated");
-        return mDialogLayout.getX() > getParent().getWidth() / 2f;
+        return mFromRight;
     }
 
     /**
@@ -187,6 +202,7 @@ public abstract class SideDialogView {
      */
     @CallSuper
     public final void disappear(boolean destroy) {
+        if (mClosing) return;
         if(mDialogLayout == null) {
             Log.w("SideDialogView", "Layout not inflated");
             return;
@@ -202,12 +218,12 @@ public abstract class SideDialogView {
         }
 
         mDisplaying = false;
-        if (isAtRight())
-            mSideDialogAnimator.setFloatValues(getParent().getWidth() - mDialogLayout.getWidth() - mMargin, getParent().getWidth());
-        else
-            mSideDialogAnimator.setFloatValues(mMargin, -mDialogLayout.getWidth());
+        float target = isAtRight() ? getParent().getWidth() : -mDialogLayout.getWidth();
+        mSideDialogAnimator.cancel();
+        mSideDialogAnimator.setFloatValues(mDialogLayout.getX(), target);
 
         if(destroy) {
+            mClosing = true;
             onDisappear();
             onDestroy();
             mSideDialogAnimator.addListener(new AnimatorListenerAdapter() {
@@ -219,6 +235,10 @@ public abstract class SideDialogView {
         }
 
         mSideDialogAnimator.start();
+    }
+
+    protected final ViewGroup getDialogLayout() {
+        return mDialogLayout;
     }
 
     private ViewGroup getParent() {

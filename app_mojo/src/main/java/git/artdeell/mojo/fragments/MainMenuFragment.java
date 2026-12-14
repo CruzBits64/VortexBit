@@ -41,6 +41,7 @@ import git.artdeell.mojo.extra.ExtraCore;
 import git.artdeell.mojo.fragments.dashboard.AboutVortexFragment;
 import git.artdeell.mojo.fragments.dashboard.DashboardImages;
 import git.artdeell.mojo.fragments.dashboard.DashboardSkinView;
+import git.artdeell.mojo.fragments.dashboard.FrostPalette;
 import git.artdeell.mojo.fragments.dashboard.ResourceGridDialog;
 import git.artdeell.mojo.fragments.dashboard.ServerBookmarks;
 import git.artdeell.mojo.fragments.dashboard.WallpaperPickerDialog;
@@ -63,6 +64,7 @@ public class MainMenuFragment extends Fragment {
     private int mWallpaperRequest;
     private final SharedPreferences.OnSharedPreferenceChangeListener mDashboardPreferences = (prefs, key) -> {
         if (Accounts.PROFILE_PREF_FILE.equals(key) || PREF_SLIM_SKIN.equals(key)) loadSkin();
+        if (FrostPalette.PREFERENCE.equals(key) && getView() != null) FrostPalette.current().applyDashboard(getView());
     };
     private final ActivityResultLauncher<String> mSkinPicker = registerForActivityResult(
             new ActivityResultContracts.GetContent(), this::importDashboardSkin);
@@ -105,6 +107,8 @@ public class MainMenuFragment extends Fragment {
 
     private void bindLandscape(View view, DashboardSkinView skin) {
         mVersionSpinner.fitPopupToAnchor();
+        FrostPalette.current().applyDashboard(view);
+        view.findViewById(R.id.dashboard_themes).setOnClickListener(v -> FrostPalette.showPicker(requireContext()));
         View home = view.findViewById(R.id.dashboard_home);
         home.setOnClickListener(v -> showDashboardActions());
         home.setOnLongClickListener(v -> {

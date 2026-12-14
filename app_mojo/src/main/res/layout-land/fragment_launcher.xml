@@ -17,7 +17,7 @@
         android:layout_gravity="top"
         android:background="@drawable/dashboard_rail_outline"
         android:scrollbars="none">
-        <LinearLayout
+        <LinearLayout android:id="@+id/dashboard_rail_groups"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
@@ -49,8 +49,10 @@
                 <ImageButton android:id="@+id/dashboard_packs" style="@style/DashboardRailButton"
                     android:contentDescription="@string/dashboard_packs" android:src="@drawable/ic_px_folder" />
                 <ImageButton android:id="@+id/dashboard_background" style="@style/DashboardRailButton"
-                    android:layout_marginBottom="0dp"
                     android:contentDescription="@string/dashboard_background" android:src="@drawable/ic_px_image" />
+                <ImageButton android:id="@+id/dashboard_themes" style="@style/DashboardRailButton"
+                    android:layout_marginBottom="0dp"
+                    android:contentDescription="@string/frost_themes" android:src="@drawable/ic_dashboard_palette" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

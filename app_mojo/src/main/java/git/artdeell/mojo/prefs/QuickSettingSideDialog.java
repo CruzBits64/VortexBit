@@ -12,6 +12,7 @@ import static git.artdeell.mojo.prefs.LauncherPreferences.PREF_SCALE_FACTOR;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -22,6 +23,7 @@ import com.kdt.CustomSeekbar;
 
 import git.artdeell.mojo.R;
 import git.artdeell.mojo.Tools;
+import git.artdeell.mojo.fragments.dashboard.FrostPalette;
 import git.artdeell.mojo.utils.interfaces.SimpleSeekBarListener;
 
 /**
@@ -42,7 +44,7 @@ public abstract class QuickSettingSideDialog extends com.kdt.SideDialogView {
     private short mOriginalTransparency;
 
     public QuickSettingSideDialog(Context context, ViewGroup parent) {
-        super(context, parent, R.layout.dialog_quick_setting);
+        super(context, parent, R.layout.dialog_quick_setting, R.layout.dialog_frost_quick_drawer);
         setTitle(R.string.quick_setting_title);
         setupCancelButton();
     }
@@ -50,6 +52,7 @@ public abstract class QuickSettingSideDialog extends com.kdt.SideDialogView {
     @Override
     protected void onInflate() {
         bindLayout();
+        applyPalette();
         Tools.runOnUiThread(() -> {
             this.setupListeners();
             this.updateGyroCompatibility();
@@ -81,6 +84,25 @@ public abstract class QuickSettingSideDialog extends com.kdt.SideDialogView {
         mGestureDelayDisplayText = mDialogContent.findViewById(R.id.editGestureDelay_textView);
         mResolutionText = mDialogContent.findViewById(R.id.editResolution_textView_percent);
         mTransparencyText = mDialogContent.findViewById(R.id.buttonTransparency_textView_percent);
+    }
+
+    private void applyPalette() {
+        FrostPalette palette = FrostPalette.current();
+        palette.applyDrawer(getDialogLayout());
+        ColorStateList accent = ColorStateList.valueOf(palette.accent);
+        ((TextView) getDialogLayout().findViewById(R.id.frost_quick_caption)).setTextColor(palette.accent);
+        for (CustomSeekbar bar : new CustomSeekbar[]{mResolutionBar, mMouseSpeedBar, mTransparencyBar,
+                mGestureDelayBar, mGyroSensitivityBar}) {
+            bar.setProgressTintList(accent);
+            bar.setThumbTintList(accent);
+        }
+        ColorStateList switchTrack = new ColorStateList(new int[][]{
+                new int[]{android.R.attr.state_checked}, new int[]{}}, new int[]{palette.accent, 0xff536d8e});
+        for (SwitchCompat toggle : new SwitchCompat[]{mGyroSwitch, mGyroXSwitch, mGyroYSwitch, mGestureSwitch}) {
+            toggle.setTrackTintList(switchTrack);
+        }
+        for (TextView value : new TextView[]{mResolutionText, mMouseSpeedText, mTransparencyText,
+                mGestureDelayText, mGyroSensitivityText}) value.setTextColor(palette.accent);
     }
 
     private void setupListeners() {
@@ -199,8 +221,7 @@ public abstract class QuickSettingSideDialog extends com.kdt.SideDialogView {
     private void updateGyroCompatibility() {
         boolean isGyroAvailable = Tools.deviceSupportsGyro(mDialogContent.getContext());
         if (!isGyroAvailable) {
-            mGyroSwitch.setVisibility(View.GONE);
-            updateGestureVisibility(false);
+            mDialogContent.findViewById(R.id.frost_quick_gyro_group).setVisibility(View.GONE);
         }
     }
 
@@ -226,7 +247,7 @@ public abstract class QuickSettingSideDialog extends com.kdt.SideDialogView {
 
     private void setupCancelButton() {
         setStartButtonListener(android.R.string.cancel, v -> cancel());
-        setEndButtonListener(android.R.string.ok, v -> {
+        setEndButtonListener(R.string.generic_apply, v -> {
             mEditor.apply();
             disappear(true);
         });
