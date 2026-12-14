@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="frost_account_section">ACCOUNTS</string>
-    <string name="frost_account_title">Create or add an account</string>
-    <string name="frost_account_subtitle">Choose how you want to play Minecraft.</string>
+    <string name="frost_offline_quick_start">QUICK START</string>
+    <string name="frost_offline_title">Play offline</string>
+    <string name="frost_offline_action">Create local account</string>
+    <string name="frost_online_section">ONLINE SIGN-IN</string>
     <string name="frost_microsoft_description">Sign in to play with your Minecraft account.</string>
     <string name="frost_elyby_description">Sign in with your Ely.by account.</string>
     <string name="frost_local_description">Play offline with a local profile.</string>
     <string name="frost_microsoft_accessibility">Microsoft account. Sign in to play with your Minecraft account.</string>
     <string name="frost_elyby_accessibility">Ely.by account. Sign in with your Ely.by account.</string>
-    <string name="frost_local_accessibility">Local account. Play offline with a local profile.</string>
     <string name="frost_local_title">Create a local account</string>
     <string name="frost_local_username_rules">3–16 characters: letters A–Z, numbers or underscores.</string>
     <string name="frost_local_create">Create account</string>
@@ -27,12 +28,12 @@
         <item name="android:textColor">#adc0d7</item>
     </style>
     <style name="FrostAccountChoice">
-        <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">match_parent</item>
-        <item name="android:layout_weight">1</item>
-        <item name="android:minHeight">89dp</item>
-        <item name="android:padding">10dp</item>
-        <item name="android:orientation">vertical</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">58dp</item>
+        <item name="android:padding">9dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
         <item name="android:background">@drawable/dashboard_frost_button</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
@@ -42,6 +43,24 @@
         <item name="android:layout_height">23dp</item>
         <item name="android:layout_marginBottom">6dp</item>
         <item name="android:scaleType">fitCenter</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+    <style name="FrostAccountProviderIcon" parent="FrostAccountIcon">
+        <item name="android:layout_marginBottom">0dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+    </style>
+    <style name="FrostAccountProviderText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style name="FrostAccountChevron">
+        <item name="android:layout_width">13dp</item>
+        <item name="android:layout_height">13dp</item>
+        <item name="android:layout_marginStart">4dp</item>
+        <item name="android:src">@drawable/spinner_arrow_right</item>
+        <item name="android:tint">@color/dashboard_frost_accent</item>
         <item name="android:importantForAccessibility">no</item>
     </style>
     <style name="FrostAccountChoiceTitle" parent="FrostAccountHeading">
