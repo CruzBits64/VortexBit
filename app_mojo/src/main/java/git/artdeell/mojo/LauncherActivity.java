@@ -39,6 +39,7 @@ import git.artdeell.mojo.utils.lifecycle.ContextAwareDoneListener;
 import git.artdeell.mojo.utils.lifecycle.ContextExecutor;
 import git.artdeell.mojo.modding.modpacks.imagecache.IconCacheJanitor;
 import git.artdeell.mojo.prefs.LauncherPreferences;
+import git.artdeell.mojo.prefs.screens.FrostSettingsFragment;
 import git.artdeell.mojo.prefs.screens.LauncherPreferenceFragment;
 import git.artdeell.mojo.progresskeeper.ProgressKeeper;
 import git.artdeell.mojo.progresskeeper.TaskCountListener;
@@ -97,7 +98,9 @@ public class LauncherActivity extends BaseActivity {
         if(manager.isStateSaved()) return;
         Fragment fragment = manager.findFragmentById(mFragmentView.getId());
         if(fragment instanceof MainMenuFragment){
-            Tools.swapFragment(this, LauncherPreferenceFragment.class, SETTING_FRAGMENT_TAG, null);
+            boolean landscape = getResources().getConfiguration().orientation != ORIENTATION_PORTRAIT;
+            Tools.swapFragment(this, landscape ? FrostSettingsFragment.class : LauncherPreferenceFragment.class,
+                    SETTING_FRAGMENT_TAG, null);
         } else{
             // The setting button doubles as a home button now
             Tools.backToMainMenu(this);

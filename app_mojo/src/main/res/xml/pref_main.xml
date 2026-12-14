@@ -10,6 +10,7 @@
     <git.artdeell.mojo.prefs.BackButtonPreference />
 
     <PreferenceCategory
+        android:key="launcher_category_links"
         android:title="@string/preference_category_main_categories"
         >
 

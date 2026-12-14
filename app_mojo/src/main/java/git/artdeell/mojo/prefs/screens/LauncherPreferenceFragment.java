@@ -4,6 +4,7 @@ package git.artdeell.mojo.prefs.screens;
 import android.Manifest;
 import android.app.Activity;
 import android.content.SharedPreferences;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 
@@ -11,9 +12,13 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.PreferenceScreen;
 
 import git.artdeell.mojo.LauncherActivity;
 import git.artdeell.mojo.R;
+import git.artdeell.mojo.Tools;
+import git.artdeell.mojo.fragments.GamepadMapperFragment;
+import git.artdeell.mojo.prefs.BackButtonPreference;
 import git.artdeell.mojo.prefs.LauncherPreferences;
 
 /**
@@ -25,7 +30,15 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        view.setBackgroundColor(getResources().getColor(R.color.background_app));
+        boolean embedded = getParentFragment() instanceof FrostSettingsFragment;
+        view.setBackgroundColor(embedded ? Color.TRANSPARENT : getResources().getColor(R.color.background_app));
+        if (embedded) {
+            PreferenceScreen screen = getPreferenceScreen();
+            for (int i = 0; i < screen.getPreferenceCount(); i++) {
+                Preference preference = screen.getPreference(i);
+                if (preference instanceof BackButtonPreference) preference.setVisible(false);
+            }
+        }
         super.onViewCreated(view, savedInstanceState);
     }
 
@@ -33,7 +46,20 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
     public void onCreatePreferences(Bundle b, String str) {
         mVisibilityUpdater = this::updateVisibility;
         addPreferencesFromResource(R.xml.pref_main);
+        if (getParentFragment() instanceof FrostSettingsFragment) {
+            requirePreference("launcher_category_links").setVisible(false);
+        }
         setupNotificationRequestPreference();
+    }
+
+    @Override
+    public boolean onPreferenceTreeClick(@NonNull Preference preference) {
+        if (getParentFragment() instanceof FrostSettingsFragment
+                && GamepadMapperFragment.class.getName().equals(preference.getFragment())) {
+            Tools.swapFragment(requireActivity(), GamepadMapperFragment.class, GamepadMapperFragment.TAG, null);
+            return true;
+        }
+        return super.onPreferenceTreeClick(preference);
     }
 
     private void updateVisibility(){

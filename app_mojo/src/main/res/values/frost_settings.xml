@@ -1,0 +1,12 @@
+<resources>
+    <string name="frost_settings_header_caption">LAUNCHER PREFERENCES</string>
+    <string name="frost_settings_general">General</string>
+    <string name="frost_settings_general_desc">Launcher language and notification permission</string>
+    <style name="FrostSettingsTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">#f2f6ff</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>
