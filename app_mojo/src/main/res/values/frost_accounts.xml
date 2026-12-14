@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="frost_account_section">ACCOUNTS</string>
+    <string name="frost_account_title">Create or add an account</string>
+    <string name="frost_account_subtitle">Choose how you want to play Minecraft.</string>
+    <string name="frost_microsoft_description">Sign in to play with your Minecraft account.</string>
+    <string name="frost_elyby_description">Sign in with your Ely.by account.</string>
+    <string name="frost_local_description">Play offline with a local profile.</string>
+    <string name="frost_microsoft_accessibility">Microsoft account. Sign in to play with your Minecraft account.</string>
+    <string name="frost_elyby_accessibility">Ely.by account. Sign in with your Ely.by account.</string>
+    <string name="frost_local_accessibility">Local account. Play offline with a local profile.</string>
+    <string name="frost_local_title">Create a local account</string>
+    <string name="frost_local_username_rules">3–16 characters: letters A–Z, numbers or underscores.</string>
+    <string name="frost_local_create">Create account</string>
+
+    <style name="FrostAccountHeading">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">21sp</item>
+        <item name="android:textColor">#f2f6ff</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="FrostAccountDescription">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">#adc0d7</item>
+    </style>
+    <style name="FrostAccountChoice">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">89dp</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/dashboard_frost_button</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="FrostAccountIcon">
+        <item name="android:layout_width">23dp</item>
+        <item name="android:layout_height">23dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+    <style name="FrostAccountChoiceTitle" parent="FrostAccountHeading">
+        <item name="android:textSize">13sp</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+    <style name="FrostAccountChoiceDescription" parent="FrostAccountDescription">
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+</resources>
