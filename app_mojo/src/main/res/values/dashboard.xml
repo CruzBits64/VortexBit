@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dashboard_home">Dashboard</string>
+    <string name="dashboard_new">New Instances</string>
+    <string name="dashboard_mods">Mods</string>
+    <string name="dashboard_packs">Resource Packs</string>
+    <string name="dashboard_background">Background</string>
+    <string name="dashboard_settings">Settings</string>
+    <string name="dashboard_skin_description">Minecraft skin preview. Drag to rotate.</string>
+    <string name="dashboard_rotate_left">Rotate skin left</string>
+    <string name="dashboard_rotate_right">Rotate skin right</string>
+    <string name="dashboard_change_skin">Preview skin</string>
+    <string name="dashboard_pick_image">Choose image</string>
+    <string name="dashboard_reset_image">Restore default</string>
+    <string name="dashboard_edit_instance">Edit selected instance</string>
+    <string name="dashboard_invalid_skin">Choose a 64 × 64 or 64 × 32 Minecraft skin PNG.</string>
+    <string name="dashboard_invalid_background">Could not load this background image.</string>
+    <string name="dashboard_skin_local_only">This changes the launcher preview only.</string>
+    <string name="dashboard_slim_arms">Slim arms</string>
+    <string name="dashboard_more">More launcher actions</string>
+
+    <color name="dashboard_frost_base">#101521</color>
+    <color name="dashboard_frost_accent">#c6e7fa</color>
+    <dimen name="dashboard_frost_hero_height">132dp</dimen>
+    <string name="dashboard_frost_northbound">02 / NORTHBOUND</string>
+    <string name="dashboard_frost_title">Beyond the peaks</string>
+    <string name="dashboard_frost_tagline">A fresh look for your next Minecraft adventure.</string>
+    <string name="dashboard_frost_selected_profile">SELECTED PROFILE</string>
+    <string name="dashboard_frost_hide_skin">Hide skin</string>
+    <string name="dashboard_frost_skin_options">Skin options</string>
+    <string name="dashboard_frost_browse">Browse Resources</string>
+    <string name="dashboard_frost_browse_desc">Modpacks, mods and packs</string>
+    <string name="dashboard_frost_modpacks">Browse modpacks</string>
+    <string name="dashboard_frost_manager">Instance Manager</string>
+    <string name="dashboard_frost_manager_desc">Installed mods, packs and worlds</string>
+    <string name="dashboard_frost_shaders">Shader Packs</string>
+    <string name="dashboard_frost_worlds">Worlds</string>
+    <string name="dashboard_frost_header" translatable="false">MojoLauncher</string>
+    <string name="dashboard_frost_header_sub">Java Edition launcher</string>
+
+    <style name="DashboardFrostCaption">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">#adc0d7</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">1</item>
+    </style>
+    <style name="DashboardFrostShortcut">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:background">@drawable/dashboard_frost_button</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="DashboardFrostTileIcon">
+        <item name="android:layout_width">24dp</item>
+        <item name="android:layout_height">24dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:tint">@color/dashboard_frost_accent</item>
+    </style>
+    <style name="DashboardFrostTileText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style name="DashboardFrostTileTitle" parent="DashboardFrostCaption">
+        <item name="android:textColor">#f2f6ff</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="DashboardText">
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:shadowColor">#cc000000</item>
+        <item name="android:shadowDy">2</item>
+        <item name="android:shadowRadius">5</item>
+    </style>
+    <style name="DashboardAction" parent="DashboardText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:minWidth">44dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+    </style>
+    <style name="DashboardRailButton">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:padding">9dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:tint">#aab8d0</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+    </style>
+</resources>

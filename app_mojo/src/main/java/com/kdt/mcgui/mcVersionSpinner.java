@@ -62,6 +62,7 @@ public class mcVersionSpinner extends ExtendedTextView {
     private PopupWindow mPopupWindow = null;
     private Object mPopupAnimation;
     private int mSelectedIndex;
+    private boolean mFitPopupToAnchor;
 
     private final InstanceAdapter mProfileAdapter = new InstanceAdapter(new InstanceAdapterExtra[]{
             new InstanceAdapterExtra(VERSION_SPINNER_PROFILE_CREATE,
@@ -69,6 +70,10 @@ public class mcVersionSpinner extends ExtendedTextView {
                     ResourcesCompat.getDrawable(getResources(), R.drawable.ic_add, null)),
     });
 
+
+    public void fitPopupToAnchor() {
+        mFitPopupToAnchor = true;
+    }
 
     /** Set the selection AND saves it as a shared preference */
     public void setProfileSelection(int position){
@@ -132,6 +137,7 @@ public class mcVersionSpinner extends ExtendedTextView {
                     mPopupWindow.dismiss();
                     return;
                 }
+                if (mFitPopupToAnchor) mPopupWindow.setWidth(getWidth());
                 mPopupWindow.showAsDropDown(mcVersionSpinner.this, 0, offset);
                 // Post() is required for the layout inflation phase
                 post(() -> mListView.setSelection(mSelectedIndex));
@@ -166,7 +172,7 @@ public class mcVersionSpinner extends ExtendedTextView {
 
         mPopupWindow = new PopupWindow(mListView, MATCH_PARENT, getContext().getResources().getDimensionPixelOffset(R.dimen._184sdp));
         mPopupWindow.setElevation(5);
-        mPopupWindow.setClippingEnabled(false);
+        mPopupWindow.setClippingEnabled(mFitPopupToAnchor);
 
         // Block clicking outside of the popup window
         mPopupWindow.setOutsideTouchable(true);
