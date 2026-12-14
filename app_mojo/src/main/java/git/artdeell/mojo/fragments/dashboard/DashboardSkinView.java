@@ -26,9 +26,12 @@ public class DashboardSkinView extends View {
     private final Paint paint = new Paint();
     private final Matrix matrix = new Matrix();
     private final Bitmap defaultSkin;
+    private Bitmap renderedSkin;
+    private boolean renderedSlim;
     private float angle = 22;
     private float previousX;
     private int pointerId = -1;
+    private boolean interactive = true;
 
     public DashboardSkinView(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -38,6 +41,9 @@ public class DashboardSkinView extends View {
 
     public void setSkin(Bitmap texture, boolean slim) {
         if (texture == null) texture = defaultSkin;
+        if (renderedSkin == texture && renderedSlim == slim) return;
+        renderedSkin = texture;
+        renderedSlim = slim;
         boolean modern = texture.getHeight() == 64;
         int arm = modern && slim ? 3 : 4;
         faces.clear();
@@ -56,6 +62,10 @@ public class DashboardSkinView extends View {
             addBox(texture, 0, 4, -2, 4, 12, 4, 0, 48, 0.24f, false);
         }
         invalidate();
+    }
+
+    public void setInteractive(boolean interactive) {
+        this.interactive = interactive;
     }
 
     public void rotate(float degrees) {
@@ -114,6 +124,7 @@ public class DashboardSkinView extends View {
 
     @Override
     public boolean onTouchEvent(MotionEvent event) {
+        if (!interactive) return false;
         switch (event.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
                 pointerId = event.getPointerId(0);

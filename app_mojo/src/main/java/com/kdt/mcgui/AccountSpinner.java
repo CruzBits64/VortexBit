@@ -3,6 +3,7 @@ package com.kdt.mcgui;
 import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.Context;
+import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -17,6 +18,7 @@ import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -37,6 +39,7 @@ import git.artdeell.mojo.authenticator.listener.LoginListener;
 import git.artdeell.mojo.extra.ExtraConstants;
 import git.artdeell.mojo.extra.ExtraCore;
 import git.artdeell.mojo.extra.ExtraListener;
+import git.artdeell.mojo.fragments.dashboard.DashboardSkinView;
 import git.artdeell.mojo.progresskeeper.ProgressKeeper;
 
 import java.io.IOException;
@@ -48,6 +51,26 @@ import git.artdeell.mojo.R;
 
 public class AccountSpinner extends AppCompatSpinner implements LoginListener, AdapterView.OnItemSelectedListener, ValueAnimator.AnimatorUpdateListener {
     private Adapter mAdapter;
+    private Account mPreviewAccount;
+    private Bitmap mPreviewTexture;
+    private boolean mPreviewSlim;
+
+    /** Share the dashboard's loaded skin instead of fetching it again for the account chip. */
+    public void setLauncherPreviewSkin(@Nullable Account account, @Nullable Bitmap texture, boolean slim) {
+        mPreviewAccount = account;
+        mPreviewTexture = texture;
+        mPreviewSlim = slim;
+        View selected = getSelectedView();
+        if (selected != null) updatePreview(selected, (Account) getSelectedItem());
+    }
+
+    private void updatePreview(View row, @Nullable Account account) {
+        DashboardSkinView skin = row.findViewById(R.id.frost_account_skin);
+        if (skin == null || account == null) return;
+        boolean matches = account.isSameSavedAccount(mPreviewAccount);
+        skin.setSkin(matches ? mPreviewTexture : null, matches && mPreviewSlim);
+    }
+
     /* Login progress bar stuff */
     private int mMaxSteps = 5;
     private final ValueAnimator mLoginStepAnimator = ValueAnimator.ofFloat(mMaxSteps);
@@ -278,11 +301,40 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
         @NonNull
         @Override
         public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
+            if (getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE) {
+                return getFrostlineView(position, convertView, parent);
+            }
             if(convertView == null) {
                 convertView = mInflater.inflate(R.layout.item_account, parent, false);
             }
             populateView(convertView, position, false);
             return convertView;
+        }
+
+        private View getFrostlineView(int position, @Nullable View row, ViewGroup parent) {
+            if (row == null || row.findViewById(R.id.frost_account_skin) == null) {
+                row = mInflater.inflate(R.layout.item_frost_account_selected, parent, false);
+                DashboardSkinView model = row.findViewById(R.id.frost_account_skin);
+                model.setInteractive(false);
+            }
+            Account account = getItem(position);
+            boolean hasAccount = account != null;
+            TextView name = row.findViewById(R.id.frost_account_selected_name);
+            if (hasAccount) name.setText(account.username);
+            else name.setText(R.string.main_add_account);
+            row.findViewById(R.id.frost_account_add_icon).setVisibility(hasAccount ? View.GONE : View.VISIBLE);
+            row.findViewById(R.id.frost_account_skin).setVisibility(hasAccount ? View.VISIBLE : View.GONE);
+            ImageView provider = row.findViewById(R.id.frost_account_provider);
+            int providerIcon = hasAccount ? account.authType.iconResource : 0;
+            provider.setImageResource(providerIcon);
+            provider.setVisibility(providerIcon == 0 ? View.GONE : View.VISIBLE);
+            updatePreview(row, account);
+            if (!hasAccount && getCount() == 1) row.setOnClickListener(v -> createAccount());
+            else {
+                row.setOnClickListener(null);
+                row.setClickable(false);
+            }
+            return row;
         }
 
         @Override

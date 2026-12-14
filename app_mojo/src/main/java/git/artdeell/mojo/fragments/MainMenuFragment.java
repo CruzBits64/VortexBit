@@ -24,6 +24,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
+import com.kdt.mcgui.AccountSpinner;
 import com.kdt.mcgui.ProgressLayout;
 import com.kdt.mcgui.mcVersionSpinner;
 
@@ -335,13 +336,21 @@ public class MainMenuFragment extends Fragment {
             boolean hasLocalSkinSetting = account != null && account.isLocal() && account.launcherSkinPng != null;
             Bitmap local = hasLocalSkinSetting ? null : DashboardImages.load(app, true);
             if (local == null) Tools.runOnUiThread(() -> {
-                if (request == mSkinRequest && view == getView()) skin.setSkin(null, false);
+                applySkinPreview(view, skin, request, account, null, false);
             });
             Bitmap texture = local != null ? local : DashboardImages.loadAccountSkin(account);
             Tools.runOnUiThread(() -> {
-                if (request == mSkinRequest && view == getView()) skin.setSkin(texture, slim);
+                applySkinPreview(view, skin, request, account, texture, slim);
             });
         });
+    }
+
+    private void applySkinPreview(View view, DashboardSkinView skin, int request, @Nullable Account account,
+                                  @Nullable Bitmap texture, boolean slim) {
+        if (request != mSkinRequest || view != getView()) return;
+        skin.setSkin(texture, slim);
+        AccountSpinner spinner = requireActivity().findViewById(R.id.account_spinner);
+        if (spinner != null) spinner.setLauncherPreviewSkin(account, texture, slim);
     }
 
     private void openGameDirectory(Context context, @Nullable String subdirectory) {

@@ -61,6 +61,10 @@ public class Account {
         }
     }
 
+    public boolean isSameSavedAccount(Account other) {
+        return other != null && mSaveLocation != null && mSaveLocation.equals(other.mSaveLocation);
+    }
+
     public boolean isLocal(){
         return accessToken.equals("0");
     }
