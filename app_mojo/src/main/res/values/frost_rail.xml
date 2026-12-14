@@ -11,6 +11,6 @@
     <string name="dashboard_server_copy">Copy address</string>
     <string name="dashboard_server_remove">Remove bookmark</string>
     <string name="dashboard_server_copied">Server address copied.</string>
-    <string name="dashboard_about">About Vortex</string>
+    <string name="dashboard_about">About BC Launcher</string>
     <string name="dashboard_about_source">Source code</string>
 </resources>

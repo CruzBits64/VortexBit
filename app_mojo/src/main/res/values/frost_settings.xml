@@ -1,5 +1,5 @@
 <resources>
-    <string name="frost_settings_header_caption">VORTEX / CONTROL CENTER</string>
+    <string name="frost_settings_header_caption">BC LAUNCHER / CONTROL CENTER</string>
     <string name="frost_settings_general">General</string>
     <string name="frost_settings_general_desc">Launcher language and notification permission</string>
     <string name="frost_settings_category_index" translatable="false">%02d</string>

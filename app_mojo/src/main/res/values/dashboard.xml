@@ -35,7 +35,7 @@
     <string name="dashboard_frost_manager_desc">Installed mods, packs and worlds</string>
     <string name="dashboard_frost_shaders">Shader Packs</string>
     <string name="dashboard_frost_worlds">Worlds</string>
-    <string name="dashboard_frost_header" translatable="false">MojoLauncher</string>
+    <string name="dashboard_frost_header" translatable="false">@string/app_short_name</string>
     <string name="dashboard_frost_header_sub">Java Edition launcher</string>
 
     <style name="DashboardFrostCaption">

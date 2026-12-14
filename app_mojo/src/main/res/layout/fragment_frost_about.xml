@@ -20,13 +20,11 @@
                     android:background="#c0142338" android:importantForAccessibility="no" />
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical" android:orientation="vertical" android:padding="10dp">
-                    <ImageView android:layout_width="54dp" android:layout_height="43dp" android:padding="5dp"
-                        android:src="@drawable/ic_mojo_full" android:scaleType="fitCenter"
-                        android:background="@drawable/dashboard_frost_surface" android:importantForAccessibility="no" />
+                    <ImageView android:layout_width="match_parent" android:layout_height="74dp"
+                        android:src="@drawable/bc_launcher_artwork" android:scaleType="fitCenter" android:importantForAccessibility="no" />
                     <TextView style="@style/DashboardFrostCaption" android:layout_marginTop="8dp" android:letterSpacing="0.12"
                         android:text="@string/frost_about_identity" />
                     <TextView style="@style/FrostSettingsTitle" android:text="@string/frost_about_project" android:textSize="23sp" />
-                    <TextView style="@style/FrostAccountDescription" android:text="@string/dashboard_frost_header" />
                     <TextView android:id="@+id/frost_about_build_badge" style="@style/DashboardFrostCaption"
                         android:layout_width="wrap_content" android:layout_marginTop="6dp" android:padding="5dp"
                         android:background="@drawable/dashboard_frost_surface" android:textColor="@color/dashboard_frost_accent" />

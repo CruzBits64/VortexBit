@@ -57,7 +57,7 @@ public final class VortexUpdates {
 
     private static String assetFor(String type, String flavor) {
         if (!"full".equals(flavor) && !"noruntime".equals(flavor)) return "";
-        if ("debug".equals(type)) return "app-debug-" + flavor + ".apk";
+        if ("debug".equals(type)) return "full".equals(flavor) ? "BC-Launcher-full.apk" : "BC-Launcher-no-runtime.apk";
         if ("pubRelease".equals(type)) return "vortexbit-release-" + flavor + ".apk";
         return "";
     }
@@ -111,7 +111,7 @@ public final class VortexUpdates {
         connection.setReadTimeout(5000);
         connection.setInstanceFollowRedirects(false);
         connection.setRequestProperty("Accept", "application/vnd.github+json");
-        connection.setRequestProperty("User-Agent", "VortexBit-UpdateCheck");
+        connection.setRequestProperty("User-Agent", "BC-Launcher-UpdateCheck");
         try {
             int status = connection.getResponseCode();
             if (status == HttpURLConnection.HTTP_NOT_FOUND) return null;

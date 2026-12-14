@@ -1,12 +1,12 @@
 <resources>
-    <string name="frost_update_caption">VORTEX / LAUNCHER UPDATE</string>
+    <string name="frost_update_caption">BC LAUNCHER / UPDATE</string>
     <string name="frost_update_title">Update available</string>
     <string name="frost_update_builds">Build %1$d → %2$d</string>
     <string name="frost_update_later">Later</string>
     <string name="frost_update_details">Details</string>
     <string name="frost_update_check">Check for updates</string>
-    <string name="frost_update_checking">Checking Vortex releases…</string>
-    <string name="frost_update_none">No newer compatible Vortex release is available.</string>
+    <string name="frost_update_checking">Checking BC Launcher releases…</string>
+    <string name="frost_update_none">No newer compatible BC Launcher release is available.</string>
     <string name="frost_update_failed">Couldn’t check for updates. Try again later.</string>
     <string name="frost_update_notes_missing">Open the release page for download instructions and release notes.</string>
     <string name="frost_update_open">Open release page</string>
