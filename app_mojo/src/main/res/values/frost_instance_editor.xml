@@ -1,0 +1,39 @@
+<resources>
+    <string name="frost_editor_caption">FROSTLINE / INSTANCES</string>
+    <string name="frost_editor_title">Edit instance</string>
+    <string name="frost_editor_identity">INSTANCE IDENTITY</string>
+    <string name="frost_editor_version_preview">Minecraft %1$s</string>
+    <string name="frost_editor_profile">Profile</string>
+    <string name="frost_editor_java_renderer">Java &amp; Renderer</string>
+    <string name="frost_editor_edit_icon">Edit icon</string>
+
+    <style name="FrostEditorLabel" parent="DashboardFrostCaption">
+        <item name="android:maxLines">2</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">#ceddf0</item>
+    </style>
+    <style name="FrostEditorField">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:background">@drawable/frost_editor_field</item>
+        <item name="android:paddingStart">7dp</item>
+        <item name="android:paddingEnd">7dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">#f0f6ff</item>
+        <item name="android:textColorHint">#adbed4</item>
+    </style>
+    <style name="FrostEditorButton" parent="DashboardAction">
+        <item name="android:background">@drawable/dashboard_frost_button</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:shadowColor">@android:color/transparent</item>
+    </style>
+    <style name="FrostEditorPanel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/dashboard_frost_surface</item>
+        <item name="android:padding">7dp</item>
+    </style>
+</resources>

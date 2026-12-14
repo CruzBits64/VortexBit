@@ -3,6 +3,9 @@ package git.artdeell.mojo.fragments;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -74,6 +77,7 @@ public class InstanceEditorFragment extends Fragment implements CropperUtils.Cro
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         bindViews(view);
+        bindIdentityPreview(view);
 
         RendererCache list = RendererCache.getCompatibleRenderers(view.getContext());
         mRenderNames = list.rendererIds;
@@ -110,6 +114,9 @@ public class InstanceEditorFragment extends Fragment implements CropperUtils.Cro
             CropperUtils.startCropper(mCropperLauncher);
         });
 
+        View editIcon = view.findViewById(R.id.frost_editor_edit_icon);
+        if (editIcon != null) editIcon.setOnClickListener(v -> mInstanceIcon.performClick());
+
         mSharedDataCheckbox.setOnCheckedChangeListener((v,checked) ->{
             mInstance.sharedData = checked;
             int text = R.string.instance_shared_data_off;
@@ -125,6 +132,30 @@ public class InstanceEditorFragment extends Fragment implements CropperUtils.Cro
         }else {
             loadValues(selectedInstance, context);
         }
+    }
+
+    private void bindIdentityPreview(View view) {
+        TextView name = view.findViewById(R.id.frost_editor_identity_name);
+        TextView version = view.findViewById(R.id.frost_editor_identity_version);
+        if (name == null || version == null) return;
+        TextWatcher previewWatcher = new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                CharSequence nameText = mDefaultName.getText();
+                CharSequence versionText = mDefaultVersion.getText();
+                name.setText(TextUtils.isEmpty(nameText) ? getText(R.string.unnamed) : nameText);
+                version.setText(TextUtils.isEmpty(versionText) ? getText(R.string.version_select_hint)
+                        : getString(R.string.frost_editor_version_preview, versionText));
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {}
+        };
+        mDefaultName.addTextChangedListener(previewWatcher);
+        mDefaultVersion.addTextChangedListener(previewWatcher);
     }
 
     private View.OnClickListener getControlSelectListener() {

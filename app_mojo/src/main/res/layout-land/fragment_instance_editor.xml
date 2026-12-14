@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/dashboard_frost_base" android:orientation="vertical"
+    android:focusableInTouchMode="true" android:descendantFocusability="beforeDescendants"
+    android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="6dp">
+
+    <TextView style="@style/DashboardFrostCaption" android:letterSpacing="0.14"
+        android:text="@string/frost_editor_caption" />
+    <TextView style="@style/FrostSettingsTitle" android:text="@string/frost_editor_title" android:textSize="23sp"
+        android:layout_marginBottom="6dp" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:baselineAligned="false">
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2"
+                android:layout_marginEnd="7dp" android:background="@drawable/dashboard_frost_surface"
+                android:padding="1dp" android:clipToOutline="true">
+                <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:src="@drawable/dashboard_frostline" android:scaleType="centerCrop"
+                    android:importantForAccessibility="no" />
+                <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="#b0142338" />
+                <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:fillViewport="true">
+                  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="9dp">
+                    <TextView style="@style/DashboardFrostCaption" android:letterSpacing="0.12"
+                        android:text="@string/frost_editor_identity" />
+                    <TextView android:id="@+id/frost_editor_identity_name" style="@style/FrostSettingsTitle"
+                        android:layout_marginTop="4dp" android:maxLines="3" android:ellipsize="end" />
+                    <TextView android:id="@+id/frost_editor_identity_version" style="@style/FrostEditorLabel"
+                        android:layout_marginTop="3dp" android:ellipsize="end" />
+                    <Space android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1" android:minHeight="7dp" />
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical"
+                        android:background="@drawable/dashboard_frost_button" android:paddingEnd="5dp">
+                        <ImageView android:id="@id/vprof_editor_instance_icon" android:layout_width="48dp" android:layout_height="48dp"
+                            android:padding="6dp" android:scaleType="fitCenter" android:contentDescription="@string/frost_editor_edit_icon"
+                            android:focusable="true" />
+                        <Button android:id="@+id/frost_editor_edit_icon" style="@style/FrostEditorButton"
+                            android:background="?android:attr/selectableItemBackground" android:text="@string/frost_editor_edit_icon" />
+                    </LinearLayout>
+                  </LinearLayout>
+                </ScrollView>
+            </FrameLayout>
+
+            <ScrollView android:id="@+id/frost_editor_fields_scroll" android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="3" android:clipToPadding="false" android:paddingBottom="5dp">
+              <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <LinearLayout style="@style/FrostEditorPanel">
+                    <TextView style="@style/DashboardFrostTileTitle" android:text="@string/frost_editor_profile" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp" android:baselineAligned="false">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                            android:layout_marginEnd="6dp" android:orientation="vertical">
+                            <TextView style="@style/FrostEditorLabel" android:labelFor="@id/vprof_editor_instance_name" android:text="@string/profiles_profile_name" />
+                            <EditText android:id="@id/vprof_editor_instance_name" style="@style/FrostEditorField"
+                                android:hint="@string/unnamed" android:inputType="textPersonName" android:imeOptions="actionDone" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView style="@style/FrostEditorLabel" android:labelFor="@id/vprof_editor_version_spinner" android:text="@string/profiles_profile_version" />
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                                <TextView android:id="@id/vprof_editor_version_spinner" style="@style/FrostEditorField"
+                                    android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="4dp" android:maxLines="1"
+                                    android:ellipsize="end" android:focusable="true" android:freezesText="true" android:hint="@string/version_select_hint" />
+                                <Button android:id="@id/vprof_editor_version_button" style="@style/FrostEditorButton" android:text="@string/global_select" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                    <TextView style="@style/FrostEditorLabel" android:layout_marginTop="4dp"
+                        android:labelFor="@id/vprof_editor_ctrl_spinner" android:text="@string/default_control" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                        <TextView android:id="@id/vprof_editor_ctrl_spinner" style="@style/FrostEditorField"
+                            android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="4dp" android:maxLines="1"
+                            android:ellipsize="end" android:focusable="true" android:hint="@string/use_global_default" />
+                        <Button android:id="@id/vprof_editor_ctrl_button" style="@style/FrostEditorButton" android:text="@string/global_select" />
+                    </LinearLayout>
+                    <TextView style="@style/FrostEditorLabel" android:layout_marginTop="4dp"
+                        android:labelFor="@id/vprof_editor_data_checkbox_container" android:text="@string/instance_shared_data" />
+                    <CheckBox android:id="@id/vprof_editor_data_checkbox_container" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:minHeight="40dp" android:textSize="11sp" android:textColor="#e1ecfa" android:buttonTint="@color/dashboard_frost_accent"
+                        android:text="@string/instance_shared_data_off" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/FrostEditorPanel" android:layout_marginTop="6dp">
+                    <TextView style="@style/DashboardFrostTileTitle" android:text="@string/frost_editor_java_renderer" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp" android:baselineAligned="false">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                            android:layout_marginEnd="6dp" android:orientation="vertical">
+                            <TextView style="@style/FrostEditorLabel" android:labelFor="@id/vprof_editor_spinner_runtime" android:text="@string/pedit_java_runtime" />
+                            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                                <Spinner android:id="@id/vprof_editor_spinner_runtime" style="@style/FrostEditorField"
+                                    android:paddingStart="0dp" android:paddingEnd="15dp" />
+                                <ImageView android:layout_width="9dp" android:layout_height="9dp" android:layout_gravity="end|center_vertical"
+                                    android:layout_marginEnd="6dp" android:rotation="180" android:src="@drawable/spinner_arrow"
+                                    android:tint="@color/dashboard_frost_accent" android:importantForAccessibility="no" />
+                            </FrameLayout>
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView style="@style/FrostEditorLabel" android:labelFor="@id/vprof_editor_instance_renderer" android:text="@string/pedit_renderer" />
+                            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                                <Spinner android:id="@id/vprof_editor_instance_renderer" style="@style/FrostEditorField"
+                                    android:paddingStart="0dp" android:paddingEnd="15dp" />
+                                <ImageView android:layout_width="9dp" android:layout_height="9dp" android:layout_gravity="end|center_vertical"
+                                    android:layout_marginEnd="6dp" android:rotation="180" android:src="@drawable/spinner_arrow"
+                                    android:tint="@color/dashboard_frost_accent" android:importantForAccessibility="no" />
+                            </FrameLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                    <TextView style="@style/FrostEditorLabel" android:layout_marginTop="4dp"
+                        android:labelFor="@id/vprof_editor_jre_args" android:text="@string/pvc_jvmArgs" />
+                    <EditText android:id="@id/vprof_editor_jre_args" style="@style/FrostEditorField"
+                        android:hint="@string/use_global_default" android:inputType="text" android:imeOptions="actionDone" />
+                </LinearLayout>
+              </LinearLayout>
+            </ScrollView>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="end|center_vertical" android:paddingTop="4dp" android:paddingBottom="4dp">
+        <Button android:id="@id/vprof_editor_delete_button" style="@style/FrostEditorButton" android:minWidth="75dp"
+            android:layout_marginEnd="6dp" android:background="@drawable/frost_editor_delete" android:textColor="#ffc7ce"
+            android:text="@string/global_delete" />
+        <Button android:id="@id/vprof_editor_save_button" style="@style/FrostEditorButton" android:minWidth="85dp"
+            android:background="@drawable/dashboard_frost_play" android:textColor="#14243a" android:text="@string/global_save" />
+    </LinearLayout>
+</LinearLayout>
