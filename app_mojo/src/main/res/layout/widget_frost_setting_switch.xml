@@ -1,0 +1,6 @@
+<androidx.appcompat.widget.SwitchCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/switchWidget"
+    style="@style/Widget.AppCompat.CompoundButton.Switch" android:layout_width="wrap_content" android:layout_height="wrap_content"
+    android:thumb="@drawable/frost_settings_switch_thumb" app:track="@drawable/frost_settings_switch_track"
+    android:clickable="false" android:focusable="false" android:background="@null"
+    app:thumbTint="@color/frost_settings_switch_thumb" app:trackTint="@color/frost_settings_switch_track" app:switchMinWidth="42dp" />

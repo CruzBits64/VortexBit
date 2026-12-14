@@ -1,0 +1,9 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp"
+    android:background="@drawable/frost_settings_row" android:gravity="center_vertical"
+    android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="9dp" android:paddingBottom="9dp">
+    <include layout="@layout/item_frost_setting_text" android:layout_width="0dp"
+        android:layout_height="wrap_content" android:layout_weight="1" />
+    <FrameLayout android:id="@android:id/widget_frame" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_marginStart="9dp" />
+</LinearLayout>

@@ -12,7 +12,10 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
-import androidx.preference.PreferenceScreen;
+import androidx.preference.PreferenceCategory;
+import androidx.preference.PreferenceGroup;
+import androidx.preference.SeekBarPreference;
+import androidx.preference.SwitchPreferenceCompat;
 
 import git.artdeell.mojo.LauncherActivity;
 import git.artdeell.mojo.R;
@@ -32,14 +35,33 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         boolean embedded = getParentFragment() instanceof FrostSettingsFragment;
         view.setBackgroundColor(embedded ? Color.TRANSPARENT : getResources().getColor(R.color.background_app));
-        if (embedded) {
-            PreferenceScreen screen = getPreferenceScreen();
-            for (int i = 0; i < screen.getPreferenceCount(); i++) {
-                Preference preference = screen.getPreference(i);
-                if (preference instanceof BackButtonPreference) preference.setVisible(false);
-            }
-        }
+        if (embedded) applyFrostRows(getPreferenceScreen());
         super.onViewCreated(view, savedInstanceState);
+        if (embedded) {
+            setDivider(null);
+            setDividerHeight(0);
+        }
+    }
+
+    private static void applyFrostRows(PreferenceGroup group) {
+        for (int i = 0; i < group.getPreferenceCount(); i++) {
+            Preference preference = group.getPreference(i);
+            if (preference instanceof BackButtonPreference) {
+                preference.setVisible(false);
+                continue;
+            }
+            if (preference instanceof PreferenceCategory) {
+                preference.setLayoutResource(R.layout.item_frost_setting_heading);
+            } else if (preference instanceof SeekBarPreference) {
+                preference.setLayoutResource(R.layout.item_frost_setting_seek);
+            } else {
+                preference.setLayoutResource(R.layout.item_frost_setting);
+                if (preference instanceof SwitchPreferenceCompat) {
+                    preference.setWidgetLayoutResource(R.layout.widget_frost_setting_switch);
+                }
+            }
+            if (preference instanceof PreferenceGroup) applyFrostRows((PreferenceGroup) preference);
+        }
     }
 
     @Override

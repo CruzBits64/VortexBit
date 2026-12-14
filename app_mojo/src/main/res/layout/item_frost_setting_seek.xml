@@ -1,0 +1,13 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+    android:background="@drawable/frost_settings_row" android:paddingStart="16dp" android:paddingEnd="16dp"
+    android:paddingTop="9dp" android:paddingBottom="7dp">
+    <include layout="@layout/item_frost_setting_text" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <SeekBar android:id="@+id/seekbar" style="@style/Widget.AppCompat.SeekBar"
+            android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1"
+            android:progressTint="#a5e0ff" android:progressBackgroundTint="#57758b" android:thumb="@drawable/frost_settings_seek_thumb" />
+        <TextView android:id="@+id/seekbar_value" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="8dp" android:fontFamily="monospace" android:textSize="12sp" android:textColor="#d7f1ff" />
+    </LinearLayout>
+</LinearLayout>

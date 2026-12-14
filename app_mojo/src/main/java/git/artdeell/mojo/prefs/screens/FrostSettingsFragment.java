@@ -50,6 +50,8 @@ public class FrostSettingsFragment extends Fragment {
             View row = inflater.inflate(R.layout.item_frost_settings_category, categories, false);
             ((ImageView) row.findViewById(R.id.frost_settings_category_icon)).setImageResource(section.icon);
             ((TextView) row.findViewById(R.id.frost_settings_category_title)).setText(section.title);
+            ((TextView) row.findViewById(R.id.frost_settings_category_index))
+                    .setText(getString(R.string.frost_settings_category_index, i + 1));
             row.setOnClickListener(v -> selectSection(view, index));
             categories.addView(row);
         }
@@ -76,17 +78,17 @@ public class FrostSettingsFragment extends Fragment {
 
     private enum Section {
         VIDEO(R.string.preference_video_title, R.string.preference_video_description,
-                R.drawable.ic_px_image, LauncherPreferenceVideoFragment.class),
+                R.drawable.ic_frost_rail_background, LauncherPreferenceVideoFragment.class),
         CONTROLS(R.string.preference_control_title, R.string.preference_control_description,
-                R.drawable.ic_px_gamepad, LauncherPreferenceControlFragment.class),
+                R.drawable.ic_frost_rail_clients, LauncherPreferenceControlFragment.class),
         JAVA(R.string.preference_java_title, R.string.preference_java_description,
-                R.drawable.ic_px_java, LauncherPreferenceJavaFragment.class),
+                R.drawable.ic_frost_rail_instance, LauncherPreferenceJavaFragment.class),
         MISC(R.string.preference_misc_title, R.string.preference_misc_description,
-                R.drawable.ic_px_alt_sliders, LauncherPreferenceMiscellaneousFragment.class),
+                R.drawable.ic_frost_rail_packs, LauncherPreferenceMiscellaneousFragment.class),
         EXPERIMENTAL(R.string.preference_experimental_title, R.string.preference_experimental_description,
-                R.drawable.ic_px_experiment, LauncherPreferenceExperimentalFragment.class),
+                R.drawable.ic_frost_rail_mods, LauncherPreferenceExperimentalFragment.class),
         GENERAL(R.string.frost_settings_general, R.string.frost_settings_general_desc,
-                R.drawable.ic_px_sliders, LauncherPreferenceFragment.class);
+                R.drawable.ic_frost_rail_settings, LauncherPreferenceFragment.class);
 
         final int title;
         final int summary;

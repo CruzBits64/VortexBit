@@ -1,7 +1,8 @@
 <resources>
-    <string name="frost_settings_header_caption">LAUNCHER PREFERENCES</string>
+    <string name="frost_settings_header_caption">VORTEX / CONTROL CENTER</string>
     <string name="frost_settings_general">General</string>
     <string name="frost_settings_general_desc">Launcher language and notification permission</string>
+    <string name="frost_settings_category_index" translatable="false">%02d</string>
     <style name="FrostSettingsTitle">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>

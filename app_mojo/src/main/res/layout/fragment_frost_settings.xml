@@ -3,15 +3,15 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/dashboard_frost_base"
+    android:background="@drawable/frost_settings_backdrop"
     android:orientation="vertical"
-    android:padding="9dp">
+    android:padding="12dp">
 
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginBottom="7dp" android:baselineAligned="false" android:gravity="center_vertical">
         <ImageButton android:id="@+id/frost_settings_back" android:layout_width="44dp"
             android:layout_height="44dp" android:layout_marginEnd="8dp"
-            android:background="@drawable/dashboard_frost_button" android:padding="12dp" android:scaleType="fitCenter"
+            android:background="@drawable/frost_settings_category" android:padding="12dp" android:scaleType="fitCenter"
             android:src="@drawable/ic_px_arrow_left" android:tint="@color/dashboard_frost_accent"
             android:contentDescription="@string/preference_back_title" />
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
@@ -26,7 +26,7 @@
         android:layout_height="0dp" android:layout_weight="1">
         <androidx.constraintlayout.widget.Guideline android:id="@+id/frost_settings_split"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:orientation="vertical" app:layout_constraintGuide_percent="0.43" />
+            android:orientation="vertical" app:layout_constraintGuide_percent="0.30" />
         <ScrollView android:layout_width="0dp" android:layout_height="0dp"
             android:layout_marginEnd="7dp" android:fillViewport="true"
             app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toStartOf="@id/frost_settings_split"
@@ -35,8 +35,8 @@
                 android:layout_height="wrap_content" android:orientation="vertical" />
         </ScrollView>
         <LinearLayout android:layout_width="0dp" android:layout_height="0dp"
-            android:background="@drawable/dashboard_frost_surface" android:orientation="vertical"
-            android:padding="1dp"
+            android:background="@drawable/frost_settings_panel" android:orientation="vertical"
+            android:padding="5dp"
             app:layout_constraintStart_toEndOf="@id/frost_settings_split" app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -46,7 +46,7 @@
                 <TextView android:id="@+id/frost_settings_detail_subtitle" style="@style/FrostAccountDescription"
                     android:maxLines="2" android:ellipsize="end" />
             </LinearLayout>
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#34435d" />
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#40add8f1" />
             <androidx.fragment.app.FragmentContainerView android:id="@+id/frost_settings_detail"
                 android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
         </LinearLayout>

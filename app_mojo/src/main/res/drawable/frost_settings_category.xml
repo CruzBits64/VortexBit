@@ -4,12 +4,12 @@
         <selector>
             <item android:state_selected="true">
                 <shape>
-                    <solid android:color="#263c59" />
+                    <solid android:color="#355770" />
                     <corners android:radius="9dp" />
                     <stroke android:width="1dp" android:color="@color/dashboard_frost_accent" />
                 </shape>
             </item>
-            <item android:drawable="@drawable/dashboard_frost_surface" />
+            <item android:drawable="@drawable/frost_settings_panel" />
         </selector>
     </item>
 </ripple>
