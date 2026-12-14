@@ -1,0 +1,17 @@
+<resources>
+    <string name="dashboard_clients">Clients</string>
+    <string name="dashboard_clients_empty">No installed instances. Create one to get started.</string>
+    <string name="dashboard_client_row">%1$s · %2$s</string>
+    <string name="dashboard_servers">Servers</string>
+    <string name="dashboard_servers_empty">Save a Java server address to copy into Minecraft’s Multiplayer menu.</string>
+    <string name="dashboard_server_add">Add server</string>
+    <string name="dashboard_server_address">Address, e.g. play.example.com:25565</string>
+    <string name="dashboard_server_invalid">Enter a hostname or IP address, with an optional port.</string>
+    <string name="dashboard_server_duplicate">This server address is already saved.</string>
+    <string name="dashboard_server_copy">Copy address</string>
+    <string name="dashboard_server_remove">Remove bookmark</string>
+    <string name="dashboard_server_copied">Server address copied.</string>
+    <string name="dashboard_about">About Vortex</string>
+    <string name="dashboard_about_description">VortexBit is a Frostline interface for MojoLauncher, a Minecraft Java Edition launcher.\n\nLauncher version: %1$s</string>
+    <string name="dashboard_about_source">Source code</string>
+</resources>

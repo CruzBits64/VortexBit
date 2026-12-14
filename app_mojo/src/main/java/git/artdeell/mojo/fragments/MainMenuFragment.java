@@ -27,6 +27,7 @@ import androidx.fragment.app.FragmentManager;
 import com.kdt.mcgui.ProgressLayout;
 import com.kdt.mcgui.mcVersionSpinner;
 
+import git.artdeell.mojo.BuildConfig;
 import git.artdeell.mojo.CustomControlsActivity;
 import git.artdeell.mojo.LauncherActivity;
 import git.artdeell.mojo.MojoApplication;
@@ -40,6 +41,7 @@ import git.artdeell.mojo.extra.ExtraCore;
 import git.artdeell.mojo.fragments.dashboard.DashboardImages;
 import git.artdeell.mojo.fragments.dashboard.DashboardSkinView;
 import git.artdeell.mojo.fragments.dashboard.ResourceGridDialog;
+import git.artdeell.mojo.fragments.dashboard.ServerBookmarks;
 import git.artdeell.mojo.fragments.dashboard.WallpaperPickerDialog;
 import git.artdeell.mojo.instances.Instance;
 import git.artdeell.mojo.instances.Instances;
@@ -48,6 +50,7 @@ import git.artdeell.mojo.utils.FileUtils;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.List;
 
 public class MainMenuFragment extends Fragment {
     public static final String TAG = "MainMenuFragment";
@@ -116,6 +119,9 @@ public class MainMenuFragment extends Fragment {
                             if (position == 0) openGameDirectory(requireContext(), "mods");
                             else runInstallerWithConfirmation();
                         }).show());
+        view.findViewById(R.id.dashboard_clients).setOnClickListener(v -> showInstalledClients(view));
+        view.findViewById(R.id.dashboard_servers).setOnClickListener(v -> ServerBookmarks.show(requireContext()));
+        view.findViewById(R.id.dashboard_about).setOnClickListener(v -> showAboutVortex());
         view.findViewById(R.id.dashboard_packs).setOnClickListener(v -> openGameDirectory(v.getContext(), "resourcepacks"));
         FragmentManager dialogs = getChildFragmentManager();
         dialogs.setFragmentResultListener(ResourceGridDialog.RESULT, getViewLifecycleOwner(),
@@ -148,6 +154,56 @@ public class MainMenuFragment extends Fragment {
                     new Rect(0, 0, skinControls.getWidth(), skinControls.getHeight())));
         });
         loadWallpaper();
+    }
+
+    private void showInstalledClients(View dashboard) {
+        View shortcut = dashboard.findViewById(R.id.dashboard_clients);
+        shortcut.setEnabled(false);
+        MojoApplication.sExecutorService.execute(() -> {
+            try {
+                List<Instance> clients = Instances.loadAllInstances();
+                Tools.runOnUiThread(() -> {
+                    shortcut.setEnabled(true);
+                    if (dashboard != getView() || !isResumed()) return;
+                    AlertDialog.Builder dialog = new AlertDialog.Builder(requireContext())
+                            .setTitle(R.string.dashboard_clients)
+                            .setPositiveButton(R.string.dashboard_new, (d, which) ->
+                                    Tools.swapFragment(requireActivity(), ProfileTypeSelectFragment.class,
+                                            ProfileTypeSelectFragment.TAG, null))
+                            .setNegativeButton(android.R.string.cancel, null);
+                    if (clients.isEmpty()) {
+                        dialog.setMessage(R.string.dashboard_clients_empty);
+                    } else {
+                        CharSequence[] rows = new CharSequence[clients.size()];
+                        for (int i = 0; i < rows.length; i++) {
+                            Instance client = clients.get(i);
+                            String name = client.name == null || client.name.isEmpty() ? getString(R.string.unnamed) : client.name;
+                            rows[i] = getString(R.string.dashboard_client_row, name, client.versionId);
+                        }
+                        dialog.setItems(rows, (d, which) -> {
+                            Instances.setSelectedInstance(clients.get(which));
+                            mVersionSpinner.reloadProfiles();
+                        });
+                    }
+                    dialog.show();
+                });
+            } catch (IOException e) {
+                Tools.runOnUiThread(() -> {
+                    shortcut.setEnabled(true);
+                    if (dashboard == getView() && isResumed()) Tools.showError(requireContext(), e);
+                });
+            }
+        });
+    }
+
+    private void showAboutVortex() {
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.dashboard_about)
+                .setMessage(getString(R.string.dashboard_about_description, BuildConfig.VERSION_NAME))
+                .setPositiveButton(R.string.dashboard_about_source, (dialog, which) ->
+                        Tools.openURL(requireActivity(), "https://github.com/CruzBits64/VortexBit"))
+                .setNegativeButton(android.R.string.ok, null)
+                .show();
     }
 
     private void openResourceCategory(@Nullable String category) {

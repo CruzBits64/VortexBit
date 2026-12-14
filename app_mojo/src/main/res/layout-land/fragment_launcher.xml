@@ -8,35 +8,44 @@
     android:orientation="horizontal">
 
     <ScrollView
-        android:layout_width="51dp"
+        android:layout_width="48dp"
         android:layout_height="match_parent"
-        android:background="#111724"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="4dp"
+        android:background="@drawable/dashboard_rail_outline"
         android:scrollbars="none">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:paddingTop="5dp"
-            android:paddingBottom="5dp">
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
             <ImageButton android:id="@+id/dashboard_home" style="@style/DashboardRailButton"
-                android:background="@drawable/dashboard_frost_button"
+                android:background="@drawable/dashboard_rail_current"
                 android:tint="@color/dashboard_frost_accent"
                 android:contentDescription="@string/dashboard_home" android:src="@drawable/ic_px_home" />
             <ImageButton android:id="@+id/dashboard_new" style="@style/DashboardRailButton"
                 android:contentDescription="@string/dashboard_new" android:src="@drawable/ic_dashboard_add" />
             <ImageButton android:id="@+id/dashboard_mods" style="@style/DashboardRailButton"
                 android:contentDescription="@string/dashboard_mods" android:src="@drawable/ic_px_java_run" />
+            <ImageButton android:id="@+id/dashboard_clients" style="@style/DashboardRailButton"
+                android:contentDescription="@string/dashboard_clients" android:src="@drawable/ic_px_gamepad" />
+            <ImageButton android:id="@+id/dashboard_servers" style="@style/DashboardRailButton"
+                android:contentDescription="@string/dashboard_servers" android:src="@drawable/ic_dashboard_servers" />
+            <ImageButton android:id="@+id/dashboard_settings" style="@style/DashboardRailButton"
+                android:contentDescription="@string/dashboard_settings" android:src="@drawable/ic_px_sliders" />
+            <ImageButton android:id="@+id/dashboard_about" style="@style/DashboardRailButton"
+                android:contentDescription="@string/dashboard_about" android:src="@drawable/ic_dashboard_info" />
+            <View android:layout_width="26dp" android:layout_height="1dp" android:layout_marginTop="2dp"
+                android:layout_marginBottom="2dp" android:background="#425571" />
             <ImageButton android:id="@+id/dashboard_packs" style="@style/DashboardRailButton"
                 android:contentDescription="@string/dashboard_packs" android:src="@drawable/ic_px_folder" />
             <ImageButton android:id="@+id/dashboard_background" style="@style/DashboardRailButton"
                 android:contentDescription="@string/dashboard_background" android:src="@drawable/ic_px_image" />
-            <ImageButton android:id="@+id/dashboard_settings" style="@style/DashboardRailButton"
-                android:contentDescription="@string/dashboard_settings" android:src="@drawable/ic_px_sliders" />
         </LinearLayout>
     </ScrollView>
-
-    <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#34435d" />
 
     <ScrollView
         android:layout_width="0dp"
