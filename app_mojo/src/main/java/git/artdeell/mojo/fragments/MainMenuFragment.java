@@ -5,37 +5,61 @@ import static git.artdeell.mojo.Tools.shareLog;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import com.kdt.mcgui.ProgressLayout;
 import com.kdt.mcgui.mcVersionSpinner;
 
 import git.artdeell.mojo.CustomControlsActivity;
+import git.artdeell.mojo.LauncherActivity;
+import git.artdeell.mojo.MojoApplication;
 import git.artdeell.mojo.R;
-
 import git.artdeell.mojo.Tools;
+import git.artdeell.mojo.authenticator.accounts.Accounts;
 import git.artdeell.mojo.contracts.OpenDocumentWithExtension;
 import git.artdeell.mojo.extra.ExtraConstants;
 import git.artdeell.mojo.extra.ExtraCore;
+import git.artdeell.mojo.fragments.dashboard.DashboardImages;
+import git.artdeell.mojo.fragments.dashboard.DashboardSkinView;
 import git.artdeell.mojo.instances.Instance;
 import git.artdeell.mojo.instances.Instances;
+import git.artdeell.mojo.prefs.LauncherPreferences;
 import git.artdeell.mojo.utils.FileUtils;
 
 import java.io.File;
+import java.io.IOException;
 
 public class MainMenuFragment extends Fragment {
     public static final String TAG = "MainMenuFragment";
 
+    private static final String PREF_SLIM_SKIN = "dashboard_slim_skin";
+
     private mcVersionSpinner mVersionSpinner;
+    private int mSkinRequest;
+    private int mWallpaperRequest;
+    private final SharedPreferences.OnSharedPreferenceChangeListener mDashboardPreferences = (prefs, key) -> {
+        if (Accounts.PROFILE_PREF_FILE.equals(key) || PREF_SLIM_SKIN.equals(key)) loadSkin();
+    };
+    private final ActivityResultLauncher<String> mSkinPicker = registerForActivityResult(
+            new ActivityResultContracts.GetContent(), uri -> importDashboardImage(uri, true));
+    private final ActivityResultLauncher<String> mWallpaperPicker = registerForActivityResult(
+            new ActivityResultContracts.GetContent(), uri -> importDashboardImage(uri, false));
 
     private final ActivityResultLauncher<Object> mModInstallerLauncher =
             registerForActivityResult(new OpenDocumentWithExtension("jar"), (data)->{
@@ -48,43 +72,197 @@ public class MainMenuFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        Button mNewsButton = view.findViewById(R.id.news_button);
-        Button mDiscordButton = view.findViewById(R.id.social_media_button);
-        Button mCustomControlButton = view.findViewById(R.id.custom_control_button);
-        Button mInstallJarButton = view.findViewById(R.id.install_jar_button);
-        Button mShareLogsButton = view.findViewById(R.id.share_logs_button);
-        Button mOpenDirectoryButton = view.findViewById(R.id.open_files_button);
-
-        ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
-        Button mPlayButton = view.findViewById(R.id.play_button);
+        ImageButton editProfile = view.findViewById(R.id.edit_profile_button);
+        Button play = view.findViewById(R.id.play_button);
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
+        editProfile.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
+        play.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
 
-        mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
-        mDiscordButton.setOnClickListener(v -> Tools.openURL(requireActivity(), getString(R.string.social_media_invite)));
-        mCustomControlButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
-        mInstallJarButton.setOnClickListener(v -> runInstallerWithConfirmation());
-        mEditProfileButton.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
+        DashboardSkinView skin = view.findViewById(R.id.dashboard_skin);
+        if (skin != null) {
+            bindLandscape(view, skin);
+            return;
+        }
 
-        mPlayButton.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
-
-        mShareLogsButton.setOnClickListener((v) -> shareLog(requireContext()));
-
-        mOpenDirectoryButton.setOnClickListener((v)-> openGameDirectory(v.getContext()));
-
-
-        mNewsButton.setOnLongClickListener((v)->{
+        View news = view.findViewById(R.id.news_button);
+        news.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
+        news.setOnLongClickListener(v -> {
             Tools.swapFragment(requireActivity(), GamepadMapperFragment.class, GamepadMapperFragment.TAG, null);
             return true;
         });
+        view.findViewById(R.id.social_media_button).setOnClickListener(v -> openSocialMedia());
+        view.findViewById(R.id.custom_control_button).setOnClickListener(v -> openControls());
+        view.findViewById(R.id.install_jar_button).setOnClickListener(v -> runInstallerWithConfirmation());
+        view.findViewById(R.id.share_logs_button).setOnClickListener(v -> shareLog(requireContext()));
+        view.findViewById(R.id.open_files_button).setOnClickListener(v -> openGameDirectory(v.getContext(), null));
     }
 
-    private void openGameDirectory(Context context) {
+    private void bindLandscape(View view, DashboardSkinView skin) {
+        mVersionSpinner.fitPopupToAnchor();
+        View home = view.findViewById(R.id.dashboard_home);
+        home.setOnClickListener(v -> showDashboardActions());
+        home.setOnLongClickListener(v -> {
+            Tools.swapFragment(requireActivity(), GamepadMapperFragment.class, GamepadMapperFragment.TAG, null);
+            return true;
+        });
+        view.findViewById(R.id.dashboard_new).setOnClickListener(v -> Tools.swapFragment(requireActivity(),
+                ProfileTypeSelectFragment.class, ProfileTypeSelectFragment.TAG, null));
+        view.findViewById(R.id.dashboard_mods).setOnClickListener(v -> new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.dashboard_mods)
+                .setItems(new CharSequence[]{getText(R.string.mcl_button_open_directory), getText(R.string.main_install_jar_file)},
+                        (dialog, position) -> {
+                            if (position == 0) openGameDirectory(requireContext(), "mods");
+                            else runInstallerWithConfirmation();
+                        }).show());
+        view.findViewById(R.id.dashboard_packs).setOnClickListener(v -> openGameDirectory(v.getContext(), "resourcepacks"));
+        view.findViewById(R.id.dashboard_browse).setOnClickListener(v -> showResourceShortcuts(true));
+        view.findViewById(R.id.dashboard_manager).setOnClickListener(v -> showResourceShortcuts(false));
+        view.findViewById(R.id.dashboard_background).setOnClickListener(v -> showImageOptions(false));
+        view.findViewById(R.id.dashboard_settings).setOnClickListener(v ->
+                ((LauncherActivity) requireActivity()).openLauncherSettings());
+        view.findViewById(R.id.dashboard_rotate_left).setOnClickListener(v -> skin.rotate(-30));
+        view.findViewById(R.id.dashboard_rotate_right).setOnClickListener(v -> skin.rotate(30));
+        view.findViewById(R.id.dashboard_change_skin).setOnClickListener(v -> showImageOptions(true));
+        View skinControls = view.findViewById(R.id.dashboard_skin_controls);
+        Button skinToggle = view.findViewById(R.id.dashboard_skin_toggle);
+        skinToggle.setOnClickListener(v -> {
+            boolean show = skinControls.getVisibility() != View.VISIBLE;
+            skinControls.setVisibility(show ? View.VISIBLE : View.GONE);
+            skinToggle.setText(show ? R.string.dashboard_frost_hide_skin : R.string.dashboard_change_skin);
+            if (show) skinControls.post(() -> skinControls.requestRectangleOnScreen(
+                    new Rect(0, 0, skinControls.getWidth(), skinControls.getHeight())));
+        });
+        loadWallpaper();
+    }
+
+    private void showResourceShortcuts(boolean browse) {
+        CharSequence[] choices = {
+                getText(browse ? R.string.dashboard_frost_modpacks : R.string.dashboard_frost_worlds),
+                getText(R.string.dashboard_mods), getText(R.string.dashboard_packs),
+                getText(R.string.dashboard_frost_shaders)
+        };
+        new AlertDialog.Builder(requireContext()).setTitle(browse ? R.string.dashboard_frost_browse : R.string.dashboard_frost_manager)
+                .setItems(choices, (dialog, position) -> {
+                    if (browse && position == 0) {
+                        Tools.swapFragment(requireActivity(), SearchModFragment.class, SearchModFragment.TAG, null);
+                    } else {
+                        String[] folders = {"saves", "mods", "resourcepacks", "shaderpacks"};
+                        openGameDirectory(requireContext(), folders[position]);
+                    }
+                }).show();
+    }
+
+    private void showDashboardActions() {
+        new AlertDialog.Builder(requireContext()).setTitle(R.string.dashboard_more).setItems(new CharSequence[]{
+                getText(R.string.mcl_tab_wiki), getText(R.string.mcl_button_social_media),
+                getText(R.string.mcl_option_customcontrol), getText(R.string.main_share_logs),
+                getText(R.string.mcl_button_open_directory)
+        }, (dialog, position) -> {
+            switch (position) {
+                case 0: Tools.openURL(requireActivity(), Tools.URL_HOME); break;
+                case 1: openSocialMedia(); break;
+                case 2: openControls(); break;
+                case 3: shareLog(requireContext()); break;
+                case 4: openGameDirectory(requireContext(), null); break;
+            }
+        }).show();
+    }
+
+    private void openSocialMedia() {
+        Tools.openURL(requireActivity(), getString(R.string.social_media_invite));
+    }
+
+    private void openControls() {
+        startActivity(new Intent(requireContext(), CustomControlsActivity.class));
+    }
+
+    private void showImageOptions(boolean skin) {
+        AlertDialog.Builder dialog = new AlertDialog.Builder(requireContext())
+                .setTitle(skin ? R.string.dashboard_change_skin : R.string.dashboard_background)
+                .setPositiveButton(R.string.dashboard_pick_image, (d, which) -> {
+                    if (skin) mSkinPicker.launch("image/png");
+                    else mWallpaperPicker.launch("image/*");
+                })
+                .setNeutralButton(R.string.dashboard_reset_image, (d, which) -> resetDashboardImage(skin))
+                .setNegativeButton(android.R.string.cancel, null);
+        if (skin) {
+            dialog.setMultiChoiceItems(new CharSequence[]{getText(R.string.dashboard_slim_arms)},
+                    new boolean[]{LauncherPreferences.DEFAULT_PREF.getBoolean(PREF_SLIM_SKIN, false)},
+                    (d, which, checked) -> LauncherPreferences.DEFAULT_PREF.edit().putBoolean(PREF_SLIM_SKIN, checked).apply());
+        }
+        dialog.show();
+    }
+
+    private void resetDashboardImage(boolean skin) {
+        DashboardImages.reset(requireContext(), skin);
+        if (skin) LauncherPreferences.DEFAULT_PREF.edit().remove(PREF_SLIM_SKIN).apply();
+        if (skin) loadSkin();
+        else loadWallpaper();
+    }
+
+    private void importDashboardImage(Uri uri, boolean skin) {
+        if (uri == null || !isAdded()) return;
+        Context app = requireContext().getApplicationContext();
+        MojoApplication.sExecutorService.execute(() -> {
+            try {
+                DashboardImages.importImage(app, uri, skin);
+                Tools.runOnUiThread(() -> {
+                    if (skin) loadSkin();
+                    else loadWallpaper();
+                    if (skin && isAdded()) Toast.makeText(app, R.string.dashboard_skin_local_only, Toast.LENGTH_SHORT).show();
+                });
+            } catch (IOException | SecurityException e) {
+                Tools.runOnUiThread(() -> Toast.makeText(app, skin ? R.string.dashboard_invalid_skin
+                        : R.string.dashboard_invalid_background, Toast.LENGTH_LONG).show());
+            }
+        });
+    }
+
+    private void loadWallpaper() {
+        View view = getView();
+        if (view == null) return;
+        ImageView wallpaper = view.findViewById(R.id.dashboard_wallpaper);
+        if (wallpaper == null) return;
+        Context app = view.getContext().getApplicationContext();
+        int request = ++mWallpaperRequest;
+        MojoApplication.sExecutorService.execute(() -> {
+            Bitmap image = DashboardImages.load(app, false);
+            Tools.runOnUiThread(() -> {
+                if (request != mWallpaperRequest || view != getView()) return;
+                if (image == null) wallpaper.setImageResource(R.drawable.dashboard_frostline);
+                else wallpaper.setImageBitmap(image);
+            });
+        });
+    }
+
+    private void loadSkin() {
+        View view = getView();
+        if (view == null) return;
+        DashboardSkinView skin = view.findViewById(R.id.dashboard_skin);
+        if (skin == null) return;
+        Context app = view.getContext().getApplicationContext();
+        int request = ++mSkinRequest;
+        boolean slim = LauncherPreferences.DEFAULT_PREF.getBoolean(PREF_SLIM_SKIN, false);
+        MojoApplication.sExecutorService.execute(() -> {
+            Bitmap local = DashboardImages.load(app, true);
+            if (local == null) Tools.runOnUiThread(() -> {
+                if (request == mSkinRequest && view == getView()) skin.setSkin(null, false);
+            });
+            Bitmap texture = local != null ? local : DashboardImages.loadAccountSkin(Accounts.getCurrent());
+            Tools.runOnUiThread(() -> {
+                if (request == mSkinRequest && view == getView()) skin.setSkin(texture, slim);
+            });
+        });
+    }
+
+    private void openGameDirectory(Context context, @Nullable String subdirectory) {
         Instance instance = Instances.loadSelectedInstance();
         if(instance == null) {
             Toast.makeText(context, R.string.no_instance, Toast.LENGTH_LONG).show();
             return;
         }
         File gameDirectory = instance.getGameDirectory();
+        if (subdirectory != null) gameDirectory = new File(gameDirectory, subdirectory);
         if(FileUtils.ensureDirectorySilently(gameDirectory)) {
             openPath(context, gameDirectory, false);
         }else {
@@ -96,6 +274,25 @@ public class MainMenuFragment extends Fragment {
     public void onResume() {
         super.onResume();
         ExtraCore.setValue(ExtraConstants.REFRESH_ACCOUNT_SPINNER, true);
+        loadSkin();
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        LauncherPreferences.DEFAULT_PREF.registerOnSharedPreferenceChangeListener(mDashboardPreferences);
+    }
+
+    @Override
+    public void onStop() {
+        LauncherPreferences.DEFAULT_PREF.unregisterOnSharedPreferenceChangeListener(mDashboardPreferences);
+        super.onStop();
+    }
+
+    @Override
+    public void onDestroyView() {
+        mVersionSpinner = null;
+        super.onDestroyView();
     }
 
     private void runInstallerWithConfirmation() {

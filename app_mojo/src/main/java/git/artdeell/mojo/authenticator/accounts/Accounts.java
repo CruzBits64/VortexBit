@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.UUID;
 
 public class Accounts {
-	private static final String PROFILE_PREF_FILE = "selected_account_file";
+	public static final String PROFILE_PREF_FILE = "selected_account_file";
 
 	public final List<Account> accounts;
 	public final int selectionIndex;

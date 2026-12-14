@@ -62,7 +62,12 @@ public class LauncherActivity extends BaseActivity {
     private final FragmentManager.FragmentLifecycleCallbacks mFragmentCallbackListener = new FragmentManager.FragmentLifecycleCallbacks() {
         @Override
         public void onFragmentResumed(@NonNull FragmentManager fm, @NonNull Fragment f) {
-            mSettingsButton.setImageDrawable(ContextCompat.getDrawable(getBaseContext(), f instanceof MainMenuFragment
+            if (f.getId() != R.id.container_fragment) return;
+            boolean isMainMenu = f instanceof MainMenuFragment;
+            View menu = f.getView();
+            boolean hasSettingsRail = isMainMenu && menu != null && menu.findViewById(R.id.dashboard_settings) != null;
+            mSettingsButton.setVisibility(hasSettingsRail ? View.GONE : View.VISIBLE);
+            mSettingsButton.setImageDrawable(ContextCompat.getDrawable(getBaseContext(), isMainMenu
                     ? R.drawable.ic_px_sliders : R.drawable.ic_px_home));
         }
     };
@@ -87,7 +92,7 @@ public class LauncherActivity extends BaseActivity {
     };
 
     /* Listener for the settings fragment */
-    private final View.OnClickListener mSettingButtonListener = v -> {
+    public void openLauncherSettings() {
         FragmentManager manager = getSupportFragmentManager();
         if(manager.isStateSaved()) return;
         Fragment fragment = manager.findFragmentById(mFragmentView.getId());
@@ -97,7 +102,7 @@ public class LauncherActivity extends BaseActivity {
             // The setting button doubles as a home button now
             Tools.backToMainMenu(this);
         }
-    };
+    }
 
     private final ExtraListener<Boolean> mLaunchGameListener = (key, value) -> {
         if(!ProgressLayout.ensureNoOngoingTasks(this)) return false;
@@ -186,7 +191,7 @@ public class LauncherActivity extends BaseActivity {
         ProgressKeeper.addTaskCountListener(mDoubleLaunchPreventionListener);
         ProgressKeeper.addTaskCountListener((mProgressServiceKeeper = new ProgressServiceKeeper(this)));
 
-        mSettingsButton.setOnClickListener(mSettingButtonListener);
+        mSettingsButton.setOnClickListener(v -> openLauncherSettings());
         ProgressKeeper.addTaskCountListener(mProgressLayout);
         ExtraCore.addExtraListener(ExtraConstants.BACK_PREFERENCE, mBackPreferenceListener);
         ExtraCore.addExtraListener(ExtraConstants.SELECT_AUTH_METHOD, mSelectAuthMethod);
@@ -326,6 +331,9 @@ public class LauncherActivity extends BaseActivity {
     private void bindViews(){
         mFragmentView = findViewById(R.id.container_fragment);
         mSettingsButton = findViewById(R.id.setting_button);
+        if (findViewById(R.id.dashboard_frost_header) != null) {
+            findViewById(R.id.account_spinner).setBackgroundResource(R.drawable.dashboard_frost_button);
+        }
         mProgressLayout = findViewById(R.id.progress_layout);
     }
 }
