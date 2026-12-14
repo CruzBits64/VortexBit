@@ -78,28 +78,33 @@ public final class DashboardImages {
         }
     }
 
-    public static void importImage(Context context, Uri uri, boolean skin) throws IOException {
-        Bitmap bitmap;
-        if (skin) {
-            bitmap = readSkin(context, uri);
-        } else {
-            BitmapFactory.Options options = new BitmapFactory.Options();
-            options.inJustDecodeBounds = true;
-            try (InputStream input = context.getContentResolver().openInputStream(uri)) {
-                BitmapFactory.decodeStream(input, null, options);
-            }
-            if (options.outWidth <= 0 || options.outHeight <= 0) throw new IOException("Invalid image");
-            options.inSampleSize = 1;
-            int edge = Math.max(options.outWidth, options.outHeight);
-            while (edge / options.inSampleSize > MAX_WALLPAPER_EDGE) options.inSampleSize *= 2;
-            options.inJustDecodeBounds = false;
-            try (InputStream input = context.getContentResolver().openInputStream(uri)) {
-                bitmap = BitmapFactory.decodeStream(input, null, options);
-            }
+    public static Bitmap readWallpaper(Context context, Uri uri) throws IOException {
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inJustDecodeBounds = true;
+        try (InputStream input = context.getContentResolver().openInputStream(uri)) {
+            BitmapFactory.decodeStream(input, null, options);
         }
+        if (options.outWidth <= 0 || options.outHeight <= 0) throw new IOException("Invalid image");
+        options.inSampleSize = 1;
+        int edge = Math.max(options.outWidth, options.outHeight);
+        while (edge / options.inSampleSize > MAX_WALLPAPER_EDGE) options.inSampleSize *= 2;
+        options.inJustDecodeBounds = false;
+        try (InputStream input = context.getContentResolver().openInputStream(uri)) {
+            Bitmap bitmap = BitmapFactory.decodeStream(input, null, options);
+            if (bitmap == null) throw new IOException("Invalid image");
+            return bitmap;
+        }
+    }
+
+    public static void saveWallpaper(Context context, Bitmap bitmap) throws IOException {
+        save(context, false, bitmap);
+    }
+
+    public static void importSkin(Context context, Uri uri) throws IOException {
+        Bitmap bitmap = readSkin(context, uri);
         if (bitmap == null) throw new IOException("Invalid image");
         try {
-            save(context, skin, bitmap);
+            save(context, true, bitmap);
         } finally {
             bitmap.recycle();
         }

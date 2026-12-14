@@ -40,6 +40,7 @@ import git.artdeell.mojo.extra.ExtraCore;
 import git.artdeell.mojo.fragments.dashboard.DashboardImages;
 import git.artdeell.mojo.fragments.dashboard.DashboardSkinView;
 import git.artdeell.mojo.fragments.dashboard.ResourceGridDialog;
+import git.artdeell.mojo.fragments.dashboard.WallpaperPickerDialog;
 import git.artdeell.mojo.instances.Instance;
 import git.artdeell.mojo.instances.Instances;
 import git.artdeell.mojo.prefs.LauncherPreferences;
@@ -60,9 +61,7 @@ public class MainMenuFragment extends Fragment {
         if (Accounts.PROFILE_PREF_FILE.equals(key) || PREF_SLIM_SKIN.equals(key)) loadSkin();
     };
     private final ActivityResultLauncher<String> mSkinPicker = registerForActivityResult(
-            new ActivityResultContracts.GetContent(), uri -> importDashboardImage(uri, true));
-    private final ActivityResultLauncher<String> mWallpaperPicker = registerForActivityResult(
-            new ActivityResultContracts.GetContent(), uri -> importDashboardImage(uri, false));
+            new ActivityResultContracts.GetContent(), this::importDashboardSkin);
 
     private final ActivityResultLauncher<Object> mModInstallerLauncher =
             registerForActivityResult(new OpenDocumentWithExtension("jar"), (data)->{
@@ -127,12 +126,18 @@ public class MainMenuFragment extends Fragment {
             }
         });
         view.findViewById(R.id.dashboard_manager).setOnClickListener(v -> showInstanceManager());
-        view.findViewById(R.id.dashboard_background).setOnClickListener(v -> showImageOptions(false));
+        dialogs.setFragmentResultListener(WallpaperPickerDialog.RESULT, getViewLifecycleOwner(),
+                (key, result) -> loadWallpaper());
+        view.findViewById(R.id.dashboard_background).setOnClickListener(v -> {
+            if (!dialogs.isStateSaved() && dialogs.findFragmentByTag(WallpaperPickerDialog.TAG) == null) {
+                new WallpaperPickerDialog().showNow(dialogs, WallpaperPickerDialog.TAG);
+            }
+        });
         view.findViewById(R.id.dashboard_settings).setOnClickListener(v ->
                 ((LauncherActivity) requireActivity()).openLauncherSettings());
         view.findViewById(R.id.dashboard_rotate_left).setOnClickListener(v -> skin.rotate(-30));
         view.findViewById(R.id.dashboard_rotate_right).setOnClickListener(v -> skin.rotate(30));
-        view.findViewById(R.id.dashboard_change_skin).setOnClickListener(v -> showImageOptions(true));
+        view.findViewById(R.id.dashboard_change_skin).setOnClickListener(v -> showSkinOptions());
         View skinControls = view.findViewById(R.id.dashboard_skin_controls);
         Button skinToggle = view.findViewById(R.id.dashboard_skin_toggle);
         skinToggle.setOnClickListener(v -> {
@@ -195,51 +200,42 @@ public class MainMenuFragment extends Fragment {
         startActivity(new Intent(requireContext(), CustomControlsActivity.class));
     }
 
-    private void showImageOptions(boolean skin) {
-        AlertDialog.Builder dialog = new AlertDialog.Builder(requireContext())
-                .setTitle(skin ? R.string.dashboard_change_skin : R.string.dashboard_background)
-                .setPositiveButton(R.string.dashboard_pick_image, (d, which) -> {
-                    if (skin) mSkinPicker.launch("image/png");
-                    else mWallpaperPicker.launch("image/*");
-                })
-                .setNeutralButton(R.string.dashboard_reset_image, (d, which) -> resetDashboardImage(skin))
-                .setNegativeButton(android.R.string.cancel, null);
-        if (skin) {
-            dialog.setMultiChoiceItems(new CharSequence[]{getText(R.string.dashboard_slim_arms)},
-                    new boolean[]{LauncherPreferences.DEFAULT_PREF.getBoolean(PREF_SLIM_SKIN, false)},
-                    (d, which, checked) -> LauncherPreferences.DEFAULT_PREF.edit().putBoolean(PREF_SLIM_SKIN, checked).apply());
-        }
-        dialog.show();
+    private void showSkinOptions() {
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.dashboard_change_skin)
+                .setPositiveButton(R.string.dashboard_pick_image, (d, which) -> mSkinPicker.launch("image/png"))
+                .setNeutralButton(R.string.dashboard_reset_image, (d, which) -> resetDashboardSkin())
+                .setNegativeButton(android.R.string.cancel, null)
+                .setMultiChoiceItems(new CharSequence[]{getText(R.string.dashboard_slim_arms)},
+                        new boolean[]{LauncherPreferences.DEFAULT_PREF.getBoolean(PREF_SLIM_SKIN, false)},
+                        (d, which, checked) -> LauncherPreferences.DEFAULT_PREF.edit()
+                                .putBoolean(PREF_SLIM_SKIN, checked).apply())
+                .show();
     }
 
-    private void resetDashboardImage(boolean skin) {
-        if (skin) {
-            Account account = Accounts.getCurrent();
-            if (account != null && account.isLocal()) {
-                try {
-                    account.launcherSkinPng = "";
-                    account.save();
-                } catch (IOException e) {
-                    Tools.showError(requireContext(), e);
-                    return;
-                }
-            } else {
-                DashboardImages.reset(requireContext(), true);
+    private void resetDashboardSkin() {
+        Account account = Accounts.getCurrent();
+        if (account != null && account.isLocal()) {
+            try {
+                account.launcherSkinPng = "";
+                account.save();
+            } catch (IOException e) {
+                Tools.showError(requireContext(), e);
+                return;
             }
-            LauncherPreferences.DEFAULT_PREF.edit().remove(PREF_SLIM_SKIN).apply();
         } else {
-            DashboardImages.reset(requireContext(), false);
+            DashboardImages.reset(requireContext(), true);
         }
-        if (skin) loadSkin();
-        else loadWallpaper();
+        LauncherPreferences.DEFAULT_PREF.edit().remove(PREF_SLIM_SKIN).apply();
+        loadSkin();
     }
 
-    private void importDashboardImage(Uri uri, boolean skin) {
+    private void importDashboardSkin(Uri uri) {
         if (uri == null || !isAdded()) return;
         Context app = requireContext().getApplicationContext();
         MojoApplication.sExecutorService.execute(() -> {
             try {
-                Account account = skin ? Accounts.getCurrent() : null;
+                Account account = Accounts.getCurrent();
                 if (account != null && account.isLocal()) {
                     Bitmap texture = DashboardImages.readSkin(app, uri);
                     if (texture == null) throw new IOException("Invalid skin");
@@ -250,16 +246,14 @@ public class MainMenuFragment extends Fragment {
                         texture.recycle();
                     }
                 } else {
-                    DashboardImages.importImage(app, uri, skin);
+                    DashboardImages.importSkin(app, uri);
                 }
                 Tools.runOnUiThread(() -> {
-                    if (skin) loadSkin();
-                    else loadWallpaper();
-                    if (skin && isAdded()) Toast.makeText(app, R.string.dashboard_skin_local_only, Toast.LENGTH_SHORT).show();
+                    loadSkin();
+                    if (isAdded()) Toast.makeText(app, R.string.dashboard_skin_local_only, Toast.LENGTH_SHORT).show();
                 });
             } catch (IOException | SecurityException e) {
-                Tools.runOnUiThread(() -> Toast.makeText(app, skin ? R.string.dashboard_invalid_skin
-                        : R.string.dashboard_invalid_background, Toast.LENGTH_LONG).show());
+                Tools.runOnUiThread(() -> Toast.makeText(app, R.string.dashboard_invalid_skin, Toast.LENGTH_LONG).show());
             }
         });
     }
