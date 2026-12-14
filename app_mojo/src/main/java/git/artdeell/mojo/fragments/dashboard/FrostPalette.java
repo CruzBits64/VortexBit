@@ -81,11 +81,11 @@ public enum FrostPalette {
         dashboard.setBackgroundColor(base);
         View railFrame = dashboard.findViewById(R.id.dashboard_rail);
         if (this == ICE) railFrame.setBackgroundResource(R.drawable.dashboard_rail_outline);
-        else railFrame.setBackground(shape(context, ColorUtils.setAlphaComponent(surface, 90), 11, line()));
+        else railFrame.setBackground(shape(context, ColorUtils.setAlphaComponent(surface, 30), 15, ColorUtils.setAlphaComponent(accent, 83)));
         for (int i = 0; i < rail.getChildCount(); i++) {
             ViewGroup group = (ViewGroup) rail.getChildAt(i);
             if (this == ICE) group.setBackgroundResource(R.drawable.dashboard_rail_group);
-            else group.setBackground(shape(context, ColorUtils.setAlphaComponent(surface, 120), 9, line()));
+            else group.setBackground(shape(context, ColorUtils.setAlphaComponent(accent, 18), 12, 0));
             for (int j = 0; j < group.getChildCount(); j++) {
                 ImageView button = (ImageView) group.getChildAt(j);
                 boolean home = button.getId() == R.id.dashboard_home;
@@ -94,8 +94,9 @@ public enum FrostPalette {
                     button.setBackgroundResource(home ? R.drawable.dashboard_rail_current : R.drawable.dashboard_rail_button);
                 } else {
                     button.setImageTintList(ColorStateList.valueOf(accent));
-                    button.setBackground(new RippleDrawable(ColorStateList.valueOf(ColorUtils.setAlphaComponent(accent, 65)),
-                            shape(context, ColorUtils.setAlphaComponent(surface, home ? 225 : 90), 8, home ? accent : line()), null));
+                    button.setBackground(new RippleDrawable(ColorStateList.valueOf(ColorUtils.setAlphaComponent(accent, 66)),
+                            shape(context, ColorUtils.setAlphaComponent(accent, home ? 56 : 11), 12,
+                                    ColorUtils.setAlphaComponent(accent, home ? 187 : 68)), null));
                 }
             }
         }

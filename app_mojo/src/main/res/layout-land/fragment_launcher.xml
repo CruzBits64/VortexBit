@@ -9,7 +9,7 @@
 
     <ScrollView
         android:id="@+id/dashboard_rail"
-        android:layout_width="52dp"
+        android:layout_width="54dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="4dp"
         android:layout_marginTop="4dp"
@@ -34,7 +34,7 @@
                     android:layout_marginBottom="0dp"
                     android:contentDescription="@string/dashboard_mods" android:src="@drawable/ic_px_java_run" />
             </LinearLayout>
-            <LinearLayout style="@style/DashboardRailGroup" android:layout_marginTop="4dp">
+            <LinearLayout style="@style/DashboardRailGroup" android:layout_marginTop="6dp">
                 <ImageButton android:id="@+id/dashboard_clients" style="@style/DashboardRailButton"
                     android:contentDescription="@string/dashboard_clients" android:src="@drawable/ic_px_gamepad" />
                 <ImageButton android:id="@+id/dashboard_servers" style="@style/DashboardRailButton"
@@ -45,7 +45,7 @@
                     android:layout_marginBottom="0dp"
                     android:contentDescription="@string/dashboard_about" android:src="@drawable/ic_dashboard_info" />
             </LinearLayout>
-            <LinearLayout style="@style/DashboardRailGroup" android:layout_marginTop="4dp">
+            <LinearLayout style="@style/DashboardRailGroup" android:layout_marginTop="6dp">
                 <ImageButton android:id="@+id/dashboard_packs" style="@style/DashboardRailButton"
                     android:contentDescription="@string/dashboard_packs" android:src="@drawable/ic_px_folder" />
                 <ImageButton android:id="@+id/dashboard_background" style="@style/DashboardRailButton"
