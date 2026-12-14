@@ -42,6 +42,7 @@ import git.artdeell.mojo.fragments.dashboard.AboutVortexFragment;
 import git.artdeell.mojo.fragments.dashboard.DashboardImages;
 import git.artdeell.mojo.fragments.dashboard.DashboardSkinView;
 import git.artdeell.mojo.fragments.dashboard.FrostPalette;
+import git.artdeell.mojo.fragments.dashboard.PolarGlass;
 import git.artdeell.mojo.fragments.dashboard.ResourceGridDialog;
 import git.artdeell.mojo.fragments.dashboard.ServerBookmarks;
 import git.artdeell.mojo.fragments.dashboard.WallpaperPickerDialog;
@@ -64,7 +65,11 @@ public class MainMenuFragment extends Fragment {
     private int mWallpaperRequest;
     private final SharedPreferences.OnSharedPreferenceChangeListener mDashboardPreferences = (prefs, key) -> {
         if (Accounts.PROFILE_PREF_FILE.equals(key) || PREF_SLIM_SKIN.equals(key)) loadSkin();
-        if (FrostPalette.PREFERENCE.equals(key) && getView() != null) FrostPalette.current().applyDashboard(getView());
+        if (FrostPalette.PREFERENCE.equals(key) && getView() != null) {
+            FrostPalette palette = FrostPalette.current();
+            palette.applyDashboard(getView());
+            PolarGlass.applyHeader(requireActivity(), palette == FrostPalette.POLAR);
+        }
     };
     private final ActivityResultLauncher<String> mSkinPicker = registerForActivityResult(
             new ActivityResultContracts.GetContent(), this::importDashboardSkin);
@@ -108,6 +113,7 @@ public class MainMenuFragment extends Fragment {
     private void bindLandscape(View view, DashboardSkinView skin) {
         mVersionSpinner.fitPopupToAnchor();
         FrostPalette.current().applyDashboard(view);
+        view.findViewById(R.id.dashboard_skin_rail).setOnClickListener(v -> showSkinOptions());
         view.findViewById(R.id.dashboard_themes).setOnClickListener(v -> FrostPalette.showPicker(requireContext()));
         View home = view.findViewById(R.id.dashboard_home);
         home.setOnClickListener(v -> showDashboardActions());
@@ -254,7 +260,7 @@ public class MainMenuFragment extends Fragment {
 
     private void showSkinOptions() {
         new AlertDialog.Builder(requireContext())
-                .setTitle(R.string.dashboard_change_skin)
+                .setTitle(R.string.dashboard_frost_skin_options)
                 .setPositiveButton(R.string.dashboard_pick_image, (d, which) -> mSkinPicker.launch("image/png"))
                 .setNeutralButton(R.string.dashboard_reset_image, (d, which) -> resetDashboardSkin())
                 .setNegativeButton(android.R.string.cancel, null)
@@ -321,8 +327,14 @@ public class MainMenuFragment extends Fragment {
             Bitmap image = DashboardImages.load(app, false);
             Tools.runOnUiThread(() -> {
                 if (request != mWallpaperRequest || view != getView()) return;
-                if (image == null) wallpaper.setImageResource(R.drawable.dashboard_frostline);
-                else wallpaper.setImageBitmap(image);
+                ImageView backdrop = requireActivity().findViewById(R.id.dashboard_polar_backdrop);
+                if (image == null) {
+                    wallpaper.setImageResource(R.drawable.dashboard_frostline);
+                    if (backdrop != null) backdrop.setImageResource(R.drawable.dashboard_frostline);
+                } else {
+                    wallpaper.setImageBitmap(image);
+                    if (backdrop != null) backdrop.setImageBitmap(image);
+                }
             });
         });
     }
@@ -353,6 +365,8 @@ public class MainMenuFragment extends Fragment {
                                   @Nullable Bitmap texture, boolean slim) {
         if (request != mSkinRequest || view != getView()) return;
         skin.setSkin(texture, slim);
+        DashboardSkinView polar = view.findViewById(R.id.dashboard_polar_skin);
+        if (polar != null) polar.setSkin(texture, slim);
         AccountSpinner spinner = requireActivity().findViewById(R.id.account_spinner);
         if (spinner != null) spinner.setLauncherPreviewSkin(account, texture, slim);
     }

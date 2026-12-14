@@ -54,6 +54,22 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
     private Account mPreviewAccount;
     private Bitmap mPreviewTexture;
     private boolean mPreviewSlim;
+    private boolean mPolarHeader;
+
+    public void setPolarHeader(boolean polar) {
+        mPolarHeader = polar;
+        View row = getSelectedView();
+        if (row != null) styleFrostlineRow(row);
+    }
+
+    private void styleFrostlineRow(View row) {
+        TextView name = row.findViewById(R.id.frost_account_selected_name);
+        if (name == null) return;
+        int color = mPolarHeader ? getResources().getColor(R.color.frost_polar_ink) : 0xfff2f6ff;
+        name.setTextColor(color);
+        ((ImageView) row.findViewById(R.id.frost_account_add_icon)).setColorFilter(color);
+    }
+
 
     /** Share the dashboard's loaded skin instead of fetching it again for the account chip. */
     public void setLauncherPreviewSkin(@Nullable Account account, @Nullable Bitmap texture, boolean slim) {
@@ -329,6 +345,7 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
             provider.setImageResource(providerIcon);
             provider.setVisibility(providerIcon == 0 ? View.GONE : View.VISIBLE);
             updatePreview(row, account);
+            styleFrostlineRow(row);
             if (!hasAccount && getCount() == 1) row.setOnClickListener(v -> createAccount());
             else {
                 row.setOnClickListener(null);

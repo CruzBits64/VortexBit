@@ -25,7 +25,8 @@ public enum FrostPalette {
     EMERALD(R.string.frost_theme_emerald, 0xffaaf1ce, 0xff101d1a, 0xff172f2b),
     AMETHYST(R.string.frost_theme_amethyst, 0xffdfc4ff, 0xff191425, 0xff2a2240),
     EMBER(R.string.frost_theme_ember, 0xffffc28f, 0xff241814, 0xff37241d),
-    ROSE(R.string.frost_theme_rose, 0xffffc3db, 0xff211520, 0xff352335);
+    ROSE(R.string.frost_theme_rose, 0xffffc3db, 0xff211520, 0xff352335),
+    POLAR(R.string.frost_theme_polar, 0xffedf7ff, 0xff101521, 0xff223751);
 
     public static final String PREFERENCE = "dashboard_frost_theme";
     private final int label;
@@ -78,7 +79,8 @@ public enum FrostPalette {
         ViewGroup rail = dashboard.findViewById(R.id.dashboard_rail_groups);
         if (rail == null) return;
         Context context = dashboard.getContext();
-        dashboard.setBackgroundColor(base);
+        dashboard.setBackgroundColor(this == POLAR ? Color.TRANSPARENT : base);
+        PolarGlass.applyDashboard(dashboard, this == POLAR);
         View railFrame = dashboard.findViewById(R.id.dashboard_rail);
         if (this == ICE) railFrame.setBackgroundResource(R.drawable.dashboard_rail_outline);
         else railFrame.setBackground(shape(context, ColorUtils.setAlphaComponent(surface, 30), 15, ColorUtils.setAlphaComponent(accent, 83)));
@@ -93,9 +95,9 @@ public enum FrostPalette {
                     button.setImageTintList(ColorStateList.valueOf(home ? accent : 0xffb9cbe0));
                     button.setBackgroundResource(home ? R.drawable.dashboard_rail_current : R.drawable.dashboard_rail_button);
                 } else {
-                    button.setImageTintList(ColorStateList.valueOf(accent));
+                    button.setImageTintList(ColorStateList.valueOf(this == POLAR && home ? 0xff18334e : accent));
                     button.setBackground(new RippleDrawable(ColorStateList.valueOf(ColorUtils.setAlphaComponent(accent, 66)),
-                            shape(context, ColorUtils.setAlphaComponent(accent, home ? 56 : 11), 12,
+                            shape(context, ColorUtils.setAlphaComponent(accent, home ? (this == POLAR ? 218 : 56) : 11), 12,
                                     ColorUtils.setAlphaComponent(accent, home ? 187 : 68)), null));
                 }
             }
@@ -110,6 +112,10 @@ public enum FrostPalette {
     }
 
     private void applyPrimary(View button) {
+        if (this == POLAR) {
+            button.setBackgroundResource(R.drawable.frost_polar_play);
+            return;
+        }
         if (this == ICE) {
             button.setBackgroundResource(R.drawable.dashboard_frost_play);
             return;

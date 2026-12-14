@@ -1,0 +1,8 @@
+<resources>
+    <string name="frost_theme_polar">Polar Glass</string>
+    <string name="frost_polar_caption">FROSTLINE / POLAR GLASS</string>
+    <string name="frost_polar_minecraft" translatable="false">Minecraft</string>
+    <string name="frost_polar_edition">JAVA EDITION</string>
+    <string name="frost_rail_skin">Skin</string>
+    <color name="frost_polar_ink">#18334e</color>
+</resources>
