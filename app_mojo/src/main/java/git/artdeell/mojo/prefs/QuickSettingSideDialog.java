@@ -87,7 +87,7 @@ public abstract class QuickSettingSideDialog extends com.kdt.SideDialogView {
     }
 
     private void applyPalette() {
-        FrostPalette palette = FrostPalette.current();
+        FrostPalette palette = FrostPalette.forQuickSettings();
         palette.applyDrawer(getDialogLayout());
         ColorStateList accent = ColorStateList.valueOf(palette.accent);
         ((TextView) getDialogLayout().findViewById(R.id.frost_quick_caption)).setTextColor(palette.accent);

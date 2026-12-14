@@ -21,12 +21,12 @@ import git.artdeell.mojo.prefs.LauncherPreferences;
 
 /** Saved accent palettes for the Frostline dashboard and in-game Quick Settings. */
 public enum FrostPalette {
+    POLAR(R.string.frost_theme_polar, 0xffedf7ff, 0xff101521, 0xff223751),
     ICE(R.string.frost_theme_ice, 0xffc6e7fa, 0xff101521, 0xff181f30),
     EMERALD(R.string.frost_theme_emerald, 0xffaaf1ce, 0xff101d1a, 0xff172f2b),
     AMETHYST(R.string.frost_theme_amethyst, 0xffdfc4ff, 0xff191425, 0xff2a2240),
     EMBER(R.string.frost_theme_ember, 0xffffc28f, 0xff241814, 0xff37241d),
-    ROSE(R.string.frost_theme_rose, 0xffffc3db, 0xff211520, 0xff352335),
-    POLAR(R.string.frost_theme_polar, 0xffedf7ff, 0xff101521, 0xff223751);
+    ROSE(R.string.frost_theme_rose, 0xffffc3db, 0xff211520, 0xff352335);
 
     public static final String PREFERENCE = "dashboard_frost_theme";
     private final int label;
@@ -41,10 +41,18 @@ public enum FrostPalette {
         this.surface = surface;
     }
 
-    public static FrostPalette current() {
-        String name = LauncherPreferences.DEFAULT_PREF.getString(PREFERENCE, ICE.name());
+    public static FrostPalette forDashboard() {
+        return savedOr(POLAR);
+    }
+
+    public static FrostPalette forQuickSettings() {
+        return savedOr(ICE);
+    }
+
+    private static FrostPalette savedOr(FrostPalette fallback) {
+        String name = LauncherPreferences.DEFAULT_PREF.getString(PREFERENCE, fallback.name());
         for (FrostPalette option : values()) if (option.name().equals(name)) return option;
-        return ICE;
+        return fallback;
     }
 
     public static void showPicker(Context context) {
@@ -67,7 +75,7 @@ public enum FrostPalette {
                 return row;
             }
         };
-        int[] selection = {current().ordinal()};
+        int[] selection = {forDashboard().ordinal()};
         builder.setSingleChoiceItems(adapter, selection[0], (dialog, index) -> selection[0] = index)
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.generic_apply, (dialog, which) -> LauncherPreferences.DEFAULT_PREF.edit()

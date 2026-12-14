@@ -78,7 +78,7 @@ public class LauncherActivity extends BaseActivity {
             boolean isMainMenu = f instanceof MainMenuFragment;
             View menu = f.getView();
             boolean hasSettingsRail = isMainMenu && menu != null && menu.findViewById(R.id.dashboard_settings) != null;
-            PolarGlass.applyHeader(LauncherActivity.this, hasSettingsRail && FrostPalette.current() == FrostPalette.POLAR);
+            PolarGlass.applyHeader(LauncherActivity.this, hasSettingsRail && FrostPalette.forDashboard() == FrostPalette.POLAR);
             mSettingsButton.setVisibility(hasSettingsRail ? View.GONE : View.VISIBLE);
             mSettingsButton.setImageDrawable(ContextCompat.getDrawable(getBaseContext(), isMainMenu
                     ? R.drawable.ic_px_sliders : R.drawable.ic_px_home));

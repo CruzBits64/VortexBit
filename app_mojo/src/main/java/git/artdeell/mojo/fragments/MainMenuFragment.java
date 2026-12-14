@@ -69,7 +69,7 @@ public class MainMenuFragment extends Fragment {
     private final SharedPreferences.OnSharedPreferenceChangeListener mDashboardPreferences = (prefs, key) -> {
         if (Accounts.PROFILE_PREF_FILE.equals(key) || PREF_SLIM_SKIN.equals(key)) loadSkin();
         if (FrostPalette.PREFERENCE.equals(key) && getView() != null) {
-            FrostPalette palette = FrostPalette.current();
+            FrostPalette palette = FrostPalette.forDashboard();
             palette.applyDashboard(getView());
             PolarGlass.applyHeader(requireActivity(), palette == FrostPalette.POLAR);
         }
@@ -113,7 +113,7 @@ public class MainMenuFragment extends Fragment {
 
     private void bindLandscape(View view, DashboardSkinView skin) {
         mVersionSpinner.fitPopupToAnchor();
-        FrostPalette.current().applyDashboard(view);
+        FrostPalette.forDashboard().applyDashboard(view);
         view.findViewById(R.id.dashboard_skin_rail).setOnClickListener(v -> showSkinOptions());
         view.findViewById(R.id.dashboard_themes).setOnClickListener(v -> FrostPalette.showPicker(requireContext()));
         View home = view.findViewById(R.id.dashboard_home);
