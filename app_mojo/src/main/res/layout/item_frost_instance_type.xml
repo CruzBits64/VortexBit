@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:minHeight="69dp" android:orientation="vertical" android:gravity="center_vertical"
+    android:background="@drawable/dashboard_frost_button" android:clickable="true" android:focusable="true"
+    android:padding="7dp">
+    <ImageView android:id="@+id/frost_instance_icon" style="@style/DashboardFrostTileIcon"
+        android:layout_width="20dp" android:layout_height="20dp" android:layout_marginBottom="4dp" />
+    <TextView android:id="@+id/frost_instance_title" style="@style/DashboardFrostTileTitle"
+        android:maxLines="2" android:importantForAccessibility="no" />
+    <TextView android:id="@+id/frost_instance_summary" style="@style/DashboardFrostCaption"
+        android:maxLines="2" android:importantForAccessibility="no" />
+</LinearLayout>

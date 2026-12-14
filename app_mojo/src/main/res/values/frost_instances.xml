@@ -1,0 +1,33 @@
+<resources>
+    <string name="frost_instances_caption">FROSTLINE / INSTANCES</string>
+    <string name="frost_instances_intro">Choose a game setup or browse ready-made modpacks.</string>
+    <string name="frost_instances_all">All %1$d</string>
+    <string name="frost_instances_vanilla_like">Vanilla-like</string>
+    <string name="frost_instances_modded">Modded</string>
+    <string name="frost_instance_vanilla">Vanilla</string>
+    <string name="frost_instance_optifine">OptiFine</string>
+    <string name="frost_instance_fabric">Fabric</string>
+    <string name="frost_instance_quilt">Quilt</string>
+    <string name="frost_instance_legacy_fabric">Legacy Fabric</string>
+    <string name="frost_instance_forge">Forge</string>
+    <string name="frost_instance_neoforge">NeoForge</string>
+    <string name="frost_instance_bta">Better than Adventure!</string>
+    <string name="frost_instance_vanilla_summary">Minecraft Java without a mod loader</string>
+    <string name="frost_instance_optifine_summary">Graphics and performance options</string>
+    <string name="frost_instance_fabric_summary">Lightweight mod loader</string>
+    <string name="frost_instance_quilt_summary">Community mod loader</string>
+    <string name="frost_instance_legacy_fabric_summary">Fabric for older Minecraft versions</string>
+    <string name="frost_instance_forge_summary">Mod loader for Forge mods</string>
+    <string name="frost_instance_neoforge_summary">Mod loader for NeoForge mods</string>
+    <string name="frost_instance_modpacks_summary">Browse ready-made packs</string>
+    <string name="frost_instance_bta_summary">A Minecraft Beta overhaul</string>
+
+    <style name="FrostInstanceTab" parent="DashboardAction">
+        <item name="android:layout_height">44dp</item>
+        <item name="android:layout_marginEnd">5dp</item>
+        <item name="android:background">@drawable/frost_instance_tab</item>
+        <item name="android:textColor">@color/frost_instance_tab_text</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:shadowColor">@android:color/transparent</item>
+    </style>
+</resources>
