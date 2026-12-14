@@ -1,0 +1,25 @@
+<resources>
+    <string name="dashboard_frost_library">FROSTLINE / LIBRARY</string>
+    <string name="dashboard_frost_library_intro">Choose what you want to browse or manage.</string>
+    <string name="dashboard_frost_close_resources">Close Browse Resources</string>
+    <string name="dashboard_frost_modpacks_desc">Browse and import modpacks.</string>
+    <string name="dashboard_frost_mods_desc">Open the instance’s mods folder.</string>
+    <string name="dashboard_frost_packs_desc">Open the resource packs folder.</string>
+    <string name="dashboard_frost_shaders_desc">Open the shader packs folder.</string>
+    <style name="FrostResourceCell">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">78dp</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:background">@drawable/dashboard_frost_button</item>
+    </style>
+    <style name="FrostResourceIcon" parent="DashboardFrostTileIcon">
+        <item name="android:layout_marginEnd">0dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
+    </style>
+</resources>

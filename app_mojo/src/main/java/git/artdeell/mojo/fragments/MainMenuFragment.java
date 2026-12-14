@@ -22,6 +22,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
 import com.kdt.mcgui.ProgressLayout;
 import com.kdt.mcgui.mcVersionSpinner;
@@ -38,6 +39,7 @@ import git.artdeell.mojo.extra.ExtraConstants;
 import git.artdeell.mojo.extra.ExtraCore;
 import git.artdeell.mojo.fragments.dashboard.DashboardImages;
 import git.artdeell.mojo.fragments.dashboard.DashboardSkinView;
+import git.artdeell.mojo.fragments.dashboard.ResourceGridDialog;
 import git.artdeell.mojo.instances.Instance;
 import git.artdeell.mojo.instances.Instances;
 import git.artdeell.mojo.prefs.LauncherPreferences;
@@ -116,8 +118,15 @@ public class MainMenuFragment extends Fragment {
                             else runInstallerWithConfirmation();
                         }).show());
         view.findViewById(R.id.dashboard_packs).setOnClickListener(v -> openGameDirectory(v.getContext(), "resourcepacks"));
-        view.findViewById(R.id.dashboard_browse).setOnClickListener(v -> showResourceShortcuts(true));
-        view.findViewById(R.id.dashboard_manager).setOnClickListener(v -> showResourceShortcuts(false));
+        FragmentManager dialogs = getChildFragmentManager();
+        dialogs.setFragmentResultListener(ResourceGridDialog.RESULT, getViewLifecycleOwner(),
+                (key, result) -> openResourceCategory(result.getString(ResourceGridDialog.CATEGORY)));
+        view.findViewById(R.id.dashboard_browse).setOnClickListener(v -> {
+            if (!dialogs.isStateSaved() && dialogs.findFragmentByTag(ResourceGridDialog.TAG) == null) {
+                new ResourceGridDialog().showNow(dialogs, ResourceGridDialog.TAG);
+            }
+        });
+        view.findViewById(R.id.dashboard_manager).setOnClickListener(v -> showInstanceManager());
         view.findViewById(R.id.dashboard_background).setOnClickListener(v -> showImageOptions(false));
         view.findViewById(R.id.dashboard_settings).setOnClickListener(v ->
                 ((LauncherActivity) requireActivity()).openLauncherSettings());
@@ -136,20 +145,29 @@ public class MainMenuFragment extends Fragment {
         loadWallpaper();
     }
 
-    private void showResourceShortcuts(boolean browse) {
+    private void openResourceCategory(@Nullable String category) {
+        if (category == null) return;
+        switch (category) {
+            case "modpacks":
+                Tools.swapFragment(requireActivity(), SearchModFragment.class, SearchModFragment.TAG, null);
+                break;
+            case "mods":
+            case "resourcepacks":
+            case "shaderpacks":
+                openGameDirectory(requireContext(), category);
+                break;
+        }
+    }
+
+    private void showInstanceManager() {
         CharSequence[] choices = {
-                getText(browse ? R.string.dashboard_frost_modpacks : R.string.dashboard_frost_worlds),
-                getText(R.string.dashboard_mods), getText(R.string.dashboard_packs),
-                getText(R.string.dashboard_frost_shaders)
+                getText(R.string.dashboard_frost_worlds), getText(R.string.dashboard_mods),
+                getText(R.string.dashboard_packs), getText(R.string.dashboard_frost_shaders)
         };
-        new AlertDialog.Builder(requireContext()).setTitle(browse ? R.string.dashboard_frost_browse : R.string.dashboard_frost_manager)
+        new AlertDialog.Builder(requireContext()).setTitle(R.string.dashboard_frost_manager)
                 .setItems(choices, (dialog, position) -> {
-                    if (browse && position == 0) {
-                        Tools.swapFragment(requireActivity(), SearchModFragment.class, SearchModFragment.TAG, null);
-                    } else {
-                        String[] folders = {"saves", "mods", "resourcepacks", "shaderpacks"};
-                        openGameDirectory(requireContext(), folders[position]);
-                    }
+                    String[] folders = {"saves", "mods", "resourcepacks", "shaderpacks"};
+                    openGameDirectory(requireContext(), folders[position]);
                 }).show();
     }
 
