@@ -1,0 +1,37 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="13dp" android:background="@drawable/frost_settings_backdrop">
+    <TextView android:id="@+id/frost_tour_progress" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#b8e8ff" android:textSize="11sp" android:letterSpacing="0.13" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp"
+        android:background="@drawable/frost_settings_panel" android:fillViewport="false">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:padding="12dp" android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <ImageView android:id="@+id/frost_tour_icon" android:layout_width="43dp" android:layout_height="43dp"
+                    android:background="@drawable/frost_settings_panel" android:padding="9dp" android:tint="#d0efff"
+                    android:layout_marginEnd="10dp" android:importantForAccessibility="no" />
+                <TextView android:id="@+id/frost_tour_heading" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:accessibilityLiveRegion="polite"
+                    android:textColor="#f1f8ff" android:textSize="22sp" android:textStyle="bold" />
+            </LinearLayout>
+            <TextView android:id="@+id/frost_tour_location" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" android:textColor="#aaddff" android:letterSpacing="0.10" android:textSize="10sp" android:textStyle="bold" />
+            <TextView android:id="@+id/frost_tour_text" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:textColor="#e2edf7" android:textSize="14sp" />
+            <TextView android:id="@+id/frost_tour_hint" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:textColor="#aaddff" android:textSize="11sp"
+                android:text="@string/frost_tour_landscape_hint" android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:layout_marginTop="6dp">
+        <Button android:id="@+id/frost_tour_skip" style="@style/FrostSkinAction"
+            android:text="@string/frost_tour_skip" android:background="@drawable/frost_settings_category" android:textColor="#e2edf7" />
+        <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+        <Button android:id="@+id/frost_tour_back" style="@style/FrostSkinAction"
+            android:text="@string/frost_tour_back" android:background="@drawable/frost_settings_category" android:textColor="#e2edf7" />
+        <Button android:id="@+id/frost_tour_next" style="@style/FrostSkinAction"
+            android:text="@string/frost_tour_next" android:background="@drawable/frost_polar_play" />
+    </LinearLayout>
+</LinearLayout>

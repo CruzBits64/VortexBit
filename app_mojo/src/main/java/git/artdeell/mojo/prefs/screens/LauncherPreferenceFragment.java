@@ -71,6 +71,10 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
         if (getParentFragment() instanceof FrostSettingsFragment) {
             requirePreference("launcher_category_links").setVisible(false);
         }
+        requirePreference("launcher_quick_tour").setOnPreferenceClickListener(preference -> {
+            getLauncherActivity().openQuickTour();
+            return true;
+        });
         setupNotificationRequestPreference();
     }
 

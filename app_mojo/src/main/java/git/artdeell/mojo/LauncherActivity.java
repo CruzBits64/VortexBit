@@ -43,6 +43,7 @@ import git.artdeell.mojo.prefs.LauncherPreferences;
 import git.artdeell.mojo.prefs.LauncherSounds;
 import git.artdeell.mojo.fragments.dashboard.FrostPalette;
 import git.artdeell.mojo.fragments.dashboard.PolarGlass;
+import git.artdeell.mojo.fragments.dashboard.QuickTourDialog;
 import git.artdeell.mojo.prefs.screens.FrostSettingsFragment;
 import git.artdeell.mojo.prefs.screens.LauncherPreferenceFragment;
 import git.artdeell.mojo.progresskeeper.ProgressKeeper;
@@ -57,6 +58,7 @@ public class LauncherActivity extends BaseActivity {
     public static final String SETTING_FRAGMENT_TAG = "SETTINGS_FRAGMENT";
 
     private LauncherSounds mLauncherSounds;
+    private boolean mStartupPromptsShown;
     private FragmentContainerView mFragmentView;
     private ImageButton mSettingsButton;
     private ProgressLayout mProgressLayout;
@@ -193,9 +195,8 @@ public class LauncherActivity extends BaseActivity {
                     if(!isAllowed) Tools.runOnUiThread(() -> Toast.makeText(this, R.string.notification_permission_toast, Toast.LENGTH_LONG).show());
                 }
         );
-        checkNotificationPermission();
-        if(LauncherPreferences.PREF_MIGRATION_NOTICE)
-            MojoApplication.sExecutorService.submit(this::checkPreviousInstalls);
+        getSupportFragmentManager().setFragmentResultListener(QuickTourDialog.FINISHED, this,
+                (key, result) -> mFragmentView.post(this::showStartupPrompts));
 
         mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         ProgressKeeper.addTaskCountListener(mDoubleLaunchPreventionListener);
@@ -227,6 +228,31 @@ public class LauncherActivity extends BaseActivity {
         super.onResume();
         ContextExecutor.setActivity(this);
         InstanceInstaller.postInstallCheck(this);
+    }
+
+    @Override
+    protected void onPostResume() {
+        super.onPostResume();
+        FragmentManager manager = getSupportFragmentManager();
+        if (manager.isStateSaved() || manager.findFragmentByTag(QuickTourDialog.TAG) != null) return;
+        if (manager.findFragmentById(R.id.container_fragment) instanceof MainMenuFragment
+                && !LauncherPreferences.DEFAULT_PREF.getBoolean(QuickTourDialog.PREF_SEEN, false)
+                && LauncherPreferences.DEFAULT_PREF.getString(Accounts.PROFILE_PREF_FILE, "").isEmpty()
+                && QuickTourDialog.show(manager, true)) return;
+        showStartupPrompts();
+    }
+
+    private void showStartupPrompts() {
+        if (mStartupPromptsShown || isFinishing() || getSupportFragmentManager().isStateSaved()) return;
+        mStartupPromptsShown = true;
+        checkNotificationPermission();
+        if (LauncherPreferences.PREF_MIGRATION_NOTICE) {
+            MojoApplication.sExecutorService.submit(this::checkPreviousInstalls);
+        }
+    }
+
+    public void openQuickTour() {
+        QuickTourDialog.show(getSupportFragmentManager(), false);
     }
 
     @Override

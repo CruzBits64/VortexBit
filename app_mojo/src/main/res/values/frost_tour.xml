@@ -1,0 +1,25 @@
+<resources>
+    <string name="frost_tour_title">Quick tour</string>
+    <string name="frost_tour_summary">Learn where to find accounts, instances, Play and launcher settings.</string>
+    <string name="frost_tour_progress">VORTEX QUICK TOUR · %1$d / %2$d</string>
+    <string name="frost_tour_skip">Skip tour</string>
+    <string name="frost_tour_back">Back</string>
+    <string name="frost_tour_next">Next</string>
+    <string name="frost_tour_done">Go to launcher</string>
+    <string name="frost_tour_account">Start with an account</string>
+    <string name="frost_tour_account_location">TOP RIGHT · ACCOUNT</string>
+    <string name="frost_tour_account_text">Open the account menu to add or select a profile. Use Microsoft sign-in if you want to connect your Minecraft account.</string>
+    <string name="frost_tour_instances">Create a game instance</string>
+    <string name="frost_tour_instances_location">LEFT RAIL · NEW INSTANCES</string>
+    <string name="frost_tour_instances_text">Open New Instances to choose a Minecraft version and loader. Each instance keeps its own game setup.</string>
+    <string name="frost_tour_play">Choose a version and play</string>
+    <string name="frost_tour_play_location">BOTTOM DOCK · VERSION &amp; PLAY</string>
+    <string name="frost_tour_play_text">Select your instance in the bottom picker. Use the edit button to manage the selected instance, or tap Play to launch it.</string>
+    <string name="frost_tour_personalize">Make it yours</string>
+    <string name="frost_tour_personalize_location">LEFT RAIL · BACKGROUND, THEMES &amp; SKIN</string>
+    <string name="frost_tour_personalize_text">Change the wallpaper or dashboard colors. Open Skin for Polar Studio and a rotatable 3D launcher preview.</string>
+    <string name="frost_tour_settings">Find settings and help</string>
+    <string name="frost_tour_settings_location">BOTTOM OF THE LEFT RAIL · SETTINGS &amp; ABOUT VORTEX</string>
+    <string name="frost_tour_settings_text">Manage video, controls and Sounds in Settings. About Vortex has version information and help. To see this guide again, open Settings → General → Quick tour.</string>
+    <string name="frost_tour_landscape_hint">This tour shows the landscape dashboard. Rotate your phone to see the shortcut rail.</string>
+</resources>
