@@ -12,6 +12,5 @@
     <string name="dashboard_server_remove">Remove bookmark</string>
     <string name="dashboard_server_copied">Server address copied.</string>
     <string name="dashboard_about">About Vortex</string>
-    <string name="dashboard_about_description">VortexBit is a Frostline interface for MojoLauncher, a Minecraft Java Edition launcher.\n\nLauncher version: %1$s</string>
     <string name="dashboard_about_source">Source code</string>
 </resources>

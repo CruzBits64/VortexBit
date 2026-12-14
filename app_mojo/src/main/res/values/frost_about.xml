@@ -1,0 +1,29 @@
+<resources>
+    <string name="frost_about_caption">FROSTLINE / LAUNCHER</string>
+    <string name="frost_about_tagline">A Frostline interface for MojoLauncher.</string>
+    <string name="frost_about_identity">FROSTLINE PROJECT</string>
+    <string name="frost_about_project" translatable="false">VortexBit</string>
+    <string name="frost_about_build_badge">Build %1$d</string>
+    <string name="frost_about_overview">Overview</string>
+    <string name="frost_about_overview_hint">What VortexBit is</string>
+    <string name="frost_about_overview_body">VortexBit adds the Frostline interface to MojoLauncher, a Minecraft: Java Edition launcher for Android. MojoLauncher is based on PojavLauncher.</string>
+    <string name="frost_about_version">Version &amp; build</string>
+    <string name="frost_about_version_hint">Installed launcher details</string>
+    <string name="frost_about_version_body">Launcher version: %1$s\n\nBuild code: %2$d</string>
+    <string name="frost_about_updates">What’s new</string>
+    <string name="frost_about_updates_hint">Recent Frostline changes</string>
+    <string name="frost_about_updates_body">• Grouped Rail: shortcuts organized into three groups.\n• Identity Studio: live name and version preview in Edit Instance.\n• Version Tabs: filter New Instances by vanilla-like or modded.\n• Split Settings and Background Theme Picker.</string>
+    <string name="frost_about_credits">Credits &amp; license</string>
+    <string name="frost_about_credits_hint">Upstream projects and LGPL v3</string>
+    <string name="frost_about_credits_body">VortexBit: Frostline interface changes\nMojoLauncher: upstream Android launcher\nPojavLauncher: project MojoLauncher is based on\n\nRepository license: GNU LGPL v3.</string>
+    <string name="frost_about_credit_links">Upstream projects</string>
+    <string name="frost_about_license">Read license</string>
+    <string name="frost_about_pojav" translatable="false">PojavLauncher</string>
+    <string name="frost_about_source_hint">Open the VortexBit repository</string>
+    <string name="frost_about_help">Help &amp; feedback</string>
+    <string name="frost_about_help_hint">Report a launcher issue</string>
+    <string name="frost_about_help_body">For Frostline UI feedback, use the VortexBit pull-request discussion. For an upstream launcher bug, use MojoLauncher Issues. Include your launcher and Android versions and steps to reproduce. Do not post account credentials or tokens.</string>
+    <string name="frost_about_discussion">VortexBit discussion</string>
+    <string name="frost_about_upstream_issues">MojoLauncher issues</string>
+    <string name="frost_about_change_history">View changes</string>
+</resources>

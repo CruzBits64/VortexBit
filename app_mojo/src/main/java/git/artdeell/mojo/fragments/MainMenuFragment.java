@@ -27,7 +27,6 @@ import androidx.fragment.app.FragmentManager;
 import com.kdt.mcgui.ProgressLayout;
 import com.kdt.mcgui.mcVersionSpinner;
 
-import git.artdeell.mojo.BuildConfig;
 import git.artdeell.mojo.CustomControlsActivity;
 import git.artdeell.mojo.LauncherActivity;
 import git.artdeell.mojo.MojoApplication;
@@ -38,6 +37,7 @@ import git.artdeell.mojo.authenticator.accounts.Accounts;
 import git.artdeell.mojo.contracts.OpenDocumentWithExtension;
 import git.artdeell.mojo.extra.ExtraConstants;
 import git.artdeell.mojo.extra.ExtraCore;
+import git.artdeell.mojo.fragments.dashboard.AboutVortexFragment;
 import git.artdeell.mojo.fragments.dashboard.DashboardImages;
 import git.artdeell.mojo.fragments.dashboard.DashboardSkinView;
 import git.artdeell.mojo.fragments.dashboard.ResourceGridDialog;
@@ -121,7 +121,8 @@ public class MainMenuFragment extends Fragment {
                         }).show());
         view.findViewById(R.id.dashboard_clients).setOnClickListener(v -> showInstalledClients(view));
         view.findViewById(R.id.dashboard_servers).setOnClickListener(v -> ServerBookmarks.show(requireContext()));
-        view.findViewById(R.id.dashboard_about).setOnClickListener(v -> showAboutVortex());
+        view.findViewById(R.id.dashboard_about).setOnClickListener(v ->
+                Tools.swapFragment(requireActivity(), AboutVortexFragment.class, AboutVortexFragment.TAG, null));
         view.findViewById(R.id.dashboard_packs).setOnClickListener(v -> openGameDirectory(v.getContext(), "resourcepacks"));
         FragmentManager dialogs = getChildFragmentManager();
         dialogs.setFragmentResultListener(ResourceGridDialog.RESULT, getViewLifecycleOwner(),
@@ -194,16 +195,6 @@ public class MainMenuFragment extends Fragment {
                 });
             }
         });
-    }
-
-    private void showAboutVortex() {
-        new AlertDialog.Builder(requireContext())
-                .setTitle(R.string.dashboard_about)
-                .setMessage(getString(R.string.dashboard_about_description, BuildConfig.VERSION_NAME))
-                .setPositiveButton(R.string.dashboard_about_source, (dialog, which) ->
-                        Tools.openURL(requireActivity(), "https://github.com/CruzBits64/VortexBit"))
-                .setNegativeButton(android.R.string.ok, null)
-                .show();
     }
 
     private void openResourceCategory(@Nullable String category) {
