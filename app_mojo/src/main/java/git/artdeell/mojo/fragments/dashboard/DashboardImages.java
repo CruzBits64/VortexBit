@@ -13,13 +13,14 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLConnection;
 
 import git.artdeell.mojo.authenticator.accounts.Account;
 
 public final class DashboardImages {
-    private static final int MAX_SKIN_BYTES = 256 * 1024;
+    static final int MAX_SKIN_BYTES = 256 * 1024;
     private static final int MAX_WALLPAPER_EDGE = 2048;
 
     private DashboardImages() {}
@@ -100,14 +101,56 @@ public final class DashboardImages {
         save(context, false, bitmap);
     }
 
-    public static void importSkin(Context context, Uri uri) throws IOException {
-        Bitmap bitmap = readSkin(context, uri);
-        if (bitmap == null) throw new IOException("Invalid image");
-        try {
-            save(context, true, bitmap);
-        } finally {
-            bitmap.recycle();
+    static Bitmap loadLauncherSkin(Context context, Account account) {
+        if (account != null && account.isLocal() && account.launcherSkinPng != null) {
+            return loadAccountSkin(account);
         }
+        Bitmap override = load(context, true);
+        return override != null ? override : loadAccountSkin(account);
+    }
+
+    static void saveLauncherSkin(Context context, Account account, Bitmap bitmap) throws IOException {
+        if (account != null && account.isLocal()) {
+            String previous = account.launcherSkinPng;
+            account.launcherSkinPng = bitmap == null ? "" : encodeSkin(bitmap);
+            try {
+                account.save();
+            } catch (IOException | RuntimeException e) {
+                account.launcherSkinPng = previous;
+                throw e;
+            }
+        } else if (bitmap == null) {
+            reset(context, true);
+        } else {
+            save(context, true, bitmap);
+        }
+    }
+
+    static Bitmap downloadCatalogSkin(Uri uri) throws IOException {
+        URL url = new URL(uri.toString());
+        for (int redirects = 0; redirects <= 2; redirects++) {
+            if (!SkinStudioDialog.trusted(url.toExternalForm())) return null;
+            HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+            connection.setInstanceFollowRedirects(false);
+            connection.setConnectTimeout(5000);
+            connection.setReadTimeout(5000);
+            try {
+                int status = connection.getResponseCode();
+                if (status == 301 || status == 302 || status == 303 || status == 307 || status == 308) {
+                    String location = connection.getHeaderField("Location");
+                    if (location == null) return null;
+                    url = new URL(url, location);
+                    continue;
+                }
+                if (status != HttpURLConnection.HTTP_OK || connection.getContentLength() > MAX_SKIN_BYTES) return null;
+                try (InputStream input = connection.getInputStream()) {
+                    return decodeSkin(input);
+                }
+            } finally {
+                connection.disconnect();
+            }
+        }
+        return null;
     }
 
     private static synchronized void save(Context context, boolean skin, Bitmap bitmap) throws IOException {

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="9dp" android:background="@drawable/frost_polar_surface">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="5dp" android:paddingEnd="2dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:letterSpacing="0.14"
+                android:textSize="9sp" android:textColor="@color/frost_polar_ink" android:text="@string/frost_skin_studio_source" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold"
+                android:textSize="23sp" android:textColor="@color/frost_polar_ink" android:text="@string/frost_skin_studio_title" />
+        </LinearLayout>
+        <Button android:id="@+id/frost_skin_close" style="@style/FrostSkinAction"
+            android:layout_width="44dp" android:text="×" android:contentDescription="@string/frost_skin_close" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/frost_skin_panels" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:orientation="horizontal" android:layout_marginTop="6dp">
+        <LinearLayout android:id="@+id/frost_skin_catalog" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1.25" android:orientation="vertical" android:background="@drawable/frost_polar_surface" android:padding="5dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <Button android:id="@+id/frost_skin_back" style="@style/FrostSkinAction" android:layout_width="44dp"
+                    android:text="‹" android:contentDescription="@string/frost_skin_catalog_back" />
+                <Button android:id="@+id/frost_skin_home" style="@style/FrostSkinAction" android:layout_width="44dp"
+                    android:text="⌂" android:contentDescription="@string/frost_skin_catalog_home" />
+                <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+                <Button android:id="@+id/frost_skin_browser" style="@style/FrostSkinAction" android:text="@string/frost_skin_browser" />
+            </LinearLayout>
+            <FrameLayout android:id="@+id/frost_skin_catalog_content" android:layout_width="match_parent" android:layout_height="0dp"
+                android:layout_weight="1" android:layout_marginTop="3dp">
+                <TextView android:id="@+id/frost_skin_catalog_status" android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:gravity="center" android:padding="8dp" android:textColor="@color/frost_polar_ink" android:text="@string/frost_skin_loading" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/frost_skin_preview" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginStart="6dp" android:orientation="vertical"
+            android:background="@drawable/frost_polar_surface" android:padding="5dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+                android:textSize="10sp" android:textStyle="bold" android:letterSpacing="0.14" android:textColor="@color/frost_polar_ink"
+                android:text="@string/frost_skin_live_preview" />
+            <git.artdeell.mojo.fragments.dashboard.DashboardSkinView android:id="@+id/frost_skin_model"
+                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                android:contentDescription="@string/frost_skin_live_preview" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center">
+                <Button android:id="@+id/frost_skin_left" style="@style/FrostSkinAction" android:layout_width="44dp"
+                    android:text="↶" android:contentDescription="@string/frost_skin_rotate_left" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="7dp" android:paddingEnd="7dp"
+                    android:textSize="11sp" android:textColor="@color/frost_polar_ink" android:text="@string/frost_skin_rotation_hint" />
+                <Button android:id="@+id/frost_skin_right" style="@style/FrostSkinAction" android:layout_width="44dp"
+                    android:text="↷" android:contentDescription="@string/frost_skin_rotate_right" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <CheckBox android:id="@+id/frost_skin_slim" android:layout_width="wrap_content" android:layout_height="38dp"
+                    android:textSize="11sp" android:textColor="@color/frost_polar_ink" android:buttonTint="@color/frost_polar_ink"
+                    android:text="@string/dashboard_slim_arms" />
+                <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+                <Button android:id="@+id/frost_skin_reset" style="@style/FrostSkinAction" android:text="@string/dashboard_reset_image" />
+            </LinearLayout>
+            <TextView android:id="@+id/frost_skin_status" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite" android:minLines="2" android:textColor="@color/frost_polar_ink" android:textSize="11sp"
+                android:gravity="center_vertical" android:text="@string/frost_skin_help" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <Button android:id="@+id/frost_skin_import" style="@style/FrostSkinAction" android:layout_width="0dp"
+                    android:layout_weight="1" android:text="@string/frost_skin_import" />
+                <Button android:id="@+id/frost_skin_apply" style="@style/FrostSkinAction" android:layout_width="0dp" android:layout_weight="1"
+                    android:background="@drawable/frost_polar_play" android:text="@string/frost_skin_apply" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

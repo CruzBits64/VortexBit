@@ -1,0 +1,37 @@
+<resources>
+    <string name="frost_skin_studio_title">Polar Studio</string>
+    <string name="frost_skin_studio_source">SKIN LIBRARY / MSKINS.NET</string>
+    <string name="frost_skin_live_preview">LIVE 3D PREVIEW</string>
+    <string name="frost_skin_rotation_hint">Drag to rotate</string>
+    <string name="frost_skin_rotate_left">Rotate skin left</string>
+    <string name="frost_skin_rotate_right">Rotate skin right</string>
+    <string name="frost_skin_catalog_back">Previous catalog page</string>
+    <string name="frost_skin_catalog_home">Catalog home</string>
+    <string name="frost_skin_browser">Browser</string>
+    <string name="frost_skin_import">Import PNG</string>
+    <string name="frost_skin_apply">Apply skin</string>
+    <string name="frost_skin_help">Select a skin and download its PNG. You can also import the file from Downloads.</string>
+    <string name="frost_skin_catalog_error">mskins.net couldn’t load here. Open it in your browser or import a PNG.</string>
+    <string name="frost_skin_loading">Loading…</string>
+    <string name="frost_skin_ready">Ready to apply to the launcher.</string>
+    <string name="frost_skin_default_ready">Default skin ready to apply.</string>
+    <string name="frost_skin_download_title">Preview this skin?</string>
+    <string name="frost_skin_download_message">Download this PNG from mskins.net and preview it in 3D before applying.</string>
+    <string name="frost_skin_download_failed">Open the skin in your browser, download its PNG, then tap Import PNG.</string>
+    <string name="frost_skin_saving">Saving skin…</string>
+    <string name="frost_skin_save_failed">Couldn’t save the launcher skin.</string>
+    <string name="frost_skin_close">Close Skin Studio</string>
+    <style name="FrostSkinAction" parent="Widget.AppCompat.Button">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">42dp</item>
+        <item name="android:layout_margin">2dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:paddingStart">7dp</item>
+        <item name="android:paddingEnd">7dp</item>
+        <item name="android:background">@drawable/frost_polar_button</item>
+        <item name="android:textColor">@color/frost_polar_ink</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+</resources>

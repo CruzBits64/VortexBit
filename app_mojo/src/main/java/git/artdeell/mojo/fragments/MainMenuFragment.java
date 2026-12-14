@@ -8,7 +8,6 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.Rect;
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -17,7 +16,6 @@ import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
@@ -45,6 +43,7 @@ import git.artdeell.mojo.fragments.dashboard.FrostPalette;
 import git.artdeell.mojo.fragments.dashboard.PolarGlass;
 import git.artdeell.mojo.fragments.dashboard.ResourceGridDialog;
 import git.artdeell.mojo.fragments.dashboard.ServerBookmarks;
+import git.artdeell.mojo.fragments.dashboard.SkinStudioDialog;
 import git.artdeell.mojo.fragments.dashboard.WallpaperPickerDialog;
 import git.artdeell.mojo.instances.Instance;
 import git.artdeell.mojo.instances.Instances;
@@ -58,7 +57,7 @@ import java.util.List;
 public class MainMenuFragment extends Fragment {
     public static final String TAG = "MainMenuFragment";
 
-    private static final String PREF_SLIM_SKIN = "dashboard_slim_skin";
+    private static final String PREF_SLIM_SKIN = SkinStudioDialog.PREF_SLIM_SKIN;
 
     private mcVersionSpinner mVersionSpinner;
     private int mSkinRequest;
@@ -71,8 +70,6 @@ public class MainMenuFragment extends Fragment {
             PolarGlass.applyHeader(requireActivity(), palette == FrostPalette.POLAR);
         }
     };
-    private final ActivityResultLauncher<String> mSkinPicker = registerForActivityResult(
-            new ActivityResultContracts.GetContent(), this::importDashboardSkin);
 
     private final ActivityResultLauncher<Object> mModInstallerLauncher =
             registerForActivityResult(new OpenDocumentWithExtension("jar"), (data)->{
@@ -136,6 +133,10 @@ public class MainMenuFragment extends Fragment {
                 Tools.swapFragment(requireActivity(), AboutVortexFragment.class, AboutVortexFragment.TAG, null));
         view.findViewById(R.id.dashboard_packs).setOnClickListener(v -> openGameDirectory(v.getContext(), "resourcepacks"));
         FragmentManager dialogs = getChildFragmentManager();
+        dialogs.setFragmentResultListener(SkinStudioDialog.RESULT, getViewLifecycleOwner(), (key, result) -> {
+            loadSkin();
+            Toast.makeText(requireContext(), R.string.dashboard_skin_local_only, Toast.LENGTH_SHORT).show();
+        });
         dialogs.setFragmentResultListener(ResourceGridDialog.RESULT, getViewLifecycleOwner(),
                 (key, result) -> openResourceCategory(result.getString(ResourceGridDialog.CATEGORY)));
         view.findViewById(R.id.dashboard_browse).setOnClickListener(v -> {
@@ -259,61 +260,10 @@ public class MainMenuFragment extends Fragment {
     }
 
     private void showSkinOptions() {
-        new AlertDialog.Builder(requireContext())
-                .setTitle(R.string.dashboard_frost_skin_options)
-                .setPositiveButton(R.string.dashboard_pick_image, (d, which) -> mSkinPicker.launch("image/png"))
-                .setNeutralButton(R.string.dashboard_reset_image, (d, which) -> resetDashboardSkin())
-                .setNegativeButton(android.R.string.cancel, null)
-                .setMultiChoiceItems(new CharSequence[]{getText(R.string.dashboard_slim_arms)},
-                        new boolean[]{LauncherPreferences.DEFAULT_PREF.getBoolean(PREF_SLIM_SKIN, false)},
-                        (d, which, checked) -> LauncherPreferences.DEFAULT_PREF.edit()
-                                .putBoolean(PREF_SLIM_SKIN, checked).apply())
-                .show();
-    }
-
-    private void resetDashboardSkin() {
-        Account account = Accounts.getCurrent();
-        if (account != null && account.isLocal()) {
-            try {
-                account.launcherSkinPng = "";
-                account.save();
-            } catch (IOException e) {
-                Tools.showError(requireContext(), e);
-                return;
-            }
-        } else {
-            DashboardImages.reset(requireContext(), true);
+        FragmentManager dialogs = getChildFragmentManager();
+        if (!dialogs.isStateSaved() && dialogs.findFragmentByTag(SkinStudioDialog.TAG) == null) {
+            new SkinStudioDialog().showNow(dialogs, SkinStudioDialog.TAG);
         }
-        LauncherPreferences.DEFAULT_PREF.edit().remove(PREF_SLIM_SKIN).apply();
-        loadSkin();
-    }
-
-    private void importDashboardSkin(Uri uri) {
-        if (uri == null || !isAdded()) return;
-        Context app = requireContext().getApplicationContext();
-        MojoApplication.sExecutorService.execute(() -> {
-            try {
-                Account account = Accounts.getCurrent();
-                if (account != null && account.isLocal()) {
-                    Bitmap texture = DashboardImages.readSkin(app, uri);
-                    if (texture == null) throw new IOException("Invalid skin");
-                    try {
-                        account.launcherSkinPng = DashboardImages.encodeSkin(texture);
-                        account.save();
-                    } finally {
-                        texture.recycle();
-                    }
-                } else {
-                    DashboardImages.importSkin(app, uri);
-                }
-                Tools.runOnUiThread(() -> {
-                    loadSkin();
-                    if (isAdded()) Toast.makeText(app, R.string.dashboard_skin_local_only, Toast.LENGTH_SHORT).show();
-                });
-            } catch (IOException | SecurityException e) {
-                Tools.runOnUiThread(() -> Toast.makeText(app, R.string.dashboard_invalid_skin, Toast.LENGTH_LONG).show());
-            }
-        });
     }
 
     private void loadWallpaper() {
