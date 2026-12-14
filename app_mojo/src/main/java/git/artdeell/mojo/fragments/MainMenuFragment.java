@@ -14,6 +14,7 @@ import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.Toast;
+import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.annotation.NonNull;
@@ -26,6 +27,7 @@ import com.kdt.mcgui.AccountSpinner;
 import com.kdt.mcgui.ProgressLayout;
 import com.kdt.mcgui.mcVersionSpinner;
 
+import git.artdeell.mojo.BuildConfig;
 import git.artdeell.mojo.CustomControlsActivity;
 import git.artdeell.mojo.LauncherActivity;
 import git.artdeell.mojo.MojoApplication;
@@ -44,6 +46,8 @@ import git.artdeell.mojo.fragments.dashboard.PolarGlass;
 import git.artdeell.mojo.fragments.dashboard.ResourceGridDialog;
 import git.artdeell.mojo.fragments.dashboard.ServerBookmarks;
 import git.artdeell.mojo.fragments.dashboard.SkinStudioDialog;
+import git.artdeell.mojo.fragments.dashboard.UpdateDetailsDialog;
+import git.artdeell.mojo.fragments.dashboard.VortexUpdates;
 import git.artdeell.mojo.fragments.dashboard.WallpaperPickerDialog;
 import git.artdeell.mojo.instances.Instance;
 import git.artdeell.mojo.instances.Instances;
@@ -266,6 +270,36 @@ public class MainMenuFragment extends Fragment {
         }
     }
 
+    private void refreshUpdateBanner() {
+        View dashboard = getView();
+        View banner = dashboard == null ? null : dashboard.findViewById(R.id.dashboard_update_banner);
+        if (banner == null) return;
+        Context app = banner.getContext().getApplicationContext();
+        bindUpdateBanner(banner, app, VortexUpdates.cached(app));
+        MojoApplication.sExecutorService.execute(() -> {
+            VortexUpdates.Check check = VortexUpdates.check(app, false);
+            Tools.runOnUiThread(() -> {
+                if (dashboard == getView()) bindUpdateBanner(banner, app, check.release);
+            });
+        });
+    }
+
+    private void bindUpdateBanner(View banner, Context app, @Nullable VortexUpdates.Release release) {
+        if (release == null || VortexUpdates.isDismissed(app, release)) {
+            banner.setVisibility(View.GONE);
+            return;
+        }
+        ((TextView) banner.findViewById(R.id.frost_update_builds)).setText(
+                getString(R.string.frost_update_builds, BuildConfig.VERSION_CODE, release.build));
+        banner.findViewById(R.id.frost_update_later).setOnClickListener(v -> {
+            VortexUpdates.dismiss(app, release);
+            banner.setVisibility(View.GONE);
+        });
+        banner.findViewById(R.id.frost_update_details).setOnClickListener(v ->
+                UpdateDetailsDialog.show(getChildFragmentManager(), release));
+        banner.setVisibility(View.VISIBLE);
+    }
+
     private void loadWallpaper() {
         View view = getView();
         if (view == null) return;
@@ -341,6 +375,7 @@ public class MainMenuFragment extends Fragment {
         super.onResume();
         ExtraCore.setValue(ExtraConstants.REFRESH_ACCOUNT_SPINNER, true);
         loadSkin();
+        refreshUpdateBanner();
     }
 
     @Override

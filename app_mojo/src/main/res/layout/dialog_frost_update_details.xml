@@ -1,0 +1,31 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="12dp" android:background="@drawable/frost_polar_surface">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <ImageView android:layout_width="38dp" android:layout_height="38dp" android:layout_marginEnd="8dp"
+            android:src="@drawable/ic_frost_update" android:padding="8dp" android:importantForAccessibility="no"
+            android:background="@drawable/frost_polar_play" />
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="10sp" android:letterSpacing="0.10"
+                android:text="@string/frost_update_caption" android:textColor="@color/frost_polar_ink" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="20sp" android:textStyle="bold"
+                android:text="@string/frost_update_title" android:textColor="@color/frost_polar_ink" />
+        </LinearLayout>
+    </LinearLayout>
+    <TextView android:id="@+id/frost_update_builds" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="7dp" android:padding="6dp" android:background="@drawable/frost_polar_surface" android:textStyle="bold"
+        android:textSize="13sp" android:textColor="@color/frost_polar_ink" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="7dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="15sp" android:textStyle="bold"
+                android:text="@string/frost_about_updates" android:textColor="@color/frost_polar_ink" />
+            <TextView android:id="@+id/frost_update_notes" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:textSize="13sp" android:textColor="@color/frost_polar_ink" />
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end">
+        <Button android:id="@+id/frost_update_close" style="@style/FrostSkinAction" android:text="@android:string/cancel" />
+        <Button android:id="@+id/frost_update_open" style="@style/FrostSkinAction"
+            android:background="@drawable/frost_polar_play" android:text="@string/frost_update_open" />
+    </LinearLayout>
+</LinearLayout>

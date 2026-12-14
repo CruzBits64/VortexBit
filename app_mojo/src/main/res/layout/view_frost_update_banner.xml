@@ -1,0 +1,20 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_gravity="end" android:layout_marginBottom="6dp" android:visibility="gone"
+    android:gravity="center_vertical" android:orientation="horizontal" android:padding="6dp"
+    android:background="@drawable/frost_polar_surface" android:accessibilityLiveRegion="polite">
+    <ImageView android:layout_width="32dp" android:layout_height="32dp" android:layout_marginEnd="6dp"
+        android:src="@drawable/ic_frost_update" android:padding="6dp" android:importantForAccessibility="no"
+        android:background="@drawable/frost_polar_play" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="9sp" android:letterSpacing="0.09"
+            android:text="@string/frost_update_caption" android:textColor="@color/frost_polar_ink" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textStyle="bold"
+            android:text="@string/frost_update_title" android:textColor="@color/frost_polar_ink" />
+        <TextView android:id="@+id/frost_update_builds" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp"
+            android:textColor="@color/frost_polar_ink" />
+    </LinearLayout>
+    <Button android:id="@+id/frost_update_later" style="@style/FrostSkinAction" android:text="@string/frost_update_later" />
+    <Button android:id="@+id/frost_update_details" style="@style/FrostSkinAction"
+        android:background="@drawable/frost_polar_play" android:text="@string/frost_update_details" />
+</LinearLayout>

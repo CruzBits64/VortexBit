@@ -1,5 +1,6 @@
 package git.artdeell.mojo.fragments.dashboard;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -7,6 +8,7 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -14,6 +16,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import git.artdeell.mojo.BuildConfig;
+import git.artdeell.mojo.MojoApplication;
 import git.artdeell.mojo.R;
 import git.artdeell.mojo.Tools;
 
@@ -24,6 +27,8 @@ public class AboutVortexFragment extends Fragment {
     private static final String LICENSE = SOURCE + "/blob/a75d89545f2ef9e79f4e410734477ab21565c9fc/LICENSE";
     private static final String MOJO = "https://github.com/MojoLauncher/MojoLauncher";
     private static final String POJAV = "https://github.com/PojavLauncherTeam/PojavLauncher";
+
+    private boolean mCheckingUpdates;
 
     public AboutVortexFragment() {
         super(R.layout.fragment_frost_about);
@@ -47,6 +52,7 @@ public class AboutVortexFragment extends Fragment {
         LinearLayout second = addRow(cards, gap);
         addCard(second, R.drawable.ic_px_file, R.string.frost_about_updates, R.string.frost_about_updates_hint,
                 0, () -> dialog(R.string.frost_about_updates).setMessage(R.string.frost_about_updates_body)
+                        .setNeutralButton(R.string.frost_update_check, (d, which) -> checkForUpdates())
                         .setPositiveButton(R.string.frost_about_change_history, (d, which) -> open(CHANGE_HISTORY)).show());
         addCard(second, R.drawable.ic_px_book, R.string.frost_about_credits, R.string.frost_about_credits_hint,
                 gap, this::showCredits);
@@ -97,6 +103,23 @@ public class AboutVortexFragment extends Fragment {
         dialog(R.string.frost_about_help).setMessage(R.string.frost_about_help_body)
                 .setNeutralButton(R.string.frost_about_upstream_issues, (d, which) -> open(MOJO + "/issues"))
                 .setPositiveButton(R.string.frost_about_discussion, (d, which) -> open(CHANGE_HISTORY)).show();
+    }
+
+    private void checkForUpdates() {
+        if (mCheckingUpdates) return;
+        Context app = requireContext().getApplicationContext();
+        mCheckingUpdates = true;
+        Toast.makeText(app, R.string.frost_update_checking, Toast.LENGTH_SHORT).show();
+        MojoApplication.sExecutorService.execute(() -> {
+            VortexUpdates.Check check = VortexUpdates.check(app, true);
+            Tools.runOnUiThread(() -> {
+                mCheckingUpdates = false;
+                if (!isResumed()) return;
+                if (check.release != null) UpdateDetailsDialog.show(getChildFragmentManager(), check.release);
+                else Toast.makeText(app, check.failed ? R.string.frost_update_failed : R.string.frost_update_none,
+                        Toast.LENGTH_LONG).show();
+            });
+        });
     }
 
     private void open(String url) {
