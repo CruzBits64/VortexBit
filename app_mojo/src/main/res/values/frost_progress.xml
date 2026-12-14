@@ -1,0 +1,20 @@
+<resources>
+    <string name="frost_progress_caption">FROSTLINE / ACTIVITY</string>
+    <plurals name="frost_progress_count">
+        <item quantity="one">%d task in progress</item>
+        <item quantity="other">%d tasks in progress</item>
+    </plurals>
+    <string name="frost_progress_expand">Show details</string>
+    <string name="frost_progress_collapse">Collapse</string>
+    <string name="frost_progress_working">Working…</string>
+    <string name="frost_progress_game">Downloading game files</string>
+    <string name="frost_progress_versions">Loading Minecraft versions</string>
+    <string name="frost_progress_runtime">Preparing Java runtime</string>
+    <string name="frost_progress_auth">Signing in</string>
+    <string name="frost_progress_modpack">Installing mods or modpack</string>
+    <string name="frost_progress_components">Preparing launcher components</string>
+    <string name="frost_progress_files">Preparing files</string>
+    <string name="frost_progress_instance">Preparing instance</string>
+    <string name="frost_progress_migration">Managing launcher data</string>
+    <string name="frost_progress_driver">Installing graphics driver</string>
+</resources>

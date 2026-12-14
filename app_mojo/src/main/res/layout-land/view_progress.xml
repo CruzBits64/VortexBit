@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:id="@+id/frost_progress_header"
+        android:layout_width="0dp" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:padding="8dp"
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical">
+            <TextView style="@style/DashboardFrostCaption" android:letterSpacing="0.12"
+                android:text="@string/frost_progress_caption" />
+            <TextView android:id="@id/progress_textview" style="@style/DashboardFrostTileTitle" />
+        </LinearLayout>
+        <Button android:id="@+id/frost_progress_toggle" style="@style/DashboardAction"
+            android:layout_height="40dp" android:background="@drawable/dashboard_frost_button"
+            android:text="@string/frost_progress_collapse" android:textSize="12sp"
+            android:shadowColor="@android:color/transparent" />
+    </LinearLayout>
+    <ScrollView android:id="@+id/frost_progress_details"
+        android:layout_width="0dp" android:layout_height="wrap_content"
+        android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingBottom="8dp"
+        android:clipToPadding="false" android:fadeScrollbars="false"
+        app:layout_constrainedHeight="true" app:layout_constraintTop_toBottomOf="@id/frost_progress_header"
+        app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+        <LinearLayout android:id="@id/progress_linear_layout"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </ScrollView>
+</merge>

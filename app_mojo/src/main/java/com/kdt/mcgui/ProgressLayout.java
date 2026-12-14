@@ -3,10 +3,12 @@ package com.kdt.mcgui;
 
 import android.content.Context;
 import android.util.AttributeSet;
-import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -21,6 +23,7 @@ import git.artdeell.mojo.progresskeeper.ProgressKeeper;
 import git.artdeell.mojo.progresskeeper.ProgressListener;
 import git.artdeell.mojo.progresskeeper.TaskCountListener;
 
+import java.text.NumberFormat;
 import java.util.ArrayList;
 
 
@@ -62,6 +65,11 @@ public class ProgressLayout extends ConstraintLayout implements View.OnClickList
     private LinearLayout mLinearLayout;
     private TextView mTaskNumberDisplayer;
     private ImageView mFlipArrow;
+    private View mFocusDetails;
+    private View mFocusScrim;
+    private View mFocusContent;
+    private Button mFocusToggle;
+    private boolean mFocusExpanded = true;
 
 
 
@@ -85,8 +93,16 @@ public class ProgressLayout extends ConstraintLayout implements View.OnClickList
         mLinearLayout = findViewById(R.id.progress_linear_layout);
         mTaskNumberDisplayer = findViewById(R.id.progress_textview);
         mFlipArrow = findViewById(R.id.progress_flip_arrow);
-        setBackgroundColor(getResources().getColor(R.color.background_bottom_bar));
-        setOnClickListener(this);
+        mFocusDetails = findViewById(R.id.frost_progress_details);
+        mFocusToggle = findViewById(R.id.frost_progress_toggle);
+        if (mFocusDetails == null) {
+            setBackgroundColor(getResources().getColor(R.color.background_bottom_bar));
+            setOnClickListener(this);
+        } else {
+            setBackgroundResource(R.drawable.dashboard_frost_surface);
+            setClickable(true); // Don't pass taps inside the card through to the dashboard.
+            mFocusToggle.setOnClickListener(this);
+        }
     }
 
 
@@ -126,60 +142,162 @@ public class ProgressLayout extends ConstraintLayout implements View.OnClickList
         return true;
     }
 
+    public void bindFocusOverlay(@Nullable View scrim, View content) {
+        mFocusScrim = scrim;
+        mFocusContent = content;
+        if (scrim != null) scrim.setOnClickListener(v -> collapseFocusCard());
+    }
+
+    public boolean collapseFocusCard() {
+        if (mFocusDetails == null || getVisibility() != VISIBLE || !mFocusExpanded) return false;
+        mFocusExpanded = false;
+        updateFocusCard();
+        return true;
+    }
+
+    private void updateFocusCard() {
+        if (mFocusDetails == null) return;
+        mFocusDetails.setVisibility(mFocusExpanded ? VISIBLE : GONE);
+        mFocusToggle.setText(mFocusExpanded ? R.string.frost_progress_collapse : R.string.frost_progress_expand);
+        boolean active = getVisibility() == VISIBLE;
+        if (mFocusScrim != null) mFocusScrim.setVisibility(active && mFocusExpanded ? VISIBLE : GONE);
+        if (mFocusContent != null && mFocusContent.getLayoutParams() instanceof ConstraintLayout.LayoutParams) {
+            ConstraintLayout.LayoutParams content = (ConstraintLayout.LayoutParams) mFocusContent.getLayoutParams();
+            // Leave room for the collapsed footer so short dashboards can scroll down to every action.
+            int bottomToTop = active && !mFocusExpanded ? getId() : ConstraintLayout.LayoutParams.UNSET;
+            if (content.bottomToTop != bottomToTop) {
+                content.bottomToTop = bottomToTop;
+                content.bottomToBottom = bottomToTop == ConstraintLayout.LayoutParams.UNSET
+                        ? ConstraintLayout.LayoutParams.PARENT_ID : ConstraintLayout.LayoutParams.UNSET;
+                mFocusContent.setLayoutParams(content);
+            }
+        }
+        if (getLayoutParams() instanceof ConstraintLayout.LayoutParams) {
+            ConstraintLayout.LayoutParams params = (ConstraintLayout.LayoutParams) getLayoutParams();
+            float bias = mFocusExpanded ? 0.48f : 1f;
+            if (params.verticalBias != bias) {
+                params.verticalBias = bias;
+                setLayoutParams(params);
+            }
+        }
+    }
+
     @Override
     public void onClick(View v) {
-        mLinearLayout.setVisibility(mLinearLayout.getVisibility() == GONE ? VISIBLE : GONE);
-        mFlipArrow.setRotation(mLinearLayout.getVisibility() == GONE? 0 : 180);
+        if (mFocusDetails != null) {
+            mFocusExpanded = !mFocusExpanded;
+            updateFocusCard();
+        } else {
+            mLinearLayout.setVisibility(mLinearLayout.getVisibility() == GONE ? VISIBLE : GONE);
+            mFlipArrow.setRotation(mLinearLayout.getVisibility() == GONE ? 0 : 180);
+        }
     }
 
     @Override
     public boolean onUpdateTaskCount(int tc) {
-        post(()->{
-            if(tc > 0) {
-                mTaskNumberDisplayer.setText(getContext().getString(R.string.progresslayout_tasks_in_progress, tc));
+        post(() -> {
+            if (tc > 0) {
+                mTaskNumberDisplayer.setText(mFocusDetails == null
+                        ? getContext().getString(R.string.progresslayout_tasks_in_progress, tc)
+                        : getResources().getQuantityString(R.plurals.frost_progress_count, tc, tc));
                 setVisibility(VISIBLE);
-            }else
+            } else {
                 setVisibility(GONE);
+                mFocusExpanded = true;
+            }
+            updateFocusCard();
         });
         return false;
     }
 
+    @StringRes
+    private static int taskLabel(String key) {
+        switch (key) {
+            case DOWNLOAD_GAME: return R.string.frost_progress_game;
+            case DOWNLOAD_VERSION_LIST: return R.string.frost_progress_versions;
+            case UNPACK_RUNTIME: return R.string.frost_progress_runtime;
+            case AUTHENTICATE: return R.string.frost_progress_auth;
+            case INSTALL_MODPACK: return R.string.frost_progress_modpack;
+            case EXTRACT_COMPONENTS: return R.string.frost_progress_components;
+            case EXTRACT_SINGLE_FILES: return R.string.frost_progress_files;
+            case INSTANCE_INSTALL: return R.string.frost_progress_instance;
+            case DATA_MIGRATION: return R.string.frost_progress_migration;
+            case DRIVER_INSTALL: return R.string.frost_progress_driver;
+            default: return R.string.frost_progress_working;
+        }
+    }
+
     class LayoutProgressListener implements ProgressListener {
         final String progressKey;
-        final TextProgressBar textView;
+        final View row;
+        final TextProgressBar legacyProgress;
+        final ProgressBar track;
+        final TextView percent;
+        final TextView status;
         final LinearLayout.LayoutParams params;
+        final NumberFormat percentFormat = NumberFormat.getPercentInstance();
         boolean isAttached = false;
-        public LayoutProgressListener(String progressKey) {
+
+        LayoutProgressListener(String progressKey) {
             this.progressKey = progressKey;
-            textView = new TextProgressBar(getContext());
-            textView.setTextPadding(getContext().getResources().getDimensionPixelOffset(R.dimen._6sdp));
-            params = new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, getResources().getDimensionPixelOffset(R.dimen._20sdp));
-            params.bottomMargin = getResources().getDimensionPixelOffset(R.dimen._6sdp);
+            if (mFocusDetails == null) {
+                legacyProgress = new TextProgressBar(getContext());
+                legacyProgress.setTextPadding(getResources().getDimensionPixelOffset(R.dimen._6sdp));
+                row = legacyProgress;
+                track = null;
+                percent = status = null;
+                params = new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT,
+                        getResources().getDimensionPixelOffset(R.dimen._20sdp));
+                params.bottomMargin = getResources().getDimensionPixelOffset(R.dimen._6sdp);
+            } else {
+                legacyProgress = null;
+                row = LayoutInflater.from(getContext()).inflate(R.layout.item_frost_progress, mLinearLayout, false);
+                track = row.findViewById(R.id.frost_progress_task_track);
+                percent = row.findViewById(R.id.frost_progress_task_percent);
+                status = row.findViewById(R.id.frost_progress_task_status);
+                ((TextView) row.findViewById(R.id.frost_progress_task_name)).setText(taskLabel(progressKey));
+                params = new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
+                params.bottomMargin = Math.round(4 * getResources().getDisplayMetrics().density);
+            }
             ProgressKeeper.addListener(progressKey, this);
         }
+
         @Override
         public void onProgressStarted() {
-            post(()-> {
-                Log.i("ProgressLayout", "onProgressStarted");
-                if(!isAttached) mLinearLayout.addView(textView, params);
+            post(() -> {
+                if (!isAttached) mLinearLayout.addView(row, params);
                 isAttached = true;
             });
         }
 
         @Override
         public void onProgressUpdated(int progress, int resid, Object... va) {
-            post(()-> {
-                textView.setProgress(progress);
-                if(resid != -1) textView.setText(getContext().getString(resid, va));
-                else if(va.length > 0 && va[0] != null)textView.setText((String)va[0]);
-                else textView.setText("");
+            post(() -> {
+                String message = "";
+                if (resid != -1) message = getContext().getString(resid, va);
+                else if (va != null && va.length > 0 && va[0] != null) message = (String) va[0];
+                if (legacyProgress != null) {
+                    legacyProgress.setProgress(progress);
+                    legacyProgress.setText(message);
+                } else {
+                    track.setIndeterminate(progress < 0);
+                    if (progress >= 0) {
+                        int displayProgress = Math.min(progress, 100);
+                        track.setProgress(displayProgress);
+                        percent.setText(percentFormat.format(displayProgress / 100.0));
+                    } else {
+                        percent.setText(R.string.frost_progress_working);
+                    }
+                    status.setText(message);
+                    status.setVisibility(message.isEmpty() ? GONE : VISIBLE);
+                }
             });
         }
 
         @Override
         public void onProgressEnded() {
-            post(()-> {
-                mLinearLayout.removeView(textView);
+            post(() -> {
+                mLinearLayout.removeView(row);
                 isAttached = false;
             });
         }

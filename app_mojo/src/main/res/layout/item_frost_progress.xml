@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="8dp" android:background="@drawable/frost_progress_task">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:baselineAligned="false">
+        <TextView android:id="@+id/frost_progress_task_name" style="@style/DashboardFrostTileTitle"
+            android:layout_width="0dp" android:layout_weight="1" android:maxLines="2" />
+        <TextView android:id="@+id/frost_progress_task_percent" style="@style/DashboardFrostTileTitle"
+            android:layout_width="wrap_content" android:layout_marginStart="6dp"
+            android:textColor="@color/dashboard_frost_accent" android:textSize="22sp" />
+    </LinearLayout>
+    <ProgressBar android:id="@+id/frost_progress_task_track" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="2dp"
+        android:progressDrawable="@drawable/frost_progress_track" android:indeterminateTint="@color/dashboard_frost_accent"
+        android:importantForAccessibility="no" android:max="100" />
+    <TextView android:id="@+id/frost_progress_task_status" style="@style/DashboardFrostCaption"
+        android:layout_marginTop="5dp" android:maxLines="3" />
+</LinearLayout>

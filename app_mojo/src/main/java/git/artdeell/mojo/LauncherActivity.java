@@ -205,6 +205,9 @@ public class LauncherActivity extends BaseActivity {
         mProgressLayout.observe(ProgressLayout.DOWNLOAD_VERSION_LIST);
         mProgressLayout.observe(ProgressLayout.INSTANCE_INSTALL);
         mProgressLayout.observe(ProgressLayout.DATA_MIGRATION);
+        mProgressLayout.observe(ProgressLayout.DRIVER_INSTALL);
+        mProgressLayout.observe(ProgressLayout.EXTRACT_COMPONENTS);
+        mProgressLayout.observe(ProgressLayout.EXTRACT_SINGLE_FILES);
     }
 
     @Override
@@ -242,6 +245,7 @@ public class LauncherActivity extends BaseActivity {
     /** Custom implementation to feel more natural when a backstack isn't present */
     @Override
     public void onBackPressed() {
+        if (mProgressLayout != null && mProgressLayout.collapseFocusCard()) return;
         MicrosoftLoginFragment fragment = (MicrosoftLoginFragment) getVisibleFragment(MicrosoftLoginFragment.TAG);
         if(fragment != null){
             if(fragment.canGoBack()){
@@ -333,5 +337,6 @@ public class LauncherActivity extends BaseActivity {
             findViewById(R.id.account_spinner).setBackgroundResource(R.drawable.dashboard_frost_button);
         }
         mProgressLayout = findViewById(R.id.progress_layout);
+        mProgressLayout.bindFocusOverlay(findViewById(R.id.frost_progress_scrim), mFragmentView);
     }
 }

@@ -89,10 +89,10 @@ public class SearchModFragment extends Fragment implements ModItemAdapter.Search
             String fileName = Tools.getFileName(context, uri);
             if (fileName == null) return;
             File outFile = new File(Tools.DIR_CACHE, fileName + ".cf");
-            ProgressLayout.setProgress(ProgressLayout.INSTALL_MODPACK, R.string.multirt_progress_caching);
+            ProgressLayout.setProgress(ProgressLayout.INSTALL_MODPACK, -1, R.string.multirt_progress_caching);
             try (InputStream inputStream = contentResolver.openInputStream(uri);
                  OutputStream outputStream = new FileOutputStream(outFile)) {
-                if (inputStream == null) return;
+                if (inputStream == null) throw new IOException("Could not open the modpack");
                 IOUtils.copy(inputStream, outputStream);
                 outputStream.flush();
             } catch (IOException e) {
