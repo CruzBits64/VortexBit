@@ -31,6 +31,13 @@
             />
 
         <Preference
+            android:key="sounds_screen_setting"
+            android:title="@string/frost_sounds_title"
+            android:summary="@string/frost_sounds_description"
+            android:fragment="git.artdeell.mojo.prefs.screens.LauncherPreferenceSoundsFragment"
+            android:icon="@drawable/ic_frost_sound" />
+
+        <Preference
             android:key="java_screen_setting"
             android:title="@string/preference_java_title"
             android:summary="@string/preference_java_description"

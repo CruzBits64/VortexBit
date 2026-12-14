@@ -19,6 +19,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentContainerView;
 import androidx.fragment.app.FragmentManager;
@@ -39,6 +40,7 @@ import git.artdeell.mojo.utils.lifecycle.ContextAwareDoneListener;
 import git.artdeell.mojo.utils.lifecycle.ContextExecutor;
 import git.artdeell.mojo.modding.modpacks.imagecache.IconCacheJanitor;
 import git.artdeell.mojo.prefs.LauncherPreferences;
+import git.artdeell.mojo.prefs.LauncherSounds;
 import git.artdeell.mojo.fragments.dashboard.FrostPalette;
 import git.artdeell.mojo.fragments.dashboard.PolarGlass;
 import git.artdeell.mojo.prefs.screens.FrostSettingsFragment;
@@ -54,6 +56,7 @@ import git.artdeell.mojo.utils.NotificationUtils;
 public class LauncherActivity extends BaseActivity {
     public static final String SETTING_FRAGMENT_TAG = "SETTINGS_FRAGMENT";
 
+    private LauncherSounds mLauncherSounds;
     private FragmentContainerView mFragmentView;
     private ImageButton mSettingsButton;
     private ProgressLayout mProgressLayout;
@@ -65,6 +68,10 @@ public class LauncherActivity extends BaseActivity {
     private final FragmentManager.FragmentLifecycleCallbacks mFragmentCallbackListener = new FragmentManager.FragmentLifecycleCallbacks() {
         @Override
         public void onFragmentResumed(@NonNull FragmentManager fm, @NonNull Fragment f) {
+            if (f instanceof DialogFragment) {
+                android.app.Dialog dialog = ((DialogFragment) f).getDialog();
+                if (dialog != null && dialog.getWindow() != null) mLauncherSounds.bind(dialog.getWindow());
+            }
             if (f.getId() != R.id.container_fragment) return;
             boolean isMainMenu = f instanceof MainMenuFragment;
             View menu = f.getView();
@@ -165,6 +172,8 @@ public class LauncherActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mojo_ui);
+        mLauncherSounds = new LauncherSounds(this);
+        mLauncherSounds.bind(getWindow());
         MoJsonDownloader.prepareSubstitutionMap(getAssets());
 
         try {
@@ -229,7 +238,18 @@ public class LauncherActivity extends BaseActivity {
     @Override
     protected void onStart() {
         super.onStart();
+        mLauncherSounds.start();
         getSupportFragmentManager().registerFragmentLifecycleCallbacks(mFragmentCallbackListener, true);
+    }
+
+    @Override
+    protected void onStop() {
+        mLauncherSounds.stop();
+        super.onStop();
+    }
+
+    public void previewLauncherSound(LauncherSounds.Effect effect) {
+        mLauncherSounds.preview(effect);
     }
 
     @Override

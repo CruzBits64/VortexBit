@@ -81,6 +81,8 @@ public class FrostSettingsFragment extends Fragment {
                 R.drawable.ic_frost_rail_background, LauncherPreferenceVideoFragment.class),
         CONTROLS(R.string.preference_control_title, R.string.preference_control_description,
                 R.drawable.ic_frost_rail_clients, LauncherPreferenceControlFragment.class),
+        SOUNDS(R.string.frost_sounds_title, R.string.frost_sounds_description,
+                R.drawable.ic_frost_sound, LauncherPreferenceSoundsFragment.class),
         JAVA(R.string.preference_java_title, R.string.preference_java_description,
                 R.drawable.ic_frost_rail_instance, LauncherPreferenceJavaFragment.class),
         MISC(R.string.preference_misc_title, R.string.preference_misc_description,

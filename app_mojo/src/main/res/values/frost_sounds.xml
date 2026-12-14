@@ -1,0 +1,24 @@
+<resources>
+    <string name="frost_sounds_title">Sounds</string>
+    <string name="frost_sounds_description">Customize tap sounds in the launcher</string>
+    <string name="frost_sounds_enabled">Launcher sounds</string>
+    <string name="frost_sounds_enabled_summary">Play a sound when you use launcher buttons and options.</string>
+    <string name="frost_sounds_effect">Tap sound</string>
+    <string name="frost_sounds_preview">Preview sound</string>
+    <string name="frost_sounds_preview_summary">Listen without changing the on/off setting.</string>
+    <string name="frost_sounds_volume">Sound volume</string>
+    <string name="frost_sounds_play">Sound on Play</string>
+    <string name="frost_sounds_play_summary">Use the tap sound on the Play button before Minecraft opens.</string>
+    <string name="frost_sound_bubble_pop">Bubble Pop</string>
+    <string name="frost_sound_soft_bubble">Soft Bubble</string>
+    <string name="frost_sound_double_bubble">Double Bubble</string>
+    <string name="frost_sound_water_drop">Water Drop</string>
+    <string name="frost_sound_ice_tick">Ice Tick</string>
+    <string name="frost_sound_glass_chime">Glass Chime</string>
+    <string name="frost_sound_wood_tap">Wood Tap</string>
+    <string name="frost_sound_pixel_blip">Pixel Blip</string>
+    <string name="frost_sound_orbit">Orbit</string>
+    <string name="frost_sound_arcade">Arcade</string>
+    <string name="frost_sound_soft_click">Soft Click</string>
+    <string name="frost_sound_sparkle">Sparkle</string>
+</resources>

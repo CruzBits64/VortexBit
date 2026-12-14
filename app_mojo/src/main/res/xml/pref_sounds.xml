@@ -1,0 +1,22 @@
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <git.artdeell.mojo.prefs.BackButtonPreference />
+    <PreferenceCategory android:title="@string/frost_sounds_title">
+        <SwitchPreferenceCompat
+            android:key="launcher_sounds_enabled" android:defaultValue="true"
+            android:title="@string/frost_sounds_enabled" android:summary="@string/frost_sounds_enabled_summary" />
+        <ListPreference
+            android:key="launcher_sounds_effect" android:defaultValue="BUBBLE_POP"
+            android:title="@string/frost_sounds_effect" app:useSimpleSummaryProvider="true" />
+        <Preference
+            android:key="launcher_sounds_preview"
+            android:title="@string/frost_sounds_preview" android:summary="@string/frost_sounds_preview_summary" />
+        <SeekBarPreference
+            android:key="launcher_sounds_volume" android:defaultValue="55" android:max="100"
+            android:title="@string/frost_sounds_volume" app:showSeekBarValue="true" app:seekBarIncrement="5"
+            app:selectable="false" />
+        <SwitchPreferenceCompat
+            android:key="launcher_sounds_on_play" android:defaultValue="true"
+            android:title="@string/frost_sounds_play" android:summary="@string/frost_sounds_play_summary" />
+    </PreferenceCategory>
+</PreferenceScreen>
