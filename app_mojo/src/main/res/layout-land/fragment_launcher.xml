@@ -27,32 +27,32 @@
                 <ImageButton android:id="@+id/dashboard_home" style="@style/DashboardRailButton"
                     android:background="@drawable/dashboard_rail_current"
                     android:tint="@color/dashboard_frost_accent"
-                    android:contentDescription="@string/dashboard_home" android:src="@drawable/ic_px_home" />
+                    android:contentDescription="@string/dashboard_home" android:src="@drawable/ic_frost_rail_dashboard" />
                 <ImageButton android:id="@+id/dashboard_new" style="@style/DashboardRailButton"
-                    android:contentDescription="@string/dashboard_new" android:src="@drawable/ic_dashboard_add" />
+                    android:contentDescription="@string/dashboard_new" android:src="@drawable/ic_frost_rail_instance" />
                 <ImageButton android:id="@+id/dashboard_mods" style="@style/DashboardRailButton"
                     android:layout_marginBottom="0dp"
-                    android:contentDescription="@string/dashboard_mods" android:src="@drawable/ic_px_java_run" />
+                    android:contentDescription="@string/dashboard_mods" android:src="@drawable/ic_frost_rail_mods" />
             </LinearLayout>
             <LinearLayout style="@style/DashboardRailGroup" android:layout_marginTop="6dp">
                 <ImageButton android:id="@+id/dashboard_clients" style="@style/DashboardRailButton"
-                    android:contentDescription="@string/dashboard_clients" android:src="@drawable/ic_px_gamepad" />
+                    android:contentDescription="@string/dashboard_clients" android:src="@drawable/ic_frost_rail_clients" />
                 <ImageButton android:id="@+id/dashboard_servers" style="@style/DashboardRailButton"
-                    android:contentDescription="@string/dashboard_servers" android:src="@drawable/ic_dashboard_servers" />
+                    android:contentDescription="@string/dashboard_servers" android:src="@drawable/ic_frost_rail_servers" />
                 <ImageButton android:id="@+id/dashboard_settings" style="@style/DashboardRailButton"
-                    android:contentDescription="@string/dashboard_settings" android:src="@drawable/ic_px_sliders" />
+                    android:contentDescription="@string/dashboard_settings" android:src="@drawable/ic_frost_rail_settings" />
                 <ImageButton android:id="@+id/dashboard_about" style="@style/DashboardRailButton"
                     android:layout_marginBottom="0dp"
-                    android:contentDescription="@string/dashboard_about" android:src="@drawable/ic_dashboard_info" />
+                    android:contentDescription="@string/dashboard_about" android:src="@drawable/ic_frost_rail_about" />
             </LinearLayout>
             <LinearLayout style="@style/DashboardRailGroup" android:layout_marginTop="6dp">
                 <ImageButton android:id="@+id/dashboard_packs" style="@style/DashboardRailButton"
-                    android:contentDescription="@string/dashboard_packs" android:src="@drawable/ic_px_folder" />
+                    android:contentDescription="@string/dashboard_packs" android:src="@drawable/ic_frost_rail_packs" />
                 <ImageButton android:id="@+id/dashboard_background" style="@style/DashboardRailButton"
-                    android:contentDescription="@string/dashboard_background" android:src="@drawable/ic_px_image" />
+                    android:contentDescription="@string/dashboard_background" android:src="@drawable/ic_frost_rail_background" />
                 <ImageButton android:id="@+id/dashboard_themes" style="@style/DashboardRailButton"
                     android:layout_marginBottom="0dp"
-                    android:contentDescription="@string/frost_themes" android:src="@drawable/ic_dashboard_palette" />
+                    android:contentDescription="@string/frost_themes" android:src="@drawable/ic_frost_rail_themes" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
