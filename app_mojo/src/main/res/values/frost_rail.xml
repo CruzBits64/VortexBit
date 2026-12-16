@@ -2,6 +2,16 @@
     <string name="dashboard_clients">Clients</string>
     <string name="dashboard_clients_empty">No installed instances. Create one to get started.</string>
     <string name="dashboard_client_row">%1$s · %2$s</string>
+    <string name="dashboard_clients_caption">BC LAUNCHER / INSTANCES</string>
+    <string name="dashboard_clients_dialog_title">Installed clients</string>
+    <string name="dashboard_clients_intro">Choose a setup to make it active for Play.</string>
+    <plurals name="dashboard_clients_count">
+        <item quantity="one">%d installed client</item>
+        <item quantity="other">%d installed clients</item>
+    </plurals>
+    <string name="dashboard_clients_version">Minecraft %1$s</string>
+    <string name="dashboard_clients_create">Create profile</string>
+    <string name="dashboard_clients_close">Close client selector</string>
     <string name="dashboard_servers">Servers</string>
     <string name="dashboard_servers_empty">Save a Java server address to copy into Minecraft’s Multiplayer menu.</string>
     <string name="dashboard_server_add">Add server</string>

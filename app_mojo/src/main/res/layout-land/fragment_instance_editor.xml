@@ -16,9 +16,9 @@
                 android:layout_marginEnd="7dp" android:background="@drawable/dashboard_frost_surface"
                 android:padding="1dp" android:clipToOutline="true">
                 <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
-                    android:src="@drawable/dashboard_frostline" android:scaleType="centerCrop"
+                    android:src="@drawable/dashboard_craft_studio" android:scaleType="centerCrop"
                     android:importantForAccessibility="no" />
-                <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="#b0142338" />
+                <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/dashboard_craft_hero_scrim" />
                 <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
                     android:fillViewport="true">
                   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -76,7 +76,7 @@
                     <TextView style="@style/FrostEditorLabel" android:layout_marginTop="4dp"
                         android:labelFor="@id/vprof_editor_data_checkbox_container" android:text="@string/instance_shared_data" />
                     <CheckBox android:id="@id/vprof_editor_data_checkbox_container" android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:minHeight="40dp" android:textSize="11sp" android:textColor="#e1ecfa" android:buttonTint="@color/dashboard_frost_accent"
+                        android:minHeight="40dp" android:textSize="11sp" android:textColor="#d6ead7" android:buttonTint="@color/dashboard_frost_accent"
                         android:text="@string/instance_shared_data_off" />
                 </LinearLayout>
 
@@ -122,6 +122,6 @@
             android:layout_marginEnd="6dp" android:background="@drawable/frost_editor_delete" android:textColor="#ffc7ce"
             android:text="@string/global_delete" />
         <Button android:id="@id/vprof_editor_save_button" style="@style/FrostEditorButton" android:minWidth="85dp"
-            android:background="@drawable/dashboard_frost_play" android:textColor="#14243a" android:text="@string/global_save" />
+            android:background="@drawable/dashboard_frost_play" android:textColor="#102013" android:text="@string/global_save" />
     </LinearLayout>
 </LinearLayout>

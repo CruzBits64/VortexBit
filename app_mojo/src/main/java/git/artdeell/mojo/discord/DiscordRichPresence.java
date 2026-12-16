@@ -41,6 +41,8 @@ public final class DiscordRichPresence {
     private static final String RPC_VERSION = "1";
     private static final long CONNECTION_TIMEOUT_MS = 12_000L;
     private static final int MAX_RETRIES = 4;
+    // This key must match the uploaded Rich Presence image asset in the Discord application.
+    private static final String LARGE_IMAGE_KEY = "bc_launcher_logo";
 
     private final Context appContext;
     private final ScheduledExecutorService worker;
@@ -136,6 +138,11 @@ public final class DiscordRichPresence {
 
         String profileName = cleanText(instance.name, 128);
         if (!profileName.isEmpty()) nextActivity.put("state", profileName);
+
+        JSONObject assets = new JSONObject();
+        assets.put("large_image", LARGE_IMAGE_KEY);
+        assets.put("large_text", "BC Launcher");
+        nextActivity.put("assets", assets);
 
         JSONObject timestamps = new JSONObject();
         timestamps.put("start", System.currentTimeMillis());

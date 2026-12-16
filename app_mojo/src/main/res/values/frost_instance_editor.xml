@@ -1,5 +1,5 @@
 <resources>
-    <string name="frost_editor_caption">FROSTLINE / INSTANCES</string>
+    <string name="frost_editor_caption">BC LAUNCHER / PROFILE EDITOR</string>
     <string name="frost_editor_title">Edit instance</string>
     <string name="frost_editor_identity">INSTANCE IDENTITY</string>
     <string name="frost_editor_version_preview">Minecraft %1$s</string>
@@ -10,7 +10,7 @@
     <style name="FrostEditorLabel" parent="DashboardFrostCaption">
         <item name="android:maxLines">2</item>
         <item name="android:textSize">11sp</item>
-        <item name="android:textColor">#ceddf0</item>
+        <item name="android:textColor">#b8d2bc</item>
     </style>
     <style name="FrostEditorField">
         <item name="android:layout_width">match_parent</item>
@@ -21,8 +21,8 @@
         <item name="android:paddingStart">7dp</item>
         <item name="android:paddingEnd">7dp</item>
         <item name="android:textSize">12sp</item>
-        <item name="android:textColor">#f0f6ff</item>
-        <item name="android:textColorHint">#adbed4</item>
+        <item name="android:textColor">#f2f8f1</item>
+        <item name="android:textColorHint">#a4b9a8</item>
     </style>
     <style name="FrostEditorButton" parent="DashboardAction">
         <item name="android:background">@drawable/dashboard_frost_button</item>

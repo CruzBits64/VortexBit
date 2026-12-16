@@ -6,8 +6,8 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
         <SeekBar android:id="@+id/seekbar" style="@style/Widget.AppCompat.SeekBar"
             android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1"
-            android:progressTint="#a5e0ff" android:progressBackgroundTint="#57758b" android:thumb="@drawable/frost_settings_seek_thumb" />
+            android:progressTint="@color/dashboard_frost_accent" android:progressBackgroundTint="#526a56" android:thumb="@drawable/frost_settings_seek_thumb" />
         <TextView android:id="@+id/seekbar_value" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginStart="8dp" android:fontFamily="monospace" android:textSize="12sp" android:textColor="#d7f1ff" />
+            android:layout_marginStart="8dp" android:fontFamily="monospace" android:textSize="12sp" android:textColor="#d9efd8" />
     </LinearLayout>
 </LinearLayout>

@@ -18,13 +18,27 @@
     <string name="dashboard_skin_local_only">This changes the launcher preview only.</string>
     <string name="dashboard_slim_arms">Slim arms</string>
     <string name="dashboard_more">More launcher actions</string>
+    <string name="dashboard_craft_workspace">Workspace</string>
+    <string name="dashboard_craft_play">Play</string>
+    <string name="dashboard_craft_create">Create</string>
+    <string name="dashboard_craft_system">System</string>
+    <string name="dashboard_craft_eyebrow">CREATIVE WORKSPACE</string>
+    <string name="dashboard_craft_title">Craft Studio</string>
+    <string name="dashboard_craft_tagline">Profiles, mods and worlds—ready for your next build.</string>
+    <string name="dashboard_craft_skin_studio">Skin Studio</string>
+    <string name="dashboard_craft_skin_studio_desc">Preview and customize</string>
 
-    <color name="dashboard_frost_base">#101521</color>
-    <color name="dashboard_frost_accent">#c6e7fa</color>
+    <color name="dashboard_frost_base">#080d0a</color>
+    <color name="dashboard_frost_accent">#83f06c</color>
     <dimen name="dashboard_frost_hero_height">132dp</dimen>
     <dimen name="dashboard_polar_skin_width">62dp</dimen>
     <dimen name="dashboard_polar_skin_top_margin">32dp</dimen>
     <dimen name="dashboard_polar_skin_bottom_margin">0dp</dimen>
+    <dimen name="dashboard_craft_hero_extra">26dp</dimen>
+    <dimen name="dashboard_craft_skin_width">94dp</dimen>
+    <dimen name="dashboard_craft_skin_top_margin">44dp</dimen>
+    <dimen name="dashboard_craft_skin_bottom_margin">10dp</dimen>
+    <dimen name="dashboard_craft_skin_glow_size">138dp</dimen>
     <string name="dashboard_frost_northbound">02 / NORTHBOUND</string>
     <string name="dashboard_frost_title">Beyond the peaks</string>
     <string name="dashboard_frost_tagline">A fresh look for your next Minecraft adventure.</string>
@@ -44,7 +58,7 @@
     <style name="DashboardFrostCaption">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:textColor">#adc0d7</item>
+        <item name="android:textColor">#a8c4ad</item>
         <item name="android:textSize">10sp</item>
         <item name="android:ellipsize">end</item>
         <item name="android:maxLines">1</item>
@@ -75,7 +89,7 @@
         <item name="android:orientation">vertical</item>
     </style>
     <style name="DashboardFrostTileTitle" parent="DashboardFrostCaption">
-        <item name="android:textColor">#f2f6ff</item>
+        <item name="android:textColor">#f2f8f1</item>
         <item name="android:textSize">13sp</item>
         <item name="android:textStyle">bold</item>
     </style>

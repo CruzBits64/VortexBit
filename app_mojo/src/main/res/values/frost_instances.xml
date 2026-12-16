@@ -1,5 +1,5 @@
 <resources>
-    <string name="frost_instances_caption">FROSTLINE / INSTANCES</string>
+    <string name="frost_instances_caption">BC LAUNCHER / CREATE PROFILE</string>
     <string name="frost_instances_intro">Choose a game setup or browse ready-made modpacks.</string>
     <string name="frost_instances_all">All %1$d</string>
     <string name="frost_instances_vanilla_like">Vanilla-like</string>
@@ -21,6 +21,16 @@
     <string name="frost_instance_neoforge_summary">Mod loader for NeoForge mods</string>
     <string name="frost_instance_modpacks_summary">Browse ready-made packs</string>
     <string name="frost_instance_bta_summary">A Minecraft Beta overhaul</string>
+
+    <item type="id" name="vanilla_profile" />
+    <item type="id" name="optifine_profile" />
+    <item type="id" name="modded_profile_fabric" />
+    <item type="id" name="modded_profile_quilt" />
+    <item type="id" name="modded_profile_legacy_fabric" />
+    <item type="id" name="modded_profile_forge" />
+    <item type="id" name="modded_profile_neoforge" />
+    <item type="id" name="modded_profile_modpack" />
+    <item type="id" name="modded_profile_bta" />
 
     <style name="FrostInstanceTab" parent="DashboardAction">
         <item name="android:layout_height">44dp</item>

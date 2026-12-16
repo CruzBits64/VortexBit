@@ -1,5 +1,5 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_enabled="false" android:color="#596775" />
-    <item android:state_checked="true" android:color="#60c4f7" />
-    <item android:color="#647d91" />
+    <item android:state_enabled="false" android:color="#344238" />
+    <item android:state_checked="true" android:color="#668a55" />
+    <item android:color="#445449" />
 </selector>

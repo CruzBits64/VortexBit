@@ -46,7 +46,7 @@
                 <TextView android:id="@+id/frost_settings_detail_subtitle" style="@style/FrostAccountDescription"
                     android:maxLines="2" android:ellipsize="end" />
             </LinearLayout>
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#40add8f1" />
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#5076c76a" />
             <androidx.fragment.app.FragmentContainerView android:id="@+id/frost_settings_detail"
                 android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
         </LinearLayout>

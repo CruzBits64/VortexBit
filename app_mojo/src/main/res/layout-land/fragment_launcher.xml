@@ -24,6 +24,11 @@
             android:orientation="vertical"
             android:padding="4dp">
             <LinearLayout style="@style/DashboardRailGroup">
+                <TextView android:id="@+id/dashboard_rail_label_workspace" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="2dp" android:layout_marginBottom="4dp"
+                    android:gravity="center" android:maxLines="1" android:ellipsize="end" android:visibility="gone"
+                    android:text="@string/dashboard_craft_workspace" android:textAllCaps="true"
+                    android:textColor="#a7c9aa" android:textSize="7sp" android:letterSpacing="0.08" />
                 <ImageButton android:id="@+id/dashboard_home" style="@style/DashboardRailButton"
                     android:background="@drawable/dashboard_rail_current"
                     android:tint="@color/dashboard_frost_accent"
@@ -35,6 +40,11 @@
                     android:contentDescription="@string/dashboard_mods" android:src="@drawable/ic_frost_rail_mods" />
             </LinearLayout>
             <LinearLayout style="@style/DashboardRailGroup" android:layout_marginTop="6dp">
+                <TextView android:id="@+id/dashboard_rail_label_play" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="2dp" android:layout_marginBottom="4dp"
+                    android:gravity="center" android:maxLines="1" android:ellipsize="end" android:visibility="gone"
+                    android:text="@string/dashboard_craft_play" android:textAllCaps="true"
+                    android:textColor="#a7c9aa" android:textSize="7sp" android:letterSpacing="0.08" />
                 <ImageButton android:id="@+id/dashboard_clients" style="@style/DashboardRailButton"
                     android:contentDescription="@string/dashboard_clients" android:src="@drawable/ic_frost_rail_clients" />
                 <ImageButton android:id="@+id/dashboard_servers" style="@style/DashboardRailButton"
@@ -42,6 +52,11 @@
                     android:contentDescription="@string/dashboard_servers" android:src="@drawable/ic_frost_rail_servers" />
             </LinearLayout>
             <LinearLayout style="@style/DashboardRailGroup" android:layout_marginTop="6dp">
+                <TextView android:id="@+id/dashboard_rail_label_create" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="2dp" android:layout_marginBottom="4dp"
+                    android:gravity="center" android:maxLines="1" android:ellipsize="end" android:visibility="gone"
+                    android:text="@string/dashboard_craft_create" android:textAllCaps="true"
+                    android:textColor="#a7c9aa" android:textSize="7sp" android:letterSpacing="0.08" />
                 <ImageButton android:id="@+id/dashboard_packs" style="@style/DashboardRailButton"
                     android:contentDescription="@string/dashboard_packs" android:src="@drawable/ic_frost_rail_packs" />
                 <ImageButton android:id="@+id/dashboard_background" style="@style/DashboardRailButton"
@@ -53,6 +68,11 @@
                     android:contentDescription="@string/frost_rail_skin" android:src="@drawable/ic_frost_rail_skin" />
             </LinearLayout>
             <LinearLayout style="@style/DashboardRailGroup" android:layout_marginTop="6dp">
+                <TextView android:id="@+id/dashboard_rail_label_system" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="2dp" android:layout_marginBottom="4dp"
+                    android:gravity="center" android:maxLines="1" android:ellipsize="end" android:visibility="gone"
+                    android:text="@string/dashboard_craft_system" android:textAllCaps="true"
+                    android:textColor="#a7c9aa" android:textSize="7sp" android:letterSpacing="0.08" />
                 <ImageButton android:id="@+id/dashboard_settings" style="@style/DashboardRailButton"
                     android:contentDescription="@string/dashboard_settings" android:src="@drawable/ic_frost_rail_settings" />
                 <ImageButton android:id="@+id/dashboard_about" style="@style/DashboardRailButton"
@@ -68,6 +88,7 @@
         android:layout_weight="1"
         android:fillViewport="true">
         <LinearLayout
+            android:id="@+id/dashboard_content"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
@@ -93,13 +114,19 @@
                 <ImageView android:id="@+id/dashboard_wallpaper"
                     android:layout_width="0dp" android:layout_height="0dp"
                     android:importantForAccessibility="no" android:scaleType="centerCrop"
-                    android:src="@drawable/dashboard_frostline"
+                    android:src="@drawable/dashboard_craft_studio"
                     app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" />
                 <View android:id="@+id/dashboard_hero_scrim" android:layout_width="0dp" android:layout_height="0dp"
                     android:background="@drawable/dashboard_frost_scrim" android:importantForAccessibility="no"
                     app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" />
+                <View android:id="@+id/dashboard_craft_skin_glow" android:layout_width="@dimen/dashboard_craft_skin_glow_size"
+                    android:layout_height="@dimen/dashboard_craft_skin_glow_size" android:translationY="10dp"
+                    android:background="@drawable/dashboard_craft_skin_glow" android:visibility="gone"
+                    android:importantForAccessibility="no"
+                    app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
                 <androidx.constraintlayout.widget.Guideline android:id="@+id/dashboard_frost_title_end"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:orientation="vertical" app:layout_constraintGuide_percent="0.62" />
@@ -118,6 +145,22 @@
                     <TextView style="@style/DashboardFrostCaption"
                         android:ellipsize="end" android:maxLines="1" android:letterSpacing="0"
                         android:text="@string/dashboard_frost_tagline" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/dashboard_craft_title" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:layout_marginStart="16dp" android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toStartOf="@id/dashboard_frost_title_end"
+                    app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent">
+                    <TextView style="@style/DashboardFrostCaption" android:text="@string/dashboard_craft_eyebrow"
+                        android:textColor="#9ee588" android:letterSpacing="0.16" />
+                    <androidx.appcompat.widget.AppCompatTextView style="@style/DashboardText"
+                        android:layout_width="match_parent" android:layout_height="43dp"
+                        android:fontFamily="sans-serif-black" android:gravity="center_vertical" android:maxLines="1"
+                        android:text="@string/dashboard_craft_title" android:textColor="#f2f8f1" android:textStyle="bold"
+                        app:autoSizeTextType="uniform" app:autoSizeMinTextSize="18sp"
+                        app:autoSizeMaxTextSize="34sp" app:autoSizeStepGranularity="1sp" />
+                    <TextView style="@style/DashboardFrostCaption" android:ellipsize="end" android:maxLines="1"
+                        android:letterSpacing="0" android:textColor="#b4cbb8"
+                        android:text="@string/dashboard_craft_tagline" />
                 </LinearLayout>
                 <LinearLayout android:id="@+id/dashboard_polar_title" android:layout_width="0dp"
                     android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center"
@@ -189,7 +232,7 @@
                     android:text="@string/main_play" android:textColor="#14233b" android:textSize="18sp" android:textStyle="bold" />
             </LinearLayout>
 
-            <LinearLayout android:layout_width="match_parent" android:layout_height="53dp"
+            <LinearLayout android:id="@+id/dashboard_shortcuts" android:layout_width="match_parent" android:layout_height="53dp"
                 android:layout_marginTop="8dp" android:baselineAligned="false">
                 <LinearLayout android:id="@+id/dashboard_browse" style="@style/DashboardFrostShortcut"
                     android:layout_marginEnd="7dp">
@@ -204,6 +247,14 @@
                     <LinearLayout style="@style/DashboardFrostTileText">
                         <TextView style="@style/DashboardFrostTileTitle" android:text="@string/dashboard_frost_manager" />
                         <TextView style="@style/DashboardFrostCaption" android:text="@string/dashboard_frost_manager_desc" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/dashboard_skin_studio" style="@style/DashboardFrostShortcut"
+                    android:layout_marginStart="7dp" android:visibility="gone">
+                    <ImageView style="@style/DashboardFrostTileIcon" android:src="@drawable/ic_frost_rail_skin" />
+                    <LinearLayout style="@style/DashboardFrostTileText">
+                        <TextView style="@style/DashboardFrostTileTitle" android:text="@string/dashboard_craft_skin_studio" />
+                        <TextView style="@style/DashboardFrostCaption" android:text="@string/dashboard_craft_skin_studio_desc" />
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>

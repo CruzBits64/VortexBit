@@ -3,4 +3,9 @@
     <dimen name="dashboard_polar_skin_width">84dp</dimen>
     <dimen name="dashboard_polar_skin_top_margin">54dp</dimen>
     <dimen name="dashboard_polar_skin_bottom_margin">0dp</dimen>
+    <dimen name="dashboard_craft_hero_extra">28dp</dimen>
+    <dimen name="dashboard_craft_skin_width">104dp</dimen>
+    <dimen name="dashboard_craft_skin_top_margin">64dp</dimen>
+    <dimen name="dashboard_craft_skin_bottom_margin">12dp</dimen>
+    <dimen name="dashboard_craft_skin_glow_size">160dp</dimen>
 </resources>

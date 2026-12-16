@@ -13,10 +13,10 @@
         android:layout_weight="1" android:layout_marginStart="10dp" android:orientation="vertical">
         <TextView android:id="@+id/frost_profile_picker_name" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1"
-            android:textColor="#18334E" android:textSize="14sp" android:textStyle="bold" />
+            android:textColor="#f2f8f1" android:textSize="14sp" android:textStyle="bold" />
         <TextView android:id="@+id/frost_profile_picker_version" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginTop="2dp" android:ellipsize="end"
-            android:maxLines="1" android:textColor="#687C95" android:textSize="11sp" />
+            android:maxLines="1" android:textColor="#a8c4ad" android:textSize="11sp" />
     </LinearLayout>
     <ImageView android:id="@+id/frost_profile_picker_selected" android:layout_width="21dp"
         android:layout_height="21dp" android:layout_marginStart="8dp" android:visibility="gone"

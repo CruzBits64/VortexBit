@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="16dp"
+    android:background="@drawable/dashboard_craft_surface">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal">
+        <FrameLayout android:layout_width="42dp" android:layout_height="42dp"
+            android:background="@drawable/frost_profile_picker_badge">
+            <ImageView android:layout_width="23dp" android:layout_height="23dp"
+                android:layout_gravity="center" android:src="@drawable/ic_frost_rail_clients"
+                android:tint="@color/dashboard_frost_accent" android:contentDescription="@null" />
+        </FrameLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginStart="11dp" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/dashboard_clients_caption" android:textColor="#9ee588"
+                android:textSize="9sp" android:letterSpacing="0.15" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="2dp" android:text="@string/dashboard_clients_dialog_title"
+                android:textColor="#f2f8f1" android:textSize="20sp" android:textStyle="bold" />
+        </LinearLayout>
+        <ImageButton android:id="@+id/frost_clients_close" android:layout_width="38dp"
+            android:layout_height="38dp" android:padding="10dp" android:background="@drawable/frost_profile_picker_close"
+            android:src="@drawable/ic_frost_close" android:tint="#b8ceb9"
+            android:contentDescription="@string/dashboard_clients_close" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/frost_clients_intro" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginStart="53dp"
+        android:text="@string/dashboard_clients_intro" android:textColor="#a8c4ad" android:textSize="11sp" />
+    <TextView android:id="@+id/frost_clients_count" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginStart="53dp"
+        android:textColor="#a8c4ad" android:textSize="10sp" />
+    <View android:layout_width="match_parent" android:layout_height="1dp"
+        android:layout_marginTop="10dp" android:background="#5076c76a" />
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:layout_marginTop="8dp">
+        <ListView android:id="@+id/frost_clients_list" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:divider="@android:color/transparent"
+            android:dividerHeight="6dp" android:clipToPadding="false" android:paddingBottom="2dp"
+            android:scrollbars="vertical" android:background="@android:color/transparent" />
+        <TextView android:id="@+id/frost_clients_empty" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:gravity="center" android:padding="24dp"
+            android:text="@string/dashboard_clients_empty" android:textColor="#a8c4ad"
+            android:textSize="14sp" android:visibility="gone" />
+    </FrameLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <View android:layout_width="4dp" android:layout_height="27dp"
+            android:background="@drawable/frost_profile_picker_accent" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_marginStart="9dp" android:text="@string/frost_profile_picker_hint"
+            android:textColor="#a8c4ad" android:textSize="11sp" />
+        <Button android:id="@+id/frost_clients_create" style="@style/DashboardAction"
+            android:layout_height="42dp" android:layout_marginStart="8dp" android:paddingStart="14dp"
+            android:paddingEnd="14dp" android:background="@drawable/dashboard_frost_play"
+            android:text="@string/dashboard_clients_create" android:textColor="#07140a"
+            android:textSize="12sp" android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

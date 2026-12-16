@@ -83,7 +83,7 @@ public class InstanceAdapter extends BaseAdapter {
             else if (versionName != null && profileName == null) extendedTextView.setText(versionName);
             else extendedTextView.setText(String.format("%s - %s", profileName, versionName));
             if (idx == mSelectionIndex && displaySelection) {
-                extendedTextView.setBackgroundColor(ColorUtils.setAlphaComponent(Color.WHITE, 60));
+                extendedTextView.setBackgroundColor(ColorUtils.setAlphaComponent(0xff83f06c, 52));
             } else {
                 extendedTextView.setBackgroundColor(Color.TRANSPARENT);
             }
@@ -136,7 +136,7 @@ public class InstanceAdapter extends BaseAdapter {
 
         ImageView icon = v.findViewById(R.id.frost_profile_picker_icon);
         icon.setImageDrawable(extra.icon);
-        icon.setColorFilter(0xff7046b9);
+        icon.setColorFilter(0xff83f06c);
         ((TextView) v.findViewById(R.id.frost_profile_picker_name)).setText(extra.name);
         ((TextView) v.findViewById(R.id.frost_profile_picker_version)).setText(R.string.frost_profile_picker_create);
         v.findViewById(R.id.frost_profile_picker_selected).setVisibility(View.GONE);

@@ -26,7 +26,7 @@
     </HorizontalScrollView>
 
     <View android:layout_width="match_parent" android:layout_height="1dp"
-        android:layout_marginTop="5dp" android:layout_marginBottom="5dp" android:background="#34435d" />
+        android:layout_marginTop="5dp" android:layout_marginBottom="5dp" android:background="#38533d" />
 
     <ScrollView android:id="@+id/frost_instances_scroll" android:layout_width="match_parent"
         android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false" android:paddingBottom="6dp">

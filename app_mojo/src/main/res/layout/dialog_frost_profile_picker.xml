@@ -11,28 +11,28 @@
             android:background="@drawable/frost_profile_picker_badge">
             <ImageView android:layout_width="24dp" android:layout_height="24dp"
                 android:layout_gravity="center" android:src="@drawable/ic_frost_rail_instance"
-                android:tint="#5C35A0" android:contentDescription="@null" />
+                android:tint="@color/dashboard_frost_accent" android:contentDescription="@null" />
         </FrameLayout>
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
             android:layout_weight="1" android:layout_marginStart="11dp" android:orientation="vertical">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="@string/frost_profile_picker_caption" android:textColor="#657894"
+                android:text="@string/frost_profile_picker_caption" android:textColor="#9ee588"
                 android:textSize="9sp" android:letterSpacing="0.15" android:textStyle="bold" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginTop="2dp" android:text="@string/frost_profile_picker_title"
-                android:textColor="#18334E" android:textSize="20sp" android:textStyle="bold" />
+                android:textColor="#f2f8f1" android:textSize="20sp" android:textStyle="bold" />
         </LinearLayout>
         <ImageButton android:id="@+id/frost_profile_picker_close" android:layout_width="38dp"
             android:layout_height="38dp" android:padding="10dp" android:background="@drawable/frost_profile_picker_close"
-            android:src="@drawable/ic_frost_close" android:tint="#536780"
+            android:src="@drawable/ic_frost_close" android:tint="#b8ceb9"
             android:contentDescription="@string/frost_profile_picker_close" />
     </LinearLayout>
 
     <TextView android:id="@+id/frost_profile_picker_count" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginStart="53dp"
-        android:textColor="#657894" android:textSize="11sp" />
+        android:textColor="#a8c4ad" android:textSize="11sp" />
     <View android:layout_width="match_parent" android:layout_height="1dp"
-        android:layout_marginTop="11dp" android:background="#667D9FBE" />
+        android:layout_marginTop="11dp" android:background="#5076c76a" />
 
     <ListView android:id="@+id/frost_profile_picker_list" android:layout_width="match_parent"
         android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="7dp"
@@ -46,6 +46,6 @@
         <View android:layout_width="4dp" android:layout_height="24dp" android:background="@drawable/frost_profile_picker_accent" />
         <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
             android:layout_marginStart="9dp" android:text="@string/frost_profile_picker_hint"
-            android:textColor="#536780" android:textSize="11sp" />
+            android:textColor="#a8c4ad" android:textSize="11sp" />
     </LinearLayout>
 </LinearLayout>

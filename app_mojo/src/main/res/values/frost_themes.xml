@@ -1,5 +1,6 @@
 <resources>
     <string name="frost_themes">Themes</string>
+    <string name="frost_theme_craft_studio">Craft Studio</string>
     <string name="frost_theme_ice">Frostline Ice</string>
     <string name="frost_theme_emerald">Emerald</string>
     <string name="frost_theme_amethyst">Amethyst</string>

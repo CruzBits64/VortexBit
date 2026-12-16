@@ -7,7 +7,7 @@
     android:background="@android:color/transparent">
 
     <ImageView android:id="@+id/dashboard_polar_backdrop" android:layout_width="0dp" android:layout_height="0dp"
-        android:src="@drawable/dashboard_frostline" android:scaleType="centerCrop" android:visibility="gone"
+        android:src="@drawable/dashboard_craft_studio" android:scaleType="centerCrop" android:visibility="gone"
         android:importantForAccessibility="no" app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent" />
@@ -18,7 +18,7 @@
 
     <LinearLayout android:id="@+id/dashboard_frost_header"
         android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="51dp"
-        android:background="@color/dashboard_frost_base" android:gravity="center_vertical"
+        android:background="@drawable/dashboard_craft_surface" android:gravity="center_vertical"
         android:paddingStart="14dp" android:paddingEnd="12dp" android:paddingTop="4dp" android:paddingBottom="4dp"
         app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" >

@@ -24,14 +24,14 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textSize">21sp</item>
-        <item name="android:textColor">#f2f6ff</item>
+        <item name="android:textColor">#f2f8f1</item>
         <item name="android:textStyle">bold</item>
     </style>
     <style name="FrostAccountDescription">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textSize">11sp</item>
-        <item name="android:textColor">#adc0d7</item>
+        <item name="android:textColor">#a8c4ad</item>
     </style>
     <style name="FrostAccountChoice">
         <item name="android:layout_width">match_parent</item>

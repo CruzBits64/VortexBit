@@ -16,8 +16,8 @@
         android:layout_marginEnd="10dp" android:tint="@color/dashboard_frost_accent" android:importantForAccessibility="no" />
     <TextView android:id="@+id/frost_settings_category_title"
         android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-        android:textColor="#f2f6ff" android:textSize="13sp" android:textStyle="bold" />
+        android:textColor="#f2f8f1" android:textSize="13sp" android:textStyle="bold" />
     <TextView android:id="@+id/frost_settings_category_index" android:layout_width="wrap_content"
-        android:layout_height="wrap_content" android:layout_marginStart="5dp" android:textColor="#aad3e8"
+        android:layout_height="wrap_content" android:layout_marginStart="5dp" android:textColor="#a8c4ad"
         android:fontFamily="monospace" android:textSize="10sp" android:importantForAccessibility="no" />
 </LinearLayout>

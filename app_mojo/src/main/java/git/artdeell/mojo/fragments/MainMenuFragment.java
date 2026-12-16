@@ -7,12 +7,20 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.graphics.Rect;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.BaseAdapter;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
+import android.widget.ListView;
 import android.widget.Toast;
 import android.widget.TextView;
 
@@ -49,7 +57,9 @@ import git.artdeell.mojo.fragments.dashboard.SkinStudioDialog;
 import git.artdeell.mojo.fragments.dashboard.UpdateDetailsDialog;
 import git.artdeell.mojo.fragments.dashboard.VortexUpdates;
 import git.artdeell.mojo.fragments.dashboard.WallpaperPickerDialog;
+import git.artdeell.mojo.instances.DisplayInstance;
 import git.artdeell.mojo.instances.Instance;
+import git.artdeell.mojo.instances.InstanceIconProvider;
 import git.artdeell.mojo.instances.Instances;
 import git.artdeell.mojo.prefs.LauncherPreferences;
 import git.artdeell.mojo.utils.FileUtils;
@@ -71,7 +81,8 @@ public class MainMenuFragment extends Fragment {
         if (FrostPalette.PREFERENCE.equals(key) && getView() != null) {
             FrostPalette palette = FrostPalette.forDashboard();
             palette.applyDashboard(getView());
-            PolarGlass.applyHeader(requireActivity(), palette == FrostPalette.POLAR);
+            PolarGlass.applyHeader(requireActivity(), palette);
+            loadWallpaper();
         }
     };
 
@@ -148,6 +159,7 @@ public class MainMenuFragment extends Fragment {
             }
         });
         view.findViewById(R.id.dashboard_manager).setOnClickListener(v -> showInstanceManager());
+        view.findViewById(R.id.dashboard_skin_studio).setOnClickListener(v -> showSkinOptions());
         dialogs.setFragmentResultListener(WallpaperPickerDialog.RESULT, getViewLifecycleOwner(),
                 (key, result) -> loadWallpaper());
         view.findViewById(R.id.dashboard_background).setOnClickListener(v -> {
@@ -177,31 +189,11 @@ public class MainMenuFragment extends Fragment {
         shortcut.setEnabled(false);
         MojoApplication.sExecutorService.execute(() -> {
             try {
-                List<Instance> clients = Instances.loadAllInstances();
+                Instances clients = Instances.loadDisplay();
                 Tools.runOnUiThread(() -> {
                     shortcut.setEnabled(true);
                     if (dashboard != getView() || !isResumed()) return;
-                    AlertDialog.Builder dialog = new AlertDialog.Builder(requireContext())
-                            .setTitle(R.string.dashboard_clients)
-                            .setPositiveButton(R.string.dashboard_new, (d, which) ->
-                                    Tools.swapFragment(requireActivity(), ProfileTypeSelectFragment.class,
-                                            ProfileTypeSelectFragment.TAG, null))
-                            .setNegativeButton(android.R.string.cancel, null);
-                    if (clients.isEmpty()) {
-                        dialog.setMessage(R.string.dashboard_clients_empty);
-                    } else {
-                        CharSequence[] rows = new CharSequence[clients.size()];
-                        for (int i = 0; i < rows.length; i++) {
-                            Instance client = clients.get(i);
-                            String name = client.name == null || client.name.isEmpty() ? getString(R.string.unnamed) : client.name;
-                            rows[i] = getString(R.string.dashboard_client_row, name, client.versionId);
-                        }
-                        dialog.setItems(rows, (d, which) -> {
-                            Instances.setSelectedInstance(clients.get(which));
-                            mVersionSpinner.reloadProfiles();
-                        });
-                    }
-                    dialog.show();
+                    showInstalledClientsDialog(clients);
                 });
             } catch (IOException e) {
                 Tools.runOnUiThread(() -> {
@@ -210,6 +202,108 @@ public class MainMenuFragment extends Fragment {
                 });
             }
         });
+    }
+
+    private void showInstalledClientsDialog(Instances clients) {
+        Context context = requireContext();
+        View content = LayoutInflater.from(context).inflate(R.layout.dialog_frost_clients, null, false);
+        TextView count = content.findViewById(R.id.frost_clients_count);
+        count.setText(getResources().getQuantityString(R.plurals.dashboard_clients_count,
+                clients.list.size(), clients.list.size()));
+        ListView list = content.findViewById(R.id.frost_clients_list);
+        list.setAdapter(new InstalledClientAdapter(clients.list, clients.selectedIndex));
+        TextView empty = content.findViewById(R.id.frost_clients_empty);
+        if (clients.list.isEmpty()) {
+            list.setVisibility(View.GONE);
+            empty.setVisibility(View.VISIBLE);
+        } else {
+            list.setVisibility(View.VISIBLE);
+            empty.setVisibility(View.GONE);
+        }
+
+        AlertDialog dialog = new AlertDialog.Builder(context).setView(content).create();
+        content.findViewById(R.id.frost_clients_close).setOnClickListener(v -> dialog.dismiss());
+        content.findViewById(R.id.frost_clients_create).setOnClickListener(v -> {
+            dialog.dismiss();
+            Tools.swapFragment(requireActivity(), ProfileTypeSelectFragment.class,
+                    ProfileTypeSelectFragment.TAG, null);
+        });
+        list.setOnItemClickListener((parent, row, position, id) -> {
+            Instances.setSelectedInstance(clients.list.get(position));
+            mVersionSpinner.reloadProfiles();
+            dialog.dismiss();
+        });
+        dialog.setOnShowListener(ignored -> {
+            Window window = dialog.getWindow();
+            if (window == null) return;
+            window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            float density = getResources().getDisplayMetrics().density;
+            int width = Math.min(Math.round(620 * density),
+                    getResources().getDisplayMetrics().widthPixels - Math.round(28 * density));
+            int height = Math.min(Math.round(560 * density),
+                    getResources().getDisplayMetrics().heightPixels - Math.round(32 * density));
+            window.setLayout(Math.max(1, width), Math.max(1, height));
+            window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+            WindowManager.LayoutParams attributes = window.getAttributes();
+            attributes.dimAmount = 0.62f;
+            window.setAttributes(attributes);
+        });
+        dialog.show();
+    }
+
+    private final class InstalledClientAdapter extends BaseAdapter {
+        private final List<DisplayInstance> clients;
+        private final int selectedIndex;
+
+        InstalledClientAdapter(List<DisplayInstance> clients, int selectedIndex) {
+            this.clients = clients;
+            this.selectedIndex = selectedIndex;
+        }
+
+        @Override
+        public int getCount() {
+            return clients.size();
+        }
+
+        @Override
+        public DisplayInstance getItem(int position) {
+            return clients.get(position);
+        }
+
+        @Override
+        public long getItemId(int position) {
+            return position;
+        }
+
+        @NonNull
+        @Override
+        public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
+            View row = convertView;
+            if (row == null) row = LayoutInflater.from(parent.getContext())
+                    .inflate(R.layout.item_frost_client, parent, false);
+            DisplayInstance client = getItem(position);
+            String name = Tools.validOrNullString(client.name);
+            TextView nameView = row.findViewById(R.id.frost_client_name);
+            if (name == null) nameView.setText(R.string.unnamed);
+            else nameView.setText(name);
+            String version = Tools.validOrNullString(client.versionId);
+            if (Instance.VERSION_LATEST_RELEASE.equalsIgnoreCase(version == null ? "" : version)) {
+                version = getString(R.string.profiles_latest_release);
+            } else if (Instance.VERSION_LATEST_SNAPSHOT.equalsIgnoreCase(version == null ? "" : version)) {
+                version = getString(R.string.profiles_latest_snapshot);
+            }
+            TextView versionView = row.findViewById(R.id.frost_client_version);
+            if (version == null) versionView.setText(R.string.frost_profile_picker_instance);
+            else versionView.setText(getString(R.string.dashboard_clients_version, version));
+            ((ImageView) row.findViewById(R.id.frost_client_icon)).setImageDrawable(
+                    InstanceIconProvider.fetchIcon(parent.getResources(), client));
+            boolean selected = position == selectedIndex;
+            row.setBackgroundResource(selected ? R.drawable.frost_profile_picker_selected_row
+                    : R.drawable.frost_profile_picker_row);
+            row.setSelected(selected);
+            row.findViewById(R.id.frost_client_selected).setVisibility(selected ? View.VISIBLE : View.GONE);
+            return row;
+        }
     }
 
     private void openResourceCategory(@Nullable String category) {
@@ -305,15 +399,19 @@ public class MainMenuFragment extends Fragment {
         ImageView wallpaper = view.findViewById(R.id.dashboard_wallpaper);
         if (wallpaper == null) return;
         Context app = view.getContext().getApplicationContext();
+        int fallback = FrostPalette.forDashboard() == FrostPalette.CRAFT_STUDIO
+                ? R.drawable.dashboard_craft_studio : R.drawable.dashboard_frostline;
+        wallpaper.setImageResource(fallback);
+        ImageView backdrop = requireActivity().findViewById(R.id.dashboard_polar_backdrop);
+        if (backdrop != null) backdrop.setImageResource(fallback);
         int request = ++mWallpaperRequest;
         MojoApplication.sExecutorService.execute(() -> {
             Bitmap image = DashboardImages.load(app, false);
             Tools.runOnUiThread(() -> {
                 if (request != mWallpaperRequest || view != getView()) return;
-                ImageView backdrop = requireActivity().findViewById(R.id.dashboard_polar_backdrop);
                 if (image == null) {
-                    wallpaper.setImageResource(R.drawable.dashboard_frostline);
-                    if (backdrop != null) backdrop.setImageResource(R.drawable.dashboard_frostline);
+                    wallpaper.setImageResource(fallback);
+                    if (backdrop != null) backdrop.setImageResource(fallback);
                 } else {
                     wallpaper.setImageBitmap(image);
                     if (backdrop != null) backdrop.setImageBitmap(image);

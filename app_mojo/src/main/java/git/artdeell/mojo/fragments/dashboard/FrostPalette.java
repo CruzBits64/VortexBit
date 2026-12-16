@@ -19,8 +19,9 @@ import androidx.core.graphics.ColorUtils;
 import git.artdeell.mojo.R;
 import git.artdeell.mojo.prefs.LauncherPreferences;
 
-/** Saved accent palettes for the Frostline dashboard and in-game Quick Settings. */
+/** Saved palettes for the launcher dashboard and in-game Quick Settings. */
 public enum FrostPalette {
+    CRAFT_STUDIO(R.string.frost_theme_craft_studio, 0xff83f06c, 0xff080d0a, 0xff101a12),
     POLAR(R.string.frost_theme_polar, 0xffedf7ff, 0xff101521, 0xff223751),
     ICE(R.string.frost_theme_ice, 0xffc6e7fa, 0xff101521, 0xff181f30),
     EMERALD(R.string.frost_theme_emerald, 0xffaaf1ce, 0xff101d1a, 0xff172f2b),
@@ -42,7 +43,7 @@ public enum FrostPalette {
     }
 
     public static FrostPalette forDashboard() {
-        return savedOr(POLAR);
+        return savedOr(CRAFT_STUDIO);
     }
 
     public static FrostPalette forQuickSettings() {
@@ -87,25 +88,67 @@ public enum FrostPalette {
         ViewGroup rail = dashboard.findViewById(R.id.dashboard_rail_groups);
         if (rail == null) return;
         Context context = dashboard.getContext();
-        dashboard.setBackgroundColor(this == POLAR ? Color.TRANSPARENT : base);
-        PolarGlass.applyDashboard(dashboard, this == POLAR);
+        boolean craft = this == CRAFT_STUDIO;
+        boolean polar = this == POLAR;
+        dashboard.setBackgroundColor(polar || craft ? Color.TRANSPARENT : base);
+        PolarGlass.applyDashboard(dashboard, this);
+
         View railFrame = dashboard.findViewById(R.id.dashboard_rail);
-        if (this == ICE) railFrame.setBackgroundResource(R.drawable.dashboard_rail_outline);
-        else railFrame.setBackground(shape(context, ColorUtils.setAlphaComponent(surface, 30), 15, ColorUtils.setAlphaComponent(accent, 83)));
+        ViewGroup.LayoutParams railParams = railFrame.getLayoutParams();
+        int railWidth = dp(context, craft ? 78 : 54);
+        if (railParams.width != railWidth) {
+            railParams.width = railWidth;
+            railFrame.setLayoutParams(railParams);
+        }
+        if (railParams instanceof ViewGroup.MarginLayoutParams) {
+            ViewGroup.MarginLayoutParams margins = (ViewGroup.MarginLayoutParams) railParams;
+            int top = dp(context, craft ? 10 : 4);
+            if (margins.topMargin != top) {
+                margins.topMargin = top;
+                railFrame.setLayoutParams(margins);
+            }
+        }
+        if (craft) railFrame.setBackgroundResource(R.drawable.dashboard_craft_rail);
+        else if (this == ICE) railFrame.setBackgroundResource(R.drawable.dashboard_rail_outline);
+        else railFrame.setBackground(shape(context, ColorUtils.setAlphaComponent(surface, 30), 15,
+                ColorUtils.setAlphaComponent(accent, 83)));
+
+        View content = dashboard.findViewById(R.id.dashboard_content);
+        if (content != null) {
+            int top = dp(context, craft ? 20 : 14);
+            if (content.getPaddingTop() != top) {
+                content.setPadding(content.getPaddingLeft(), top, content.getPaddingRight(), content.getPaddingBottom());
+            }
+        }
+
         for (int i = 0; i < rail.getChildCount(); i++) {
             ViewGroup group = (ViewGroup) rail.getChildAt(i);
-            if (this == ICE) group.setBackgroundResource(R.drawable.dashboard_rail_group);
+            if (craft) group.setBackgroundResource(R.drawable.dashboard_craft_rail_group);
+            else if (this == ICE) group.setBackgroundResource(R.drawable.dashboard_rail_group);
             else group.setBackground(shape(context, ColorUtils.setAlphaComponent(accent, 18), 12, 0));
             for (int j = 0; j < group.getChildCount(); j++) {
-                ImageView button = (ImageView) group.getChildAt(j);
+                View child = group.getChildAt(j);
+                if (child instanceof TextView) {
+                    child.setVisibility(craft ? View.VISIBLE : View.GONE);
+                    ((TextView) child).setTextColor(craft ? 0xffa7c9aa : 0xffb9cbe0);
+                    continue;
+                }
+                if (!(child instanceof ImageView)) continue;
+                ImageView button = (ImageView) child;
                 boolean home = button.getId() == R.id.dashboard_home;
                 if (this == ICE) {
                     button.setImageTintList(ColorStateList.valueOf(home ? accent : 0xffb9cbe0));
                     button.setBackgroundResource(home ? R.drawable.dashboard_rail_current : R.drawable.dashboard_rail_button);
+                } else if (craft) {
+                    int fill = home ? 0x4a4edc55 : 0x160c1710;
+                    int outline = home ? 0xb883f06c : 0x3656935d;
+                    button.setImageTintList(ColorStateList.valueOf(home ? accent : 0xffc0d3c2));
+                    button.setBackground(new RippleDrawable(ColorStateList.valueOf(ColorUtils.setAlphaComponent(accent, 75)),
+                            shape(context, fill, 10, outline), null));
                 } else {
-                    button.setImageTintList(ColorStateList.valueOf(this == POLAR && home ? 0xff18334e : accent));
+                    button.setImageTintList(ColorStateList.valueOf(polar && home ? 0xff18334e : accent));
                     button.setBackground(new RippleDrawable(ColorStateList.valueOf(ColorUtils.setAlphaComponent(accent, 66)),
-                            shape(context, ColorUtils.setAlphaComponent(accent, home ? (this == POLAR ? 218 : 56) : 11), 12,
+                            shape(context, ColorUtils.setAlphaComponent(accent, home ? (polar ? 218 : 56) : 11), 12,
                                     ColorUtils.setAlphaComponent(accent, home ? 187 : 68)), null));
                 }
             }
@@ -131,7 +174,9 @@ public enum FrostPalette {
         GradientDrawable gradient = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[]{
                 ColorUtils.blendARGB(accent, Color.WHITE, 0.34f), accent});
         gradient.setCornerRadius(dp(button.getContext(), 10));
-        button.setBackground(new RippleDrawable(ColorStateList.valueOf(0x40204165), gradient, null));
+        button.setBackground(new RippleDrawable(ColorStateList.valueOf(
+                ColorUtils.setAlphaComponent(accent, 64)), gradient, null));
+        if (this == CRAFT_STUDIO) ((TextView) button).setTextColor(0xff07140a);
     }
 
     private int line() {
