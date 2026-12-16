@@ -112,7 +112,6 @@ public class MainMenuFragment extends Fragment {
     }
 
     private void bindLandscape(View view, DashboardSkinView skin) {
-        mVersionSpinner.fitPopupToAnchor();
         FrostPalette.forDashboard().applyDashboard(view);
         view.findViewById(R.id.dashboard_skin_rail).setOnClickListener(v -> showSkinOptions());
         view.findViewById(R.id.dashboard_themes).setOnClickListener(v -> FrostPalette.showPicker(requireContext()));

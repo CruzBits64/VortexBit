@@ -1,0 +1,13 @@
+<resources>
+    <string name="frost_profile_picker_caption">BC LAUNCHER / PROFILES</string>
+    <string name="frost_profile_picker_title">Choose an instance</string>
+    <plurals name="frost_profile_picker_count">
+        <item quantity="one">%d installed profile</item>
+        <item quantity="other">%d installed profiles</item>
+    </plurals>
+    <string name="frost_profile_picker_hint">The selected profile opens when you tap Play.</string>
+    <string name="frost_profile_picker_close">Close profile picker</string>
+    <string name="frost_profile_picker_selected">Selected profile</string>
+    <string name="frost_profile_picker_instance">Minecraft instance</string>
+    <string name="frost_profile_picker_create">Set up another Minecraft version or loader</string>
+</resources>

@@ -13,6 +13,7 @@ import git.artdeell.mojo.JVersionList;
 import git.artdeell.mojo.Logger;
 import git.artdeell.mojo.Tools;
 import git.artdeell.mojo.authenticator.accounts.Account;
+import git.artdeell.mojo.game.GameActivity;
 import git.artdeell.mojo.game.renderer.def.Renderers;
 import git.artdeell.mojo.game.renderer.impl.GLESRenderSpec;
 import git.artdeell.mojo.instances.Instance;
@@ -333,6 +334,9 @@ public class GameRunner {
 
         try {
             JavaRunner.nativeSetupExit(activity);
+            if (activity instanceof GameActivity) {
+                ((GameActivity) activity).publishDiscordPresence(versionId);
+            }
             JavaRunner.startJvm(runtime, javaArgList, launchClassPath, mainClass, launchArgs);
         }catch (VMLoadException e) {
             LifecycleAwareAlertDialog.DialogCreator dialogCreator = (dialog, builder) ->
@@ -343,6 +347,9 @@ public class GameRunner {
             }
         }
 
+        if (activity instanceof GameActivity) {
+            ((GameActivity) activity).closeDiscordPresenceBeforeExit();
+        }
         Tools.restartLauncherActivity(activity);
         Tools.fullyExit();
     }

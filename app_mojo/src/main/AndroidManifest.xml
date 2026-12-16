@@ -147,5 +147,8 @@
         <package android:name="git.artdeell.mojo.debug"/>
         <package android:name="git.artdeell.mojo.pub"/>
         <package android:name="git.mojo.natives"/>
+        <intent>
+            <action android:name="com.discord.socialsdk.rpc.IDiscordRpcService" />
+        </intent>
     </queries>
 </manifest>

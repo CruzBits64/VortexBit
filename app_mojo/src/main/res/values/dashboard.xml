@@ -22,6 +22,9 @@
     <color name="dashboard_frost_base">#101521</color>
     <color name="dashboard_frost_accent">#c6e7fa</color>
     <dimen name="dashboard_frost_hero_height">132dp</dimen>
+    <dimen name="dashboard_polar_skin_width">62dp</dimen>
+    <dimen name="dashboard_polar_skin_top_margin">32dp</dimen>
+    <dimen name="dashboard_polar_skin_bottom_margin">0dp</dimen>
     <string name="dashboard_frost_northbound">02 / NORTHBOUND</string>
     <string name="dashboard_frost_title">Beyond the peaks</string>
     <string name="dashboard_frost_tagline">A fresh look for your next Minecraft adventure.</string>

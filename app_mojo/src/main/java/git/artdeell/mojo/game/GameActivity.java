@@ -46,6 +46,7 @@ import com.kdt.LoggerView;
 
 import git.artdeell.mojo.BaseActivity;
 import git.artdeell.mojo.CallbackBridge;
+import git.artdeell.mojo.discord.DiscordRichPresence;
 import git.artdeell.mojo.game.renderer.GameRenderer;
 import git.artdeell.mojo.utils.GpuUtils;
 import git.artdeell.mojo.utils.KeycodeUtils;
@@ -108,6 +109,7 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
     public ArrayAdapter<String> ingameControlsEditorArrayAdapter;
     public AdapterView.OnItemClickListener ingameControlsEditorListener;
     private GameService.LocalBinder mServiceBinder;
+    private DiscordRichPresence discordRichPresence;
 
     private QuickSettingSideDialog mQuickSettingSideDialog;
 
@@ -124,6 +126,7 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
             finish();
             return;
         }
+        discordRichPresence = new DiscordRichPresence(getApplicationContext());
         mGameRenderer = new GameRenderer(instance.getLaunchRenderer());
 
         if(!PREF_ZINK_PREFER_SYSTEM_DRIVER) {
@@ -362,6 +365,7 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
 
     @Override
     protected void onDestroy() {
+        if (discordRichPresence != null) discordRichPresence.close();
         super.onDestroy();
         ContextExecutor.clearActivity();
     }
@@ -413,9 +417,25 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
         Logger.appendToLog("--------- Starting game with Launcher Debug!");
         Tools.printLauncherInfo(versionId, instance.getLaunchArgs(), mGameRenderer.getCurrentRenderer(), this);
         JREUtils.redirectAndPrintJRELog();
-        GameRunner.launchGame(this, account, instance, versionId, classpath, mGameRenderer);
+        try {
+            GameRunner.launchGame(this, account, instance, versionId, classpath, mGameRenderer);
+        } finally {
+            closeDiscordPresenceBeforeExit();
+        }
         //Note that we actually stall in the above function, even if the game crashes. But let's be safe.
         Tools.runOnUiThread(()-> mServiceBinder.isActive = false);
+    }
+
+    public void publishDiscordPresence(String versionId) {
+        if (discordRichPresence != null && instance != null) {
+            discordRichPresence.publish(instance, versionId);
+        }
+    }
+
+    public void closeDiscordPresenceBeforeExit() {
+        if (discordRichPresence != null && !discordRichPresence.closeAndWait(1_500L)) {
+            Log.w("DiscordRichPresence", "Timed out while clearing presence during game exit");
+        }
     }
 
     private void dialogSendCustomKey() {

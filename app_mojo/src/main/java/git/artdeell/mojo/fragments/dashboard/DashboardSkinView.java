@@ -36,6 +36,10 @@ public class DashboardSkinView extends View {
     public DashboardSkinView(Context context, AttributeSet attrs) {
         super(context, attrs);
         defaultSkin = BitmapFactory.decodeResource(getResources(), R.drawable.dashboard_default_skin);
+        // Keep Minecraft's low-resolution skin texture crisp when the 3D model is scaled.
+        paint.setFilterBitmap(false);
+        paint.setAntiAlias(false);
+        paint.setDither(false);
         setSkin(null, false);
     }
 
